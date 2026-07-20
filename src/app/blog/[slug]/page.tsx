@@ -4,8 +4,8 @@ import { notFound } from "next/navigation";
 import Breadcrumbs from "@/components/Breadcrumbs";
 import JsonLd from "@/components/JsonLd";
 import RelatedContent from "@/components/RelatedContent";
-import { getPost, posts } from "@/data/blog";
-import { articleJsonLd, buildMetadata } from "@/lib/seo";
+import { getPost, postCoverSrc, posts } from "@/data/blog";
+import { articleJsonLd, buildMetadata, siteConfig } from "@/lib/seo";
 
 export function generateStaticParams() {
   return posts.map((p) => ({ slug: p.slug }));
@@ -15,12 +15,15 @@ export async function generateMetadata({ params }: { params: Promise<{ slug: str
   const { slug } = await params;
   const post = getPost(slug);
   if (!post) return { title: "Artigo" };
+  const cover = postCoverSrc(post.cover);
+  const ogImage = cover.startsWith("http") ? cover : cover;
   return buildMetadata({
     title: post.title,
     description: post.excerpt,
     path: `/blog/${post.slug}`,
     type: "article",
     publishedTime: post.date,
+    image: ogImage,
   });
 }
 
@@ -53,6 +56,8 @@ export default async function BlogPostPage({ params }: { params: Promise<{ slug:
   }
   const related = Array.from(relatedMap.values()).slice(0, 6);
 
+  const coverSrc = postCoverSrc(post.cover);
+
   return (
     <article className="section-shell py-16 md:py-24">
       <JsonLd
@@ -61,7 +66,8 @@ export default async function BlogPostPage({ params }: { params: Promise<{ slug:
           description: post.excerpt,
           path: `/blog/${post.slug}`,
           datePublished: post.date,
-          image: post.cover,
+          dateModified: post.updated,
+          image: coverSrc.startsWith("http") ? coverSrc : new URL(coverSrc, siteConfig.url).toString(),
         })}
       />
       <Breadcrumbs

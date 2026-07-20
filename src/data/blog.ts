@@ -1,3 +1,11 @@
+import type { StaticImageData } from "next/image";
+
+import coverBoxIptvPortugal from "@/assets/blogs/box-iptv-portugal.png";
+import coverIptv4kPortugal from "@/assets/blogs/iptv-4k-portugal.png";
+import coverIptvLegalPortugal from "@/assets/blogs/iptv-e-legal-em-portugal.jpg";
+import coverIptvSmartersProPortugal from "@/assets/blogs/iptv-smarters-pro-portugal.png";
+import coverMelhorIptvPortugal2026 from "@/assets/blogs/melhor-iptv-portugal-2026.png";
+
 export type Post = {
   slug: string;
   title: string;
@@ -6,10 +14,14 @@ export type Post = {
   /** ISO date when content was last substantively refreshed (Phase 6 quarterly). */
   updated?: string;
   minutes: number;
-  cover: string;
+  cover: string | StaticImageData;
   content: string[];
   relatedPaths?: { href: string; label: string; description?: string }[];
 };
+
+export function postCoverSrc(cover: string | StaticImageData): string {
+  return typeof cover === "string" ? cover : cover.src;
+}
 
 export const posts: Post[] = [
   {
@@ -184,8 +196,7 @@ export const posts: Post[] = [
       "Como usar IPTV Smarters Pro Portugal: Xtream Codes, erros comuns e dicas no Fire Stick e Android.",
     date: "2026-05-10",
     minutes: 13,
-    cover:
-      "https://images.unsplash.com/photo-1593359677879-a4bb92f829d1?auto=format&fit=crop&w=1400&q=80",
+    cover: coverIptvSmartersProPortugal,
     relatedPaths: [
       {
         href: "/installation-guides/firestick",
@@ -313,8 +324,7 @@ export const posts: Post[] = [
     date: "2026-06-01",
     updated: "2026-07-20",
     minutes: 18,
-    cover:
-      "https://images.unsplash.com/photo-1522869635100-9f4c5e86aa37?auto=format&fit=crop&w=1400&q=80",
+    cover: coverMelhorIptvPortugal2026,
     relatedPaths: [
       {
         href: "/subscriptions",
@@ -564,8 +574,7 @@ export const posts: Post[] = [
       "IPTV Portugal legal: a tecnologia vs. conteúdos sem licença. Explicação clara, sem listas piratas — e como a PortugalIPTV enquadra o serviço.",
     date: "2026-07-01",
     minutes: 14,
-    cover:
-      "https://images.unsplash.com/photo-1589829545856-d10d557cf95f?auto=format&fit=crop&w=1400&q=80",
+    cover: coverIptvLegalPortugal,
     relatedPaths: [
       {
         href: "/why-us",
@@ -610,8 +619,7 @@ export const posts: Post[] = [
       "IPTV 4K Portugal e IPTV Portugal 4K: requisitos de rede, player e expectativas reais no desporto e VOD.",
     date: "2026-07-03",
     minutes: 11,
-    cover:
-      "https://images.unsplash.com/photo-1593359677879-a4bb92f829d1?auto=format&fit=crop&w=1400&q=80",
+    cover: coverIptv4kPortugal,
     relatedPaths: [
       {
         href: "/subscriptions",
@@ -653,8 +661,7 @@ export const posts: Post[] = [
       "Box IPTV Portugal: escolher Fire Stick ou Android box, instalar o player e ligar Xtream Codes sem APKs duvidosos.",
     date: "2026-07-05",
     minutes: 10,
-    cover:
-      "https://images.unsplash.com/photo-1593359677879-a4bb92f829d1?auto=format&fit=crop&w=1400&q=80",
+    cover: coverBoxIptvPortugal,
     relatedPaths: [
       {
         href: "/installation-guides/firestick",
