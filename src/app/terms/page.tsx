@@ -1,14 +1,14 @@
-import type { Metadata } from "next";
 import Link from "next/link";
 import Breadcrumbs from "@/components/Breadcrumbs";
 import { site } from "@/data/content";
-import { siteConfig } from "@/lib/seo";
+import { buildMetadata, siteConfig } from "@/lib/seo";
 
-export const metadata: Metadata = {
-  title: "Termos de Serviço — PortugalIPTV",
+export const metadata = buildMetadata({
+  title: "Termos de Serviço",
   description:
-    "Termos de Serviço da PortugalIPTV. Condições de utilização do website, subscrições IPTV Portugal, pagamentos, cancelamento e contacto.",
-};
+    "Termos de Serviço da PortugalIPTV: utilização do website, subscrições IPTV Portugal, pagamentos e contacto.",
+  path: "/terms",
+});
 
 const sections = [
   {

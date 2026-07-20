@@ -2,13 +2,15 @@ import Link from "next/link";
 import { site } from "@/data/content";
 
 export default function Footer() {
+  const year = new Date().getFullYear();
+
   return (
     <footer className="mt-auto border-t border-line bg-black">
       <div className="section-shell grid gap-12 py-16 md:grid-cols-4 md:gap-8">
         <div className="md:col-span-1">
           <p className="text-[16px] font-semibold text-white">PortugalIPTV</p>
           <p className="mt-4 max-w-xs text-[13px] leading-[1.4] tracking-[-0.16px] text-slate">
-            IPTV Portugal — o melhor serviço para comprar IPTV online, ver canais IPTV PT e desporto em 4K.
+            Serviço IPTV para Portugal — canais PT, desporto e VOD, com instalação guiada e suporte contínuo.
           </p>
         </div>
 
@@ -17,22 +19,22 @@ export default function Footer() {
           <ul className="space-y-3 text-[14px] text-footer">
             <li>
               <Link href="/" className="hover:text-white">
-                Início — IPTV Portugal
+                Início
               </Link>
             </li>
             <li>
               <Link href="/subscriptions" className="hover:text-white">
-                Comprar IPTV / Planos
+                Planos e preços
               </Link>
             </li>
             <li>
               <Link href="/renew" className="hover:text-white">
-                Renovar IPTV
+                Renovar
               </Link>
             </li>
             <li>
               <Link href="/channels" className="hover:text-white">
-                Lista de canais
+                Canais
               </Link>
             </li>
             <li>
@@ -42,17 +44,17 @@ export default function Footer() {
             </li>
             <li>
               <Link href="/blog" className="hover:text-white">
-                Blog IPTV
+                Blog
               </Link>
             </li>
             <li>
               <Link href="/#faq" className="hover:text-white">
-                FAQ IPTV
+                FAQ
               </Link>
             </li>
             <li>
               <Link href="/why-us" className="hover:text-white">
-                Porquê escolher-nos
+                Sobre nós
               </Link>
             </li>
           </ul>
@@ -87,17 +89,28 @@ export default function Footer() {
         <div>
           <p className="label mb-4">Contacto</p>
           <ul className="space-y-3 text-[14px] text-footer">
-            <li>{site.email}</li>
+            <li>
+              <a href={`mailto:${site.email}`} className="hover:text-white">
+                {site.email}
+              </a>
+            </li>
+            <li>
+              <Link href="/why-us" className="hover:text-white">
+                Quem somos e como ajudamos
+              </Link>
+            </li>
           </ul>
-          <Link href="/subscriptions" className="btn btn-ghost mt-6" aria-label="Buy IPTV Now — Comprar IPTV Portugal">
-            Comprar IPTV Agora
+          <Link href="/subscriptions" className="btn btn-ghost mt-6" aria-label="Ver planos PortugalIPTV">
+            Ver planos
           </Link>
         </div>
       </div>
 
       <div className="border-t border-line">
         <div className="section-shell flex flex-col gap-2 py-5 text-[13px] text-footer sm:flex-row sm:justify-between">
-          <p>© 2025 PortugalIPTV · IPTV PT</p>
+          <p>
+            © {year} {site.name}
+          </p>
           <p>Ativação rápida · garantia 7 dias</p>
         </div>
       </div>

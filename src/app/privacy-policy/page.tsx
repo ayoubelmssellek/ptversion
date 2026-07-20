@@ -1,14 +1,14 @@
-import type { Metadata } from "next";
 import Link from "next/link";
 import Breadcrumbs from "@/components/Breadcrumbs";
 import { site } from "@/data/content";
-import { siteConfig } from "@/lib/seo";
+import { buildMetadata, siteConfig } from "@/lib/seo";
 
-export const metadata: Metadata = {
-  title: "Política de Privacidade — PortugalIPTV",
+export const metadata = buildMetadata({
+  title: "Política de Privacidade",
   description:
-    "Política de Privacidade da PortugalIPTV. Como recolhemos, utilizamos, armazenamos e protegemos os dados pessoais dos nossos utilizadores.",
-};
+    "Política de Privacidade da PortugalIPTV: como recolhemos, utilizamos e protegemos os dados pessoais (RGPD).",
+  path: "/privacy-policy",
+});
 
 const sections = [
   {

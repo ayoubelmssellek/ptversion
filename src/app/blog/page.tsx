@@ -2,13 +2,16 @@ import Image from "next/image";
 import Link from "next/link";
 import type { Metadata } from "next";
 import Breadcrumbs from "@/components/Breadcrumbs";
+import RelatedContent from "@/components/RelatedContent";
 import { posts } from "@/data/blog";
+import { buildMetadata } from "@/lib/seo";
 
-export const metadata: Metadata = {
+export const metadata: Metadata = buildMetadata({
   title: "Blog IPTV Portugal — Guias e Dicas",
   description:
-    "Guias IPTV Portugal: melhor IPTV player, IPTV Smarters, Smart TV IPTV, Android e Apple TV. Dicas de instalação e streaming 4K.",
-};
+    "Blog IPTV Portugal: como escolher serviço, melhores apps, stream em direto e instalação em iPhone e Apple TV.",
+  path: "/blog",
+});
 
 export default function BlogPage() {
   return (
@@ -19,7 +22,7 @@ export default function BlogPage() {
           { name: "Blog IPTV", path: "/blog" },
         ]}
       />
-      <p className="label">Journal</p>
+      <p className="label">Guias e dicas</p>
       <h1 className="mt-4 text-[40px] tracking-[-1.2px] text-white md:text-[48px]">
         Blog IPTV Portugal
       </h1>
@@ -55,6 +58,31 @@ export default function BlogPage() {
           Guias de instalação
         </Link>
       </div>
+      <RelatedContent
+        title="Clusters relacionados"
+        links={[
+          {
+            href: "/installation-guides",
+            label: "Hub de instalação",
+            description: "Tutoriais por dispositivo.",
+          },
+          {
+            href: "/subscriptions",
+            label: "Comprar IPTV",
+            description: "Planos e preços.",
+          },
+          {
+            href: "/channels",
+            label: "Canais IPTV Portugal",
+            description: "O que pode ver em direto.",
+          },
+          {
+            href: "/why-us",
+            label: "Porquê a PortugalIPTV",
+            description: "Diferenciação do serviço.",
+          },
+        ]}
+      />
     </div>
   );
 }

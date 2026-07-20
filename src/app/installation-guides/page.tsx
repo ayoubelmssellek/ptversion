@@ -1,18 +1,16 @@
 import Link from "next/link";
 import type { Metadata } from "next";
 import Breadcrumbs from "@/components/Breadcrumbs";
+import RelatedContent from "@/components/RelatedContent";
 import { guides } from "@/data/guides";
+import { buildMetadata } from "@/lib/seo";
 
-export const metadata: Metadata = {
-  title: "Instalar IPTV — Smart TV, App e Box IPTV",
+export const metadata: Metadata = buildMetadata({
+  title: "Instalar IPTV — Smart TV, App e Box",
   description:
-    "Como instalar IPTV em Portugal: melhor app IPTV para Smart TV, IPTV Android, box IPTV Android e Fire Stick. Depois de comprar IPTV, siga o guia.",
-  openGraph: {
-    title: "Instalar IPTV — Smart TV, App e Box | PortugalIPTV",
-    description:
-      "Guias para IPTV app, Smart TV e box para IPTV. Ativação rápida após comprar o seu serviço IPTV.",
-  },
-};
+    "Como instalar IPTV em Portugal: Smart TV, Fire Stick, Android, Windows, iOS e MAG. Guias passo a passo após comprar IPTV.",
+  path: "/installation-guides",
+});
 
 export default function InstallationGuidesPage() {
   return (
@@ -53,6 +51,41 @@ export default function InstallationGuidesPage() {
           </article>
         ))}
       </div>
+      <RelatedContent
+        title="Depois de instalar"
+        links={[
+          {
+            href: "/subscriptions",
+            label: "Escolher um plano",
+            description: "Compre e receba as credenciais.",
+          },
+          {
+            href: "/blog/iptv-smarters-pro-portugal",
+            label: "IPTV Smarters Pro Portugal",
+            description: "Login Xtream e erros comuns.",
+          },
+          {
+            href: "/blog/iptv-android-portugal-como-instalar",
+            label: "IPTV Android Portugal",
+            description: "Instalar sem APKs duvidosos.",
+          },
+          {
+            href: "/blog/iptv-box-portugal",
+            label: "Box IPTV Portugal",
+            description: "Fire Stick e Android box.",
+          },
+          {
+            href: "/blog/iptv-legal-portugal",
+            label: "IPTV é legal em Portugal?",
+            description: "Contexto sem listas piratas.",
+          },
+          {
+            href: "/channels",
+            label: "Canais Sport TV e PT",
+            description: "Confirme o catálogo.",
+          },
+        ]}
+      />
     </div>
   );
 }

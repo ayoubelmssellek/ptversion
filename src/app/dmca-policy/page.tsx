@@ -1,13 +1,13 @@
-import type { Metadata } from "next";
 import Breadcrumbs from "@/components/Breadcrumbs";
 import { site } from "@/data/content";
-import { siteConfig } from "@/lib/seo";
+import { buildMetadata, siteConfig } from "@/lib/seo";
 
-export const metadata: Metadata = {
-  title: "Política DMCA — PortugalIPTV",
+export const metadata = buildMetadata({
+  title: "Política DMCA",
   description:
-    "Política DMCA da PortugalIPTV. Como reportar infrações de direitos de autor e o processo de análise de notificações.",
-};
+    "Política DMCA da PortugalIPTV: como reportar infrações de direitos de autor e o processo de análise.",
+  path: "/dmca-policy",
+});
 
 export default function DmcaPage() {
   return (

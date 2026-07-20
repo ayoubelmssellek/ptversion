@@ -1,13 +1,13 @@
-import type { Metadata } from "next";
 import Breadcrumbs from "@/components/Breadcrumbs";
 import { site } from "@/data/content";
-import { siteConfig } from "@/lib/seo";
+import { buildMetadata, siteConfig } from "@/lib/seo";
 
-export const metadata: Metadata = {
-  title: "Política de Reembolso — PortugalIPTV",
+export const metadata = buildMetadata({
+  title: "Política de Reembolso",
   description:
-    "Política de Reembolso da PortugalIPTV. Condições, elegibilidade e procedimento para solicitar reembolso do serviço IPTV Portugal.",
-};
+    "Política de Reembolso da PortugalIPTV: elegibilidade, prazo de 7 dias e como solicitar reembolso do serviço IPTV.",
+  path: "/refund-policy",
+});
 
 export default function RefundPolicyPage() {
   return (
@@ -23,9 +23,10 @@ export default function RefundPolicyPage() {
         <p className="label">Legal</p>
         <h1 className="mt-4 text-[40px] tracking-[-1.2px] text-white md:text-[48px]">Política de Reembolso</h1>
         <p className="mt-6 text-[15px] leading-[1.6] text-slate">
-          A {site.name} oferece um período de teste gratuito de 24 horas para que possa avaliar o nosso serviço antes
-          de efetuar qualquer pagamento. Recomendamos vivamente que utilize este período para verificar a
-          compatibilidade com os seus dispositivos.
+          A {site.name} recomenda um <strong className="text-white">teste gratuito de 24 horas</strong> (sob pedido ao
+          suporte) para avaliar compatibilidade antes de pagar. Após a compra, aplica-se uma{" "}
+          <strong className="text-white">garantia de satisfação de 7 dias</strong> nos termos abaixo. Isto não é IPTV
+          grátis ilimitado — o teste e a garantia existem para reduzir risco na primeira experiência.
         </p>
       </header>
 
@@ -33,9 +34,9 @@ export default function RefundPolicyPage() {
         <section>
           <h2 className="text-[20px] tracking-[-0.3px] text-white md:text-[22px]">Política de Reembolso</h2>
           <p className="mt-4 text-[15px] leading-[1.6] text-slate">
-            Dada a natureza digital do nosso serviço, não oferecemos reembolsos após a ativação da subscrição.
-            Recomendamos a utilização do período de teste gratuito para verificar a compatibilidade com os seus
-            dispositivos e a qualidade do serviço antes de subscrever.
+            Pedidos de reembolso no âmbito da garantia de 7 dias são analisados caso a caso. Utilizar o teste de 24 horas
+            antes de pagar continua a ser a melhor forma de validar dispositivos e rede. Após aprovação, o valor é
+            devolvido ao método de pagamento original.
           </p>
         </section>
 
@@ -53,8 +54,8 @@ export default function RefundPolicyPage() {
             </li>
             <li>Cobrança duplicada ou erro de pagamento verificado e confirmado.</li>
             <li>
-              Cancelamento solicitado nas primeiras 24 horas após a ativação inicial, desde que o serviço não tenha
-              sido utilizado.
+              Cancelamento solicitado dentro da garantia de 7 dias após a ativação inicial, sujeito a análise e às
+              exclusões listadas abaixo.
             </li>
           </ul>
         </section>
@@ -73,7 +74,7 @@ export default function RefundPolicyPage() {
               Velocidade de internet insuficiente do lado do cliente (mínimo recomendado: 10 Mbps para HD, 25 Mbps
               para 4K).
             </li>
-            <li>Subscrições com mais de 24 horas de utilização ativa.</li>
+            <li>Subscrições fora do prazo da garantia de 7 dias ou uso abusivo do serviço (partilha massiva, revenda).</li>
             <li>Conteúdo bloqueado devido a restrições geográficas locais.</li>
           </ul>
         </section>

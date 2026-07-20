@@ -11,9 +11,11 @@
 # Testing
 /coverage
 
-# Next.js
+# Next.js / caches
 /.next/
 /out/
+/.turbo/
+.turbo/
 
 # Production / build
 /build
@@ -23,6 +25,7 @@
 .DS_Store
 Thumbs.db
 *.pem
+*.key
 
 # Debug / logs
 npm-debug.log*
@@ -31,10 +34,11 @@ yarn-error.log*
 .pnpm-debug.log*
 *.log
 
-# Env files
+# Environment / secrets — never commit
 .env
 .env.*
 !.env.example
+!.env*.example
 
 # Vercel
 .vercel
@@ -43,6 +47,19 @@ yarn-error.log*
 *.tsbuildinfo
 next-env.d.ts
 
-# IDE
+# IDE / editor
 .idea/
 .vscode/
+*.swp
+*.swo
+
+# SEO ops — private GSC exports (keep README)
+/seo-ops/*.csv
+/seo-ops/*.tsv
+/seo-ops/gsc-*
+!/seo-ops/README.md
+
+# Local scratch / OS
+*.local
+.DS_Store
+Thumbs.db

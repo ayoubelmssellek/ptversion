@@ -11,6 +11,8 @@ const dmSans = DM_Sans({
   weight: ["400", "500", "600"],
 });
 
+const ogImage = new URL(siteConfig.ogImage, siteConfig.url).toString();
+
 export const metadata: Metadata = {
   metadataBase: new URL(siteConfig.url),
   title: {
@@ -18,18 +20,6 @@ export const metadata: Metadata = {
     template: "%s | PortugalIPTV",
   },
   description: siteConfig.defaultDescription,
-  keywords: [
-    "iptv portugal",
-    "melhor iptv portugal",
-    "comprar iptv",
-    "iptv preço",
-    "serviço iptv",
-    "iptv pt",
-    "iptv 4k portugal",
-    "iptv em portugal",
-    "buy iptv portugal",
-    "canais iptv",
-  ],
   authors: [{ name: "PortugalIPTV" }],
   creator: "PortugalIPTV",
   openGraph: {
@@ -39,17 +29,20 @@ export const metadata: Metadata = {
     siteName: siteConfig.name,
     title: siteConfig.defaultTitle,
     description: siteConfig.defaultDescription,
+    images: [
+      {
+        url: ogImage,
+        width: 1200,
+        height: 630,
+        alt: "PortugalIPTV — IPTV Portugal",
+      },
+    ],
   },
   twitter: {
     card: "summary_large_image",
     title: siteConfig.defaultTitle,
     description: siteConfig.defaultDescription,
-  },
-  alternates: {
-    canonical: siteConfig.url,
-    languages: {
-      "pt-PT": siteConfig.url,
-    },
+    images: [ogImage],
   },
   robots: {
     index: true,

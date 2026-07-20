@@ -27,11 +27,11 @@ export default function ChannelsHero({ floatingLogos }: ChannelsHeroProps) {
           <div>
             <p className="animate-rise label text-white/60">Canais IPTV Portugal</p>
             <h1 className="animate-rise-delay-1 mt-5 max-w-2xl text-[40px] tracking-[-1.2px] text-white md:text-[52px] lg:text-[56px]">
-              Televisão portuguesa sem limites
+              Canais IPTV Portugal — PT e desporto
             </h1>
             <p className="animate-rise-delay-2 mt-6 max-w-xl text-[16px] leading-[1.5] text-slate md:text-[18px]">
-              O melhor IPTV Portugal para ver os seus canais favoritos, desporto português e entretenimento premium.
-              Canais internacionais incluídos como benefício extra para quem vive em Portugal.
+              RTP, SIC, TVI, Sport TV e Benfica TV no mesmo serviço — com foco no que as casas em Portugal veem de
+              verdade. Internacionais entram como extra, não como desculpa para listas infinitas.
             </p>
             <div className="animate-rise-delay-2 mt-8 flex flex-wrap gap-3">
               <Link href="/subscriptions" className="btn btn-solid" aria-label="Comprar IPTV Portugal">

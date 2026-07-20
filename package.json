@@ -6,7 +6,9 @@
     "dev": "next dev",
     "build": "next build",
     "start": "next start",
-    "lint": "eslint"
+    "lint": "eslint",
+    "seo:match": "node scripts/seo-match-gsc.mjs",
+    "seo:inventory": "node scripts/seo-inventory.mjs"
   },
   "dependencies": {
     "lucide-react": "^1.24.0",

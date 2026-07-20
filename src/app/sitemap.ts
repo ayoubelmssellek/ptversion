@@ -1,41 +1,28 @@
 import type { MetadataRoute } from "next";
-import { posts } from "@/data/blog";
-import { guides } from "@/data/guides";
+import { getSitemapEntries } from "@/lib/sitemap-data";
 import { siteConfig } from "@/lib/seo";
 
+/**
+ * Dynamic /sitemap.xml — single source of truth for indexable URLs.
+ * Excludes noindex funnels (/checkout, /thank-you) and /api/*.
+ */
 export default function sitemap(): MetadataRoute.Sitemap {
-  const base = siteConfig.url;
-  const staticRoutes = [
-    "",
-    "/subscriptions",
-    "/channels",
-    "/installation-guides",
-    "/blog",
-    "/why-us",
-    "/privacy-policy",
-    "/terms",
-    "/refund-policy",
-    "/dmca-policy",
-  ].map((path) => ({
-    url: `${base}${path}`,
-    lastModified: new Date(),
-    changeFrequency: "weekly" as const,
-    priority: path === "" ? 1 : 0.7,
-  }));
+  const base = siteConfig.url.replace(/\/$/, "");
 
-  const blogRoutes = posts.map((post) => ({
-    url: `${base}/blog/${post.slug}`,
-    lastModified: new Date(post.date),
-    changeFrequency: "monthly" as const,
-    priority: 0.6,
-  }));
+  const entries = getSitemapEntries();
+  const seen = new Set<string>();
 
-  const guideRoutes = guides.map((guide) => ({
-    url: `${base}/installation-guides/${guide.slug}`,
-    lastModified: new Date(),
-    changeFrequency: "monthly" as const,
-    priority: 0.65,
-  }));
-
-  return [...staticRoutes, ...blogRoutes, ...guideRoutes];
+  return entries.flatMap((entry) => {
+    const url = !entry.path || entry.path === "/" ? base : `${base}${entry.path}`;
+    if (seen.has(url)) return [];
+    seen.add(url);
+    return [
+      {
+        url,
+        lastModified: new Date(entry.lastModified),
+        changeFrequency: entry.changeFrequency,
+        priority: entry.priority,
+      },
+    ];
+  });
 }

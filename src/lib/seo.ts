@@ -1,64 +1,105 @@
 import type { Metadata } from "next";
+import { getFamilyPlanPrice, getPlans } from "@/lib/plan-pricing";
 
 export const siteConfig = {
   name: "PortugalIPTV",
-  url: process.env.NEXT_PUBLIC_SITE_URL || "https://portugaliptvpro.shop",
+  url: (process.env.NEXT_PUBLIC_SITE_URL || "https://portugaliptvpro.shop").replace(/\/$/, ""),
   locale: "pt_PT",
   language: "pt-PT",
   country: "Portugal",
-  defaultTitle: "Melhor IPTV Portugal | Comprar IPTV 4K — PortugalIPTV",
+  defaultTitle: "IPTV Portugal — PortugalIPTV | canais PT e desporto",
   defaultDescription:
-    "Comprar IPTV Portugal com PortugalIPTV: o melhor IPTV em Portugal com canais PT, Sport TV, filmes e IPTV 4K Portugal. Veja o IPTV preço e escolha o seu serviço IPTV com ativação rápida.",
+    "IPTV Portugal com a PortugalIPTV: canais PT, Sport TV, VOD e planos com 1–3 ligações. Ativação com suporte em português.",
+  /** Absolute URL for default social / Open Graph image (1200×630-class). */
+  ogImage: "/og-default.png",
 };
+
+function absoluteOgImage(): string {
+  return new URL(siteConfig.ogImage, siteConfig.url).toString();
+}
 
 type BuildMetadataInput = {
-  title?: string;
-  description?: string;
-  path?: string;
+  title: string;
+  description: string;
+  path: string;
   noIndex?: boolean;
+  type?: "website" | "article";
+  publishedTime?: string;
+  modifiedTime?: string;
+  image?: string;
 };
 
+/** Unique absolute title + per-URL canonical/OG. Avoids title-template doubling. */
 export function buildMetadata({
   title,
-  description = siteConfig.defaultDescription,
-  path = "/",
+  description,
+  path,
   noIndex = false,
-}: BuildMetadataInput = {}): Metadata {
-  const pageTitle = title
-    ? title.includes("PortugalIPTV")
-      ? title
-      : `${title} | PortugalIPTV`
-    : siteConfig.defaultTitle;
-  const url = new URL(path, siteConfig.url).toString();
+  type = "website",
+  publishedTime,
+  modifiedTime,
+  image,
+}: BuildMetadataInput): Metadata {
+  const pageTitle = title.includes("PortugalIPTV") ? title : `${title} | PortugalIPTV`;
+  const canonical =
+    !path || path === "/"
+      ? siteConfig.url
+      : `${siteConfig.url}${path.startsWith("/") ? path : `/${path}`}`;
+  const ogImageUrl = image
+    ? image.startsWith("http")
+      ? image
+      : new URL(image, siteConfig.url).toString()
+    : absoluteOgImage();
 
   return {
-    title: title ? { absolute: pageTitle } : undefined,
+    title: { absolute: pageTitle },
     description,
-    alternates: { canonical: url },
+    alternates: {
+      canonical,
+      languages: { "pt-PT": canonical },
+    },
     openGraph: {
-      type: "website",
+      type,
       locale: siteConfig.locale,
-      url,
+      url: canonical,
       siteName: siteConfig.name,
       title: pageTitle,
       description,
+      images: [
+        {
+          url: ogImageUrl,
+          width: 1200,
+          height: 630,
+          alt: `${siteConfig.name} — IPTV Portugal`,
+        },
+      ],
+      ...(publishedTime ? { publishedTime } : {}),
+      ...(modifiedTime ? { modifiedTime } : {}),
     },
     twitter: {
       card: "summary_large_image",
       title: pageTitle,
       description,
+      images: [ogImageUrl],
     },
-    robots: noIndex ? { index: false, follow: false } : { index: true, follow: true },
+    robots: noIndex
+      ? { index: false, follow: false, googleBot: { index: false, follow: false } }
+      : { index: true, follow: true },
   };
 }
 
 export function organizationJsonLd() {
+  const logo = absoluteOgImage();
   return {
     "@context": "https://schema.org",
     "@type": "Organization",
+    "@id": `${siteConfig.url}/#organization`,
     name: siteConfig.name,
     url: siteConfig.url,
+    logo,
+    image: logo,
     description: siteConfig.defaultDescription,
+    email: "support@portugaliptvpro.shop",
     areaServed: {
       "@type": "Country",
       name: "Portugal",
@@ -68,22 +109,54 @@ export function organizationJsonLd() {
       email: "support@portugaliptvpro.shop",
       contactType: "customer support",
       availableLanguage: ["Portuguese", "English"],
+      areaServed: "PT",
     },
   };
 }
 
+/** WebSite without fake SearchAction (no on-site search UI). */
 export function websiteJsonLd() {
   return {
     "@context": "https://schema.org",
     "@type": "WebSite",
+    "@id": `${siteConfig.url}/#website`,
     name: siteConfig.name,
     url: siteConfig.url,
     inLanguage: siteConfig.language,
     description: siteConfig.defaultDescription,
-    potentialAction: {
-      "@type": "SearchAction",
-      target: `${siteConfig.url}/blog?q={search_term_string}`,
-      "query-input": "required name=search_term_string",
+    publisher: { "@id": `${siteConfig.url}/#organization` },
+  };
+}
+
+/** Aggregate offer prices derived from live plan env/defaults — never hardcode fake floors. */
+export function serviceJsonLd() {
+  const { one, two } = getPlans();
+  const allPrices = [...one, ...two, { price: getFamilyPlanPrice() }].map((p) => p.price);
+  const lowPrice = Math.min(...allPrices);
+  const highPrice = Math.max(...allPrices);
+  const offerCount = one.length + two.length + 1;
+
+  return {
+    "@context": "https://schema.org",
+    "@type": "Service",
+    name: "Serviço IPTV Portugal — PortugalIPTV",
+    serviceType: "IPTV Subscription",
+    provider: { "@id": `${siteConfig.url}/#organization` },
+    areaServed: {
+      "@type": "Country",
+      name: "Portugal",
+    },
+    description:
+      "Serviço IPTV em Portugal com canais em direto, desporto, VOD e qualidade até 4K. Planos mensais e anuais com ativação rápida.",
+    url: `${siteConfig.url}/subscriptions`,
+    offers: {
+      "@type": "AggregateOffer",
+      priceCurrency: "EUR",
+      lowPrice: lowPrice.toFixed(2),
+      highPrice: highPrice.toFixed(2),
+      offerCount,
+      url: `${siteConfig.url}/subscriptions`,
+      availability: "https://schema.org/InStock",
     },
   };
 }
@@ -122,13 +195,13 @@ type OfferPlan = {
   price: number;
 };
 
-/** Product + Offer schema for commercial IPTV plans (Portugal). */
+/** Product + Offer schema — use on /subscriptions only to avoid duplicate Products. */
 export function productOffersJsonLd(plans: OfferPlan[]) {
   return plans.map((plan) => ({
     "@context": "https://schema.org",
     "@type": "Product",
-    name: `${plan.label} — PortugalIPTV`,
-    description: `Serviço IPTV Portugal (${plan.label}). Canais IPTV, desporto e streaming 4K. Ideal para comprar IPTV online.`,
+    name: `Plano PortugalIPTV ${plan.label}`,
+    description: `Subscrição IPTV Portugal (${plan.label}). Canais em direto, desporto e streaming até 4K.`,
     brand: {
       "@type": "Brand",
       name: siteConfig.name,
@@ -146,4 +219,68 @@ export function productOffersJsonLd(plans: OfferPlan[]) {
       },
     },
   }));
+}
+
+export function articleJsonLd(input: {
+  title: string;
+  description: string;
+  path: string;
+  datePublished: string;
+  dateModified?: string;
+  image?: string;
+}) {
+  const url = new URL(input.path, siteConfig.url).toString();
+  const image = input.image
+    ? input.image.startsWith("http")
+      ? input.image
+      : new URL(input.image, siteConfig.url).toString()
+    : absoluteOgImage();
+
+  return {
+    "@context": "https://schema.org",
+    "@type": "Article",
+    headline: input.title,
+    description: input.description,
+    datePublished: input.datePublished,
+    dateModified: input.dateModified || input.datePublished,
+    inLanguage: siteConfig.language,
+    mainEntityOfPage: url,
+    image: [image],
+    author: {
+      "@type": "Organization",
+      name: siteConfig.name,
+      url: siteConfig.url,
+    },
+    publisher: {
+      "@type": "Organization",
+      name: siteConfig.name,
+      url: siteConfig.url,
+      logo: {
+        "@type": "ImageObject",
+        url: absoluteOgImage(),
+      },
+    },
+  };
+}
+
+export function howToJsonLd(input: {
+  name: string;
+  description: string;
+  path: string;
+  steps: { title: string; body: string }[];
+}) {
+  return {
+    "@context": "https://schema.org",
+    "@type": "HowTo",
+    name: input.name,
+    description: input.description,
+    inLanguage: siteConfig.language,
+    url: new URL(input.path, siteConfig.url).toString(),
+    step: input.steps.map((step, index) => ({
+      "@type": "HowToStep",
+      position: index + 1,
+      name: step.title,
+      text: step.body,
+    })),
+  };
 }

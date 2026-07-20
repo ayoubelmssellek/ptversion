@@ -2,217 +2,441 @@ export type Guide = {
   slug: string;
   title: string;
   short: string;
+  seoTitle?: string;
+  seoDescription?: string;
   intro: string;
   needs: string[];
   steps: { title: string; body: string }[];
   tips: string[];
+  sections?: { heading: string; paragraphs: string[] }[];
+  faqs?: { q: string; a: string }[];
 };
 
 export const guides: Guide[] = [
   {
-    slug: "firestick",
-    title: "Fire Stick / Android Box",
-    short: "Instale IPTV Smarters Pro ou outro IPTV player no Fire Stick e inicie sessão.",
-    intro:
-      "Fire Stick e Android boxes são formas simples de usar IPTV Portugal no ecrã grande. Instale um IPTV smart player como IPTV Smarters e ligue com Xtream ou M3U.",
-    needs: [
-      "Fire Stick or Android box online",
-      "Stable wifi (15–20 Mbps recommended)",
-      "Active PortugalIPTV credentials",
-      "Downloader / Play Store access",
-    ],
-    steps: [
-      {
-        title: "Enable unknown sources (Fire Stick)",
-        body: "Open Settings → My Fire TV → Developer Options and allow apps from unknown sources if you sideload a player.",
-      },
-      {
-        title: "Install a player",
-        body: "Install IPTV Smarters, TiviMate, or a similar player from the store or a trusted APK source.",
-      },
-      {
-        title: "Add your account",
-        body: "Choose Xtream Codes API, then enter server URL, username, and password from your confirmation email.",
-      },
-      {
-        title: "Load the guide",
-        body: "Wait for live categories and VOD shelves to populate, then pin favorites for quick access.",
-      },
-    ],
-    tips: [
-      "Use 5 GHz wifi when possible for 4K events.",
-      "Clear the player cache if channels fail to refresh.",
-      "Keep only one simultaneous stream per connection.",
-    ],
-  },
-  {
     slug: "android",
-    title: "Android Phones, Tablets & TVs",
-    short: "Android app for IPTV: IPTV Smarters e IPTV app Android em telemóvel ou TV.",
+    title: "IPTV Android Portugal — telemóvel, tablet e TV",
+    short:
+      "Como instalar IPTV Android Portugal com Xtream Codes: telemóvel, tablet, Android TV e Google TV. Passo a passo em português.",
+    seoTitle: "IPTV Android Portugal — Como instalar (telemóvel e TV)",
+    seoDescription:
+      "Guia completo IPTV Android Portugal: instalar IPTV Smarters, login Xtream Codes e ver canais PT no telemóvel, tablet ou Android TV.",
     intro:
-      "No Android, uma android app for IPTV ou IPTV app Android (como IPTV Smarters Pro) permite ver o serviço IPTV em minutos.",
+      "Se procura IPTV Android Portugal, este guia cobre telemóvel, tablet, Android TV e Google TV. Em poucos minutos instala um player (IPTV Smarters ou similar), inicia sessão com Xtream Codes e acede a canais portugueses, desporto e VOD. As credenciais chegam por email após ativar um plano em PortugalIPTV.",
     needs: [
-      "Android 8+ device or Google TV",
-      "Google Play access",
-      "PortugalIPTV username / password / server",
+      "Dispositivo Android (telemóvel, tablet, Android TV ou Google TV)",
+      "Internet estável (Wi‑Fi 5 GHz recomendado para HD/FHD)",
+      "Conta Google / Play Store ativa",
+      "Credenciais PortugalIPTV: URL do servidor, utilizador e palavra-passe",
+      "Plano ativo (uma ligação por ecrã em simultâneo, conforme o pacote)",
     ],
     steps: [
       {
-        title: "Open Google Play",
-        body: "Search for IPTV Smarters Pro, TiviMate, or IBO Player and install.",
+        title: "Ativar o serviço e guardar as credenciais",
+        body: "Em portugaliptvpro.shop escolha o plano e conclua a compra. No email de confirmação encontra URL do servidor, utilizador e palavra-passe (Xtream Codes). Guarde-os — vai precisar deles no player Android.",
       },
       {
-        title: "Launch and select login type",
-        body: "Pick Xtream Codes API for the best EPG and VOD organization.",
+        title: "Instalar o player na Play Store",
+        body: "Abra a Play Store e procure IPTV Smarters ou IPTV Smarters Pro. Em Android TV / Google TV use o teclado no ecrã. Evite APKs de sites desconhecidos: preferimos a loja oficial para atualizações e estabilidade.",
       },
       {
-        title: "Enter credentials",
-        body: "Paste server URL, username, and password exactly as emailed.",
+        title: "Abrir o app e escolher Xtream Codes API",
+        body: "Ao abrir o Smarters, escolha Login with Xtream Codes API (não M3U, salvo indicação). Introduza exatamente: Name (qualquer nome, ex. Casa), Username, Password e URL do servidor do email — sem espaços extra.",
       },
       {
-        title: "Sync EPG",
-        body: "Allow the guide to sync once, then create favorites for sports and primetime.",
+        title: "Carregar canais em direto e VOD",
+        body: "Aguarde o download das categorias. Em Live TV encontra canais PT (RTP, SIC, TVI), Sport TV e internacionais. Em Movies / Series acede ao VOD. Fixe favoritos para acesso rápido no dia-a-dia.",
+      },
+      {
+        title: "Otimizar rede e qualidade",
+        body: "Ligue o telemóvel ou a box à rede 5 GHz se possível. Em eventos 4K, feche outras apps e evite VPN lenta. Se bufferar, baixe temporariamente a qualidade no player ou reinicie o router.",
+      },
+      {
+        title: "Android TV / Google TV — atalho na TV",
+        body: "Na Android TV, mova o Smarters para a linha de apps favoritas. Use o comando de voz ou o menu de apps para abrir mais depressa. Uma ligação contratada = um ecrã em simultâneo.",
       },
     ],
     tips: [
-      "Android TV remotes work best in fullscreen player mode.",
-      "Disable battery optimization for the player app on phones.",
+      "IPTV Portugal gratis Android em sites duvidosos costuma falhar em jogos — prefira plano ativo com suporte.",
+      "Se o login falhar, copie URL/utilizador/password de novo do email (erros de digitação são a causa nº 1).",
+      "Limpe cache do Smarters em Definições Android → Apps se as categorias não atualizarem.",
+      "Tablet e telemóvel partilham a mesma lógica; na TV use Wi‑Fi forte ou cabo via adaptador.",
     ],
-  },
-  {
-    slug: "windows-mac",
-    title: "Windows PCs / Macs",
-    short: "IPTV Windows e IPTV PC: configure o IPTV player Windows no desktop.",
-    intro:
-      "IPTV Windows e IPTV PC são ideais para multitasking. Use um IPTV player Windows, importe as credenciais e mantenha o guia ao lado do trabalho.",
-    needs: [
-      "Windows 10/11 or macOS Monterey+",
-      "Desktop player (Smarters, VLC, or similar)",
-      "Your playlist or Xtream fields",
-    ],
-    steps: [
+    sections: [
       {
-        title: "Download a desktop player",
-        body: "Install IPTV Smarters Desktop, or use VLC for M3U playback.",
+        heading: "IPTV Portugal Android — telemóvel vs TV",
+        paragraphs: [
+          "No telemóvel Android, o Smarters funciona bem em Wi‑Fi e em dados móveis (consumo elevado em HD). No tablet, o ecrã maior ajuda a navegar categorias e EPG. Em Android TV / Google TV o mesmo login Xtream carrega canais e VOD no ecrã grande — ideal para Sport TV e filmes.",
+          "A diferença prática é a rede: na sala, evite saturar o Wi‑Fi com downloads. Se tiver duas pessoas a ver ao mesmo tempo, precisa de um plano com duas ligações. Consulte os planos em /subscriptions e o catálogo em /channels.",
+        ],
       },
       {
-        title: "Create a new playlist",
-        body: "Add Xtream Codes details or paste the M3U URL from your welcome mail.",
+        heading: "Xtream Codes vs lista M3U no Android",
+        paragraphs: [
+          "Xtream Codes API é o método recomendado em PortugalIPTV: URL + utilizador + password. A lista M3U também funciona em alguns players, mas o Xtream costuma atualizar categorias e EPG com menos atrito. Se o suporte enviar M3U, escolha Add Playlist / M3U no player e cole o link HTTPS completo.",
+          "Não partilhe as credenciais em grupos públicos. Cada ligação é para uso doméstico conforme o plano — partilha excessiva pode degradar a experiência ou violar os termos.",
+        ],
       },
       {
-        title: "Refresh categories",
-        body: "Load live groups and VOD, then sort by country or genre.",
-      },
-      {
-        title: "Hardware acceleration",
-        body: "Enable GPU decoding in player settings for smoother 4K on capable machines.",
+        heading: "Problemas comuns em IPTV Android Portugal",
+        paragraphs: [
+          "Buffering: teste outro canal HD; se todos falharem, reinicie router e player. App fecha sozinho: atualize o Smarters na Play Store e libere espaço. Canais em falta: force refresh no player ou peça atualização ao suporte WhatsApp.",
+          "Para um guia comercial mais longo sobre instalação Android, veja também o artigo no blog. Este guia é o HowTo oficial passo a passo.",
+        ],
       },
     ],
-    tips: [
-      "Wired ethernet beats congested wifi for marathon sports days.",
-      "Create separate favorites for work-safe daytime channels.",
+    faqs: [
+      {
+        q: "Como instalar IPTV Android Portugal de forma estável?",
+        a: "Instale IPTV Smarters na Play Store, use Xtream Codes com as credenciais do email e ligue Wi‑Fi 5 GHz. Evite APKs de fontes desconhecidas.",
+      },
+      {
+        q: "IPTV Portugal gratis Android funciona bem?",
+        a: "Listas “grátis” costumam falhar em desporto e mudam sem aviso. Um plano ativo com suporte em português é mais fiável para Liga Portugal e Sport TV.",
+      },
+      {
+        q: "Posso usar o mesmo login no telemóvel e na TV?",
+        a: "Sim, mas cada ecrã em simultâneo conta como uma ligação. Escolha 1, 2 ou 3 conexões conforme a casa.",
+      },
     ],
   },
   {
     slug: "smart-tv",
-    title: "Smart TVs (All Brands)",
-    short: "IPTV for Smart TV: Samsung, LG, Android TV com Smart IPTV ou Smarters.",
+    title: "IPTV Smart TV Portugal — Samsung, LG e Android TV",
+    short:
+      "Instalar IPTV Smart TV Portugal: Samsung, LG e Android TV com players da loja e login Xtream Codes.",
+    seoTitle: "IPTV Smart TV Portugal — Samsung, LG e Android TV",
+    seoDescription:
+      "Guia IPTV Smart TV Portugal: instalar em Samsung, LG e Android TV, login Xtream e ver canais PT sem complicação.",
     intro:
-      "Smart TV IPTV funciona na maioria das marcas via loja oficial. Samsung, LG, Android TV e Google TV aceitam IPTV Smarters Pro, Smart IPTV e players semelhantes.",
+      "IPTV Smart TV Portugal permite ver canais portugueses e desporto no ecrã grande sem decoder tradicional. Samsung, LG e Android TV usam players da respetiva loja; o login Xtream Codes é semelhante em todos. Depois de ativar o plano PortugalIPTV, siga a secção do seu modelo.",
     needs: [
-      "Smart TV with store access",
-      "15–20 Mbps internet",
-      "Active credentials (Xtream or M3U)",
+      "Smart TV com loja de apps (Samsung, LG, Android TV ou Google TV)",
+      "Wi‑Fi estável ou cabo Ethernet (recomendado para FHD/4K)",
+      "Credenciais Xtream Codes do email PortugalIPTV",
+      "Comando da TV e alguns minutos para instalar o player",
     ],
     steps: [
       {
-        title: "Samsung (Tizen)",
-        body: "Open the Samsung App Store, install IPTV Smarters Pro or IBO Player, then login with Xtream Codes.",
+        title: "Confirmar modelo e loja de apps",
+        body: "Samsung: Smart Hub / Apps. LG: Content Store. Android TV / Google TV: Google Play. Anote o ano do modelo — players disponíveis variam ligeiramente.",
       },
       {
-        title: "LG (webOS)",
-        body: "Open LG Content Store, install a compatible player, and connect via Xtream or M3U.",
+        title: "Instalar o player IPTV",
+        body: "Procure IPTV Smarters, IBO Player ou Smart IPTV conforme o que a loja oferecer no seu país/modelo. Instale apenas da loja oficial da TV.",
       },
       {
-        title: "Android / Google TV",
-        body: "Use Play Store → install TiviMate or Smarters → Xtream Codes → load EPG.",
+        title: "Login Xtream Codes",
+        body: "Abra o app → Xtream Codes API → introduza URL do servidor, utilizador e password do email. Em alguns players LG/Samsung pode ser necessário ativar o dispositivo com um código no site do player (siga o ecrã).",
       },
       {
-        title: "Activation-based apps",
-        body: "For IBO / Hot Player, copy the MAC / device ID, activate on the app website with your M3U, then refresh the TV app.",
+        title: "Carregar Live TV e favoritos",
+        body: "Aguarde categorias. Marque RTP, SIC, TVI, Sport TV e os canais que usa todos os dias. O EPG (guia) aparece quando o player e a lista o suportam.",
+      },
+      {
+        title: "Rede e qualidade no ecrã grande",
+        body: "Prefira cabo Ethernet ou Wi‑Fi 5 GHz. Desative poupança agressiva de energia na TV que suspende apps. Em finais, feche outras apps smart e downloads na rede.",
       },
     ],
     tips: [
-      "Xtream Codes usually loads faster than raw M3U on TVs.",
-      "A Fire Stick is optional — many TVs already run players natively.",
+      "Smart TV iptv portugal funciona melhor com cabo em apartamentos com Wi‑Fi congestionado.",
+      "Se a app não estiver na loja PT, use Android TV box / Fire Stick como alternativa estável.",
+      "Atualize o firmware da TV periodicamente para evitar crashes do player.",
+    ],
+    sections: [
+      {
+        heading: "Samsung — IPTV Portugal Smart TV",
+        paragraphs: [
+          "Nas Samsung recentes, abra Apps e instale um player compatível (Smarters ou equivalente disponível). Conclua o login Xtream. Se a app pedir ativação externa, use o telemóvel no mesmo Wi‑Fi para confirmar o código. Depois fixe a app no ecrã inicial Samsung.",
+          "Modelos mais antigos podem ter loja limitada. Nesse caso, um Fire Stick ou Android box ligado à HDMI é a solução mais estável para IPTV Smart TV Portugal.",
+        ],
+      },
+      {
+        heading: "LG — Content Store e players",
+        paragraphs: [
+          "Na LG webOS, abra a Content Store e procure players IPTV suportados. Alguns usam código de ativação no site do desenvolvedor. Introduza as mesmas credenciais Xtream do email PortugalIPTV. Teste um canal HD e um canal Sport TV antes de contar com a noite de jogo.",
+        ],
+      },
+      {
+        heading: "Android TV / Google TV na sala",
+        paragraphs: [
+          "Se a Smart TV já corre Android TV, o fluxo é idêntico ao guia Android: Play Store → Smarters → Xtream. É muitas vezes a experiência mais simples. Veja também o guia Android e os planos em /subscriptions.",
+        ],
+      },
+    ],
+    faqs: [
+      {
+        q: "Qual a melhor forma de IPTV Smart TV Portugal?",
+        a: "Player da loja oficial + Xtream Codes + Wi‑Fi 5 GHz ou cabo. Samsung, LG e Android TV seguem o mesmo princípio de login.",
+      },
+      {
+        q: "A minha Samsung não tem o player na loja. E agora?",
+        a: "Use Fire Stick, Chromecast com Google TV ou Android box na HDMI — instalação rápida e estável.",
+      },
+      {
+        q: "Posso ver Sport TV na Smart TV?",
+        a: "Sim, com plano ativo e categorias de desporto carregadas. Confirme o catálogo em /channels.",
+      },
+    ],
+  },
+  {
+    slug: "firestick",
+    title: "Fire Stick — IPTV Smarters Pro e Android Box",
+    short:
+      "Instalar IPTV Smarters Pro no Fire Stick: Downloader, Xtream Codes e canais Portugal no ecrã grande.",
+    seoTitle: "Fire Stick IPTV Portugal — Smarters Pro passo a passo",
+    seoDescription:
+      "Como instalar IPTV Smarters Pro no Fire Stick e Android box com Xtream Codes. Guia em português para IPTV Portugal.",
+    intro:
+      "O Fire Stick é uma das formas mais populares de ver IPTV Portugal na sala. Com IPTV Smarters Pro (ou Smarters Player) e login Xtream Codes, carrega canais PT, Sport TV e VOD. Este guia cobre instalação via loja/Downloader, login e dicas anti-buffering.",
+    needs: [
+      "Fire Stick (ou Android box) ligado à TV e à internet",
+      "Conta Amazon no Fire Stick",
+      "Downloader (opcional, se instalar via APK)",
+      "Credenciais Xtream Codes PortugalIPTV",
+    ],
+    steps: [
+      {
+        title: "Preparar o Fire Stick",
+        body: "Atualize o software em Definições. Ligue Wi‑Fi 5 GHz ou cabo via adaptador. Reinicie o Stick antes de instalar para libertar memória.",
+      },
+      {
+        title: "Permitir apps de fontes desconhecidas (se usar APK)",
+        body: "Definições → O meu Fire TV → Opções de programador / Segurança → permitir instalação de apps de fontes desconhecidas para o Downloader, se a Amazon Appstore não tiver o player.",
+      },
+      {
+        title: "Instalar IPTV Smarters Pro",
+        body: "Procure IPTV Smarters na Amazon Appstore. Se não estiver disponível, instale o Downloader, abra-o e use o APK indicado pelo suporte PortugalIPTV (fonte fiável). Conclua a instalação e abra o Smarters Pro.",
+      },
+      {
+        title: "Login Xtream Codes no Smarters",
+        body: "Escolha Xtream Codes API. Campos: Name (ex. FireStick Sala), Username, Password, URL do servidor — exatamente como no email. Aguarde o carregamento das categorias Live e VOD.",
+      },
+      {
+        title: "Favoritos e EPG",
+        body: "Adicione Sport TV, RTP e canais do dia-a-dia aos favoritos. Ative o guia (EPG) nas definições do Smarters se disponível. Assim reduz o tempo a navegar durante o jogo.",
+      },
+      {
+        title: "Performance no Fire Stick",
+        body: "Em Definições do Stick, force a parar apps em segundo plano se notar lentidão. Limpe cache do Smarters periodicamente. Uma ligação = um Stick a reproduzir em simultâneo.",
+      },
+    ],
+    tips: [
+      "IPTV Smarters Portugal no Fire Stick é a combinação mais pedida — mantenha o app atualizado.",
+      "Se buffering só em 4K, escolha stream FHD na noite de jogo.",
+      "Não instale APKs de fóruns aleatórios; peça link ao suporte WhatsApp.",
+    ],
+    sections: [
+      {
+        heading: "IPTV Smarters Pro Portugal no Fire Stick",
+        paragraphs: [
+          "IPTV Smarters Pro Portugal é o fluxo que a maioria dos clientes Fire Stick usa: interface simples, Xtream Codes e VOD. O “Pro” no nome da app não é o mesmo que o nosso domínio — é o player. As credenciais são sempre as do seu plano PortugalIPTV.",
+          "Para comparação de players e alternativas, leia o artigo «Melhores apps IPTV» no blog e o post dedicado a IPTV Smarters Pro Portugal.",
+        ],
+      },
+      {
+        heading: "Fire Stick vs Android box",
+        paragraphs: [
+          "Android boxes (com Play Store) muitas vezes permitem instalar Smarters direto da loja Google, sem Downloader. O login Xtream é idêntico. Escolha o dispositivo que já tem; o plano PortugalIPTV funciona em ambos.",
+        ],
+      },
+    ],
+    faqs: [
+      {
+        q: "Como pôr IPTV Smarters Pro no Fire Stick?",
+        a: "Appstore ou Downloader + APK fiável, depois Xtream Codes com URL, user e password do email PortugalIPTV.",
+      },
+      {
+        q: "IPTV Smarters Player Portugal é diferente?",
+        a: "São variantes da mesma família de players. O importante é o login Xtream correto e a rede estável.",
+      },
     ],
   },
   {
     slug: "ios",
-    title: "iPhone / iPad",
-    short: "IPTV no iPhone e iPad com o melhor IPTV player da App Store.",
+    title: "IPTV iPhone, iPad e Apple TV Portugal",
+    short:
+      "Instalar IPTV no iPhone, iPad e Apple TV: App Store, Smarters e login Xtream Codes.",
+    seoTitle: "IPTV iPhone Portugal e Apple TV — instalação",
+    seoDescription:
+      "Guia IPTV iPhone Portugal e Apple TV: instalar player na App Store, Xtream Codes e ver canais PT em iOS.",
     intro:
-      "No iPhone e iPad, instale um IPTV player compatível com Xtream e inicie sessão com os dados PortugalIPTV.",
+      "IPTV iPhone Portugal e Apple TV usam players da App Store com login Xtream Codes. O fluxo é limpo: instalar app, introduzir credenciais do email PortugalIPTV e carregar Live TV. Ideal para ver fora de casa (Wi‑Fi) ou na sala via Apple TV.",
     needs: [
-      "iOS 15+",
-      "App Store account",
-      "PortugalIPTV credentials",
+      "iPhone, iPad ou Apple TV com App Store",
+      "Apple ID ativo",
+      "Wi‑Fi estável (dados móveis consomem muito em HD)",
+      "Credenciais Xtream Codes PortugalIPTV",
     ],
     steps: [
       {
-        title: "Install a player",
-        body: "Search the App Store for a playlist player that supports Xtream / M3U login.",
+        title: "Instalar o player na App Store",
+        body: "No iPhone/iPad procure IPTV Smarters ou player IPTV compatível com Xtream. Na Apple TV use a App Store do tvOS. Instale apenas apps oficiais.",
       },
       {
-        title: "Allow network access",
-        body: "Grant local network permissions if prompted so EPG can sync.",
+        title: "Permitir rede local / permissões",
+        body: "Se o iOS pedir permissões de rede, aceite para o player carregar streams. Em VPN corporativa ou restrições escolares, o stream pode falhar — teste sem VPN.",
       },
       {
-        title: "Sign in",
-        body: "Enter server, username, and password. Prefer cellular/wifi with strong signal for HD.",
+        title: "Login Xtream Codes",
+        body: "Abra o app → Xtream Codes → URL, utilizador, password do email. Aguarde categorias. Em iPad, o ecrã maior facilita EPG e favoritos.",
       },
       {
-        title: "Add to Home Screen",
-        body: "Optional: create a Homescreen shortcut for one-tap launch.",
+        title: "Apple TV na sala",
+        body: "Na Apple TV, o mesmo login funciona. Use o Siri Remote para favoritos. Prefira Wi‑Fi 5 GHz ou Ethernet no router/Apple TV quando possível.",
+      },
+      {
+        title: "AirPlay e segunda tela",
+        body: "Pode espelhar o iPhone para a TV via AirPlay, mas a reprodução nativa na Apple TV costuma ser mais estável. Cada ecrã em simultâneo conta para o limite de ligações.",
       },
     ],
     tips: [
-      "Use LoF-fi mode on weak cellular and bump quality on wifi.",
-      "AirPlay to a compatible TV when you want the big screen.",
+      "Atualize iOS/tvOS antes de reportar erros de player.",
+      "Em dados móveis, use qualidade HD e Wi‑Fi sempre que possível.",
+      "Guarde um print das credenciais num sítio seguro (não em redes sociais).",
+    ],
+    sections: [
+      {
+        heading: "IPTV Portugal Apple TV",
+        paragraphs: [
+          "Apple TV é excelente para IPTV Portugal Apple TV quando o player tvOS está disponível na sua região. Se a App Store não listar o player, use Fire Stick / Android TV na mesma sala ou iPhone com AirPlay como recurso temporário.",
+        ],
+      },
+      {
+        heading: "iPhone e iPad no dia-a-dia",
+        paragraphs: [
+          "Para notícias RTP e um jogo ocasional, o iPhone chega. Para séries VOD, o iPad é mais confortável. Veja o artigo do blog sobre streaming em iPhone/iPad e os planos em /subscriptions.",
+        ],
+      },
+    ],
+    faqs: [
+      {
+        q: "Existe IPTV iPhone Portugal estável?",
+        a: "Sim, com player da App Store + Xtream Codes + Wi‑Fi bom. Evite listas M3U de origem desconhecida.",
+      },
+      {
+        q: "Funciona na Apple TV 4K?",
+        a: "Sim, se o player tvOS estiver instalado e a rede aguentar FHD/4K. Teste um canal HD primeiro.",
+      },
     ],
   },
   {
     slug: "mag",
-    title: "MAG Devices",
-    short: "Quick MAC-based activation for MAG / Infomir boxes.",
+    title: "MAG e STB — portal e MAC IPTV Portugal",
+    short:
+      "Configurar MAG / STB com portal e endereço MAC para IPTV Portugal. Passos em português.",
+    seoTitle: "MAG IPTV Portugal — portal e MAC",
+    seoDescription:
+      "Como configurar box MAG ou STB com portal IPTV Portugal: MAC, URL do portal e ativação.",
     intro:
-      "MAG boxes skip username/password apps. Your device MAC is authorized on the portal, then you set the portal URL once and reboot.",
+      "Boxes MAG e muitos STB usam portal (URL) em vez da app Smarters. Precisa do endereço MAC do equipamento e da URL de portal fornecida após a ativação. Este guia resume o fluxo típico em português.",
     needs: [
-      "MAG-bound STB online",
-      "MAC address from the device menu",
-      "Portal URL from support",
+      "Box MAG ou STB compatível com portal",
+      "TV e comando do STB",
+      "Internet por cabo (recomendado) ou Wi‑Fi estável",
+      "MAC do dispositivo e URL de portal do suporte/email",
     ],
     steps: [
       {
-        title: "Find your MAC",
-        body: "Open Settings / System and copy the MAC address shown on the device.",
+        title: "Obter o MAC da box",
+        body: "Em Definições / System / About anote o MAC (formato AA:BB:CC:…). Envie ao suporte se o portal for ativado manualmente do lado do servidor.",
       },
       {
-        title: "Send it to support",
-        body: "Email or chat the MAC so the support team can authorize the box.",
+        title: "Introduzir a URL do portal",
+        body: "Em Settings → Servers / Portals, cole a URL de portal fornecida (https://…). Guarde e reinicie a box se pedido.",
       },
       {
-        title: "Set portal URL",
-        body: "Paste the portal URL provided after activation into the MAG settings.",
+        title: "Aguardar autorização",
+        body: "Após o MAC estar autorizado no servidor, os canais aparecem no menu Live. Se ficar em loading, confirme MAC e URL com o suporte WhatsApp.",
       },
       {
-        title: "Reboot and browse",
-        body: "Restart the box. Live categories should appear automatically.",
+        title: "Favoritos e qualidade",
+        body: "Organize favoritos PT e desporto. Use cabo Ethernet sempre que possível — STBs sofrem mais com Wi‑Fi congestionado.",
       },
     ],
     tips: [
-      "If you factory reset, re-send the MAC and re-enter the portal URL.",
-      "Keep firmware current for better 4K stability.",
+      "MAC errado = portal vazio. Confirme dígito a dígito.",
+      "Não partilhe o portal em grupos públicos.",
+      "Se migrar de Smarters para MAG, peça portal dedicado ao suporte.",
+    ],
+    sections: [
+      {
+        heading: "MAG vs app no telemóvel",
+        paragraphs: [
+          "MAG é ótimo na sala; no telemóvel continue com Android/iOS + Smarters e Xtream. O mesmo plano pode cobrir ambos conforme o número de ligações. Veja /subscriptions.",
+        ],
+      },
+    ],
+    faqs: [
+      {
+        q: "O que é o portal MAG?",
+        a: "É a URL que a box usa para carregar a lista de canais. Diferente do login Xtream nas apps móveis.",
+      },
+      {
+        q: "Não aparecem canais após meter o portal",
+        a: "Verifique MAC autorizado, URL correta e reinício da box. Contacte o suporte com foto do MAC.",
+      },
+    ],
+  },
+  {
+    slug: "windows",
+    title: "Windows e macOS — IPTV no computador",
+    short:
+      "Ver IPTV Portugal no PC Windows ou Mac com player Xtream Codes ou VLC.",
+    seoTitle: "IPTV Windows e Mac — instalar no PC",
+    seoDescription:
+      "Como ver IPTV Portugal no Windows ou macOS: players com Xtream Codes e dicas de rede.",
+    intro:
+      "No PC ou Mac pode usar um player com Xtream Codes (ou VLC com lista, se fornecida). Útil para escritório em casa ou como ecrã extra — conte sempre as ligações do plano.",
+    needs: [
+      "Windows 10/11 ou macOS recente",
+      "Player IPTV com Xtream ou VLC",
+      "Credenciais PortugalIPTV",
+      "Ethernet ou Wi‑Fi estável",
+    ],
+    steps: [
+      {
+        title: "Instalar um player compatível",
+        body: "Descarregue um player IPTV com suporte Xtream Codes para Windows/macOS a partir do site oficial do developer, ou use a app indicada pelo suporte.",
+      },
+      {
+        title: "Login Xtream",
+        body: "Introduza URL, utilizador e password. Carregue Live TV. Em portáteis, ligue à corrente em sessões longas para evitar throttling.",
+      },
+      {
+        title: "Alternativa VLC",
+        body: "Se receber link M3U, abra VLC → Media → Open Network Stream e cole o URL. O EPG pode ser limitado face ao Smarters.",
+      },
+    ],
+    tips: [
+      "Feche VPNs lentas e clientes P2P durante o jogo.",
+      "Fullscreen + cabo = menos micro-cortes.",
+      "O PC conta como uma ligação — igual a uma Smart TV.",
+    ],
+    sections: [
+      {
+        heading: "IPTV no PC em Portugal — quando faz sentido",
+        paragraphs: [
+          "Usar o computador como ecrã extra é útil em home office ou quando a Smart TV está ocupada. O login Xtream é o mesmo do telemóvel ou Fire Stick; o limite continua a ser o número de ligações do plano.",
+          "Prefira Ethernet no PC de secretária. Em portáteis Wi‑Fi, sente-se perto do router em noites de desporto. Para 4K no monitor, leia /blog/iptv-4k-portugal — muitos monitores “4K” ainda dependem de bitrate e CPU/GPU decentes.",
+        ],
+      },
+      {
+        heading: "Players vs Kodi no Windows",
+        paragraphs: [
+          "Um player Xtream dedicado costuma ser mais simples do que montar Kodi com addons. Se insistir no Kodi, evite repositórios de listas pirata — contexto em /blog/top-apps-for-firestick-2026 e /blog/iptv-legal-portugal.",
+        ],
+      },
+    ],
+    faqs: [
+      {
+        q: "Posso usar o PC e a TV ao mesmo tempo?",
+        a: "Só se o plano tiver duas ou mais ligações.",
+      },
+      {
+        q: "Preciso de uma box se já tenho PC?",
+        a: "Não. O PC funciona; uma box HDMI é opcional para a sala. Veja /blog/iptv-box-portugal.",
+      },
     ],
   },
 ];

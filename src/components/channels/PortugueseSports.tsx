@@ -20,11 +20,11 @@ export default function PortugueseSports({ sportsLogos, channelLogos }: Portugue
       <Reveal>
         <p className="label">Desporto Português</p>
         <h2 className="mt-4 max-w-2xl text-[36px] tracking-[-0.9px] text-white md:text-[44px]">
-          Siga a Liga Portugal e o desporto que importa
+          Liga Portugal, Sport TV e noites de jogo
         </h2>
         <p className="mt-4 max-w-2xl text-[16px] text-slate">
-          IPTV Liga Portugal, IPTV Sport TV e as competições que as casas em Portugal acompanham — em qualidade
-          premium.
+          Desporto pensado para casas em Portugal: fixe favoritos antes do apito e escolha um plano com ligações
+          suficientes se houver dois ecrãs.
         </p>
       </Reveal>
 

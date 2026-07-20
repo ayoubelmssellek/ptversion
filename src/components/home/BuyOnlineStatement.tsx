@@ -16,7 +16,7 @@ const pillars = [
   {
     icon: Zap,
     title: "Acesso instantâneo",
-    description: "Compare o IPTV preço, escolha o plano e comece a ver em minutos.",
+    description: "Compare preços, escolha o plano e comece a ver em minutos.",
   },
 ];
 
@@ -40,23 +40,23 @@ export default function BuyOnlineStatement() {
       <div className="section-shell relative">
         <div className="grid items-end gap-10 lg:grid-cols-[1.15fr_0.85fr] lg:gap-16">
           <Reveal>
-            <p className="label">A escolha certa</p>
+            <p className="label">IPTV em Portugal</p>
             <h2
               id="buy-online-heading"
               className="mt-5 max-w-2xl text-[36px] tracking-[-0.9px] text-white md:text-[48px]"
             >
-              Comprar IPTV Online
+              Um serviço claro para várias casas
             </h2>
             <p className="mt-6 max-w-xl text-[16px] leading-[1.5] text-slate md:text-[17px]">
-              Desporto em direto, entretenimento e os últimos filmes num só serviço IPTV — compare o IPTV preço e
-              obtenha acesso instantâneo ao melhor IPTV Portugal.
+              Desporto em direto, entretenimento e filmes no mesmo plano — compare preços, peça o teste se precisar, e
+              ative quando estiver pronto.
             </p>
             <div className="mt-8 flex flex-wrap gap-3">
-              <Link href="/subscriptions" className="btn btn-solid" aria-label="Comprar IPTV Portugal agora">
-                Comprar Agora
+              <Link href="/subscriptions" className="btn btn-solid" aria-label="Ver planos">
+                Ver planos
               </Link>
-              <Link href="/why-us" className="btn btn-ghost" aria-label="Saber mais sobre PortugalIPTV">
-                Saber mais
+              <Link href="/why-us" className="btn btn-ghost" aria-label="Sobre a PortugalIPTV">
+                Sobre nós
               </Link>
             </div>
           </Reveal>
@@ -73,8 +73,8 @@ export default function BuyOnlineStatement() {
                 ))}
               </ul>
               <div className="mt-8 border-t border-white/10 pt-6">
-                <p className="text-[28px] tracking-[-0.8px] text-white">IPTV PT</p>
-                <p className="mt-1 text-[13px] text-muted">Feito para quem vive em Portugal</p>
+                <p className="text-[28px] tracking-[-0.8px] text-white">PortugalIPTV</p>
+                <p className="mt-1 text-[13px] text-muted">IPTV Portugal · portugaliptvpro.shop</p>
               </div>
             </aside>
           </Reveal>
