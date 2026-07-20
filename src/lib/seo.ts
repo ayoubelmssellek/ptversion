@@ -3,7 +3,7 @@ import { getFamilyPlanPrice, getPlans } from "@/lib/plan-pricing";
 
 export const siteConfig = {
   name: "PortugalIPTV",
-  url: (process.env.NEXT_PUBLIC_SITE_URL || "https://portugaliptvpro.shop").replace(/\/$/, ""),
+  url: (process.env.NEXT_PUBLIC_SITE_URL || "https://www.portugaliptvpro.shop").replace(/\/$/, ""),
   locale: "pt_PT",
   language: "pt-PT",
   country: "Portugal",
@@ -195,30 +195,67 @@ type OfferPlan = {
   price: number;
 };
 
-/** Product + Offer schema — use on /subscriptions only to avoid duplicate Products. */
+/** Digital subscription return policy — must stay aligned with /refund-policy. */
+function digitalReturnPolicyJsonLd() {
+  return {
+    "@type": "MerchantReturnPolicy",
+    "@id": `${siteConfig.url}/refund-policy#policy`,
+    applicableCountry: "PT",
+    returnPolicyCategory: "https://schema.org/MerchantReturnFiniteReturnWindow",
+    merchantReturnDays: 7,
+    returnFees: "https://schema.org/FreeReturn",
+    url: `${siteConfig.url}/refund-policy`,
+  };
+}
+
+/**
+ * Product + Offer schema — use on /subscriptions only to avoid duplicate Products.
+ * Digital IPTV: include image + return policy; mark no physical shipping (doesNotShip).
+ */
 export function productOffersJsonLd(plans: OfferPlan[]) {
-  return plans.map((plan) => ({
-    "@context": "https://schema.org",
-    "@type": "Product",
-    name: `Plano PortugalIPTV ${plan.label}`,
-    description: `Subscrição IPTV Portugal (${plan.label}). Canais em direto, desporto e streaming até 4K.`,
-    brand: {
-      "@type": "Brand",
-      name: siteConfig.name,
-    },
-    category: "IPTV Subscription",
-    offers: {
-      "@type": "Offer",
-      url: `${siteConfig.url}/subscriptions`,
-      priceCurrency: "EUR",
-      price: plan.price.toFixed(2),
-      availability: "https://schema.org/InStock",
-      areaServed: {
-        "@type": "Country",
-        name: "Portugal",
+  const image = absoluteOgImage();
+  const subscriptionsUrl = `${siteConfig.url}/subscriptions`;
+
+  return plans.map((plan) => {
+    const productId = `${subscriptionsUrl}#plan-${plan.id}`;
+    return {
+      "@context": "https://schema.org",
+      "@type": "Product",
+      "@id": productId,
+      name: `Plano PortugalIPTV ${plan.label}`,
+      description: `Subscrição IPTV Portugal (${plan.label}). Canais em direto, desporto e streaming até 4K consoante a rede. Entrega digital (credenciais por email).`,
+      image: [image],
+      sku: `portugaliptv-${plan.id}`,
+      brand: {
+        "@type": "Brand",
+        name: siteConfig.name,
       },
-    },
-  }));
+      category: "IPTV Subscription",
+      url: productId,
+      offers: {
+        "@type": "Offer",
+        url: subscriptionsUrl,
+        priceCurrency: "EUR",
+        price: plan.price.toFixed(2),
+        availability: "https://schema.org/InStock",
+        itemCondition: "https://schema.org/NewCondition",
+        areaServed: {
+          "@type": "Country",
+          name: "Portugal",
+        },
+        /** Digital goods — no physical parcel shipping. */
+        shippingDetails: {
+          "@type": "OfferShippingDetails",
+          doesNotShip: true,
+          shippingDestination: {
+            "@type": "DefinedRegion",
+            addressCountry: "PT",
+          },
+        },
+        hasMerchantReturnPolicy: digitalReturnPolicyJsonLd(),
+      },
+    };
+  });
 }
 
 export function articleJsonLd(input: {
