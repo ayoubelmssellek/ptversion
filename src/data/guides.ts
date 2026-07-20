@@ -18,7 +18,7 @@ export const guides: Guide[] = [
     needs: [
       "Fire Stick or Android box online",
       "Stable wifi (15–20 Mbps recommended)",
-      "Active PortugalIPTV demo credentials",
+      "Active PortugalIPTV credentials",
       "Downloader / Play Store access",
     ],
     steps: [
@@ -88,7 +88,7 @@ export const guides: Guide[] = [
     needs: [
       "Windows 10/11 or macOS Monterey+",
       "Desktop player (Smarters, VLC, or similar)",
-      "Your demo playlist or Xtream fields",
+      "Your playlist or Xtream fields",
     ],
     steps: [
       {
@@ -199,7 +199,7 @@ export const guides: Guide[] = [
       },
       {
         title: "Send it to support",
-        body: "Email or chat the MAC so the demo team can authorize the box.",
+        body: "Email or chat the MAC so the support team can authorize the box.",
       },
       {
         title: "Set portal URL",

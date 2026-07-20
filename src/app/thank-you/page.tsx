@@ -6,19 +6,43 @@ import { Suspense, useMemo } from "react";
 import CheckoutHeader from "@/components/CheckoutHeader";
 import { site } from "@/data/content";
 import { formatMoney, resolvePlan } from "@/data/plans";
+import { getWhatsAppIntl } from "@/lib/whatsapp";
 
 function ThankYouContent() {
   const params = useSearchParams();
   const order = params.get("order") || "4453";
+  const name = params.get("name") || "";
+  const email = params.get("email") || "";
+  const customerWhatsapp = params.get("whatsapp") || "";
   const plan = useMemo(
     () => resolvePlan(params.get("plan"), params.get("connections")),
     [params],
   );
-  const today = new Date().toLocaleDateString("en-US", {
+  const today = new Date().toLocaleDateString("pt-PT", {
     year: "numeric",
     month: "long",
     day: "numeric",
   });
+
+  const connectionLabel =
+    plan.connections === 1 ? "1 ligação" : `${plan.connections} ligações`;
+
+  const whatsappMessage = [
+    `Olá PortugalIPTV 👋`,
+    ``,
+    `Acabei de fazer uma encomenda no website.`,
+    `• Encomenda: #${order}`,
+    `• Plano: ${plan.productName}`,
+    `• Ligações: ${plan.connections}`,
+    `• Preço: ${formatMoney(plan.price)}`,
+    name ? `• Nome: ${name}` : null,
+    email ? `• Email: ${email}` : null,
+    customerWhatsapp ? `• WhatsApp: ${customerWhatsapp}` : null,
+    ``,
+    `Por favor, enviem-me o link de pagamento e os detalhes de ativação.`,
+  ]
+    .filter(Boolean)
+    .join("\n");
 
   return (
     <div className="min-h-screen bg-black">
@@ -26,62 +50,85 @@ function ThankYouContent() {
 
       <div className="mx-auto w-full max-w-3xl px-4 py-14 sm:px-6">
         <h1 className="text-center text-[36px] tracking-[-0.9px] text-white md:text-[48px]">
-          Thank you for Your Order !
+          Obrigado pela sua encomenda!
         </h1>
 
-        <div className="mt-10 rounded-[8px] bg-white p-6 text-[#111] sm:p-8">
-          <h2 className="text-[18px] font-semibold text-black sm:text-[20px]">
-            To complete the payment please follow these steps:
+        <div className="panel-light mt-10 rounded-[8px] p-6 sm:p-8">
+          <h2 className="text-[18px] font-semibold text-[#111] sm:text-[20px]">
+            Para concluir o pagamento, siga estes passos:
           </h2>
-          <p className="mt-3 font-semibold">Order: #{order}</p>
-          <ol className="mt-4 list-decimal space-y-3 pl-5 text-[14px] leading-[1.45] text-[#404040] sm:text-[16px]">
+          <p className="mt-3 font-semibold text-[#111]">Encomenda: #{order}</p>
+          <ol className="mt-4 list-decimal space-y-3 pl-5 text-[14px] leading-[1.45] text-[#111]/70 sm:text-[16px]">
             <li>
-              Press the <strong>WhatsApp button below</strong> to message us (we&apos;re available 24/7).
+              Prima o <strong className="text-[#111]">botão WhatsApp abaixo</strong> para nos contactar (estamos
+              disponíveis 24/7) — a forma mais rápida de receber o link de pagamento.
             </li>
             <li>
-              We&apos;ll reply with a <strong>secure payment link</strong>.
+              Enviaremos um <strong className="text-[#111]">link de pagamento seguro</strong>.
             </li>
-            <li>Complete the payment.</li>
+            <li>Conclua o pagamento.</li>
             <li>
-              <strong>Activation:</strong> Our agent will get back to you instantly to deliver the account details and
-              guide you through the installation process!
+              <strong className="text-[#111]">Ativação:</strong> o nosso agente envia os dados da conta e ajuda na
+              instalação.
             </li>
           </ol>
+
+          <div className="mt-5 rounded-[8px] border border-black/10 bg-[#f6f6f6] px-4 py-3 text-[14px] leading-[1.5] text-[#111]/70">
+            <p className="font-semibold text-[#111]">Não tem WhatsApp?</p>
+            <p className="mt-1">
+              Sem problema. Verifique o seu email
+              {email ? (
+                <>
+                  {" "}
+                  (<strong className="text-[#111]">{email}</strong>)
+                </>
+              ) : null}
+              . Enviaremos o link de pagamento para aí.
+            </p>
+          </div>
+
           <Link
-            href={`https://wa.me/${site.whatsappIntl}?text=${encodeURIComponent(
-              `Hi PortugalIPTV, I placed order #${order} for ${plan.productName} (${formatMoney(plan.price)}).`,
-            )}`}
+            href={`https://wa.me/${getWhatsAppIntl()}?text=${encodeURIComponent(whatsappMessage)}`}
             target="_blank"
             rel="noopener noreferrer"
-            className="mt-6 flex w-full items-center justify-center rounded-[4px] bg-black py-3.5 text-[14px] font-semibold text-white transition hover:opacity-90"
+            className="mt-6 flex w-full items-center justify-center rounded-[4px] bg-[#25D366] py-3.5 text-[14px] font-semibold text-[#fff] transition hover:bg-[#20BD5A]"
           >
-            Start Chat on WhatsApp
+            Iniciar chat no WhatsApp
           </Link>
+          <p className="mt-3 text-center text-[13px] text-[#111]/55">
+            Prefere só email? Fique atento à caixa de entrada — contactá-lo-emos em{" "}
+            {email || "o email que indicou"}. Suporte: {site.email}
+          </p>
         </div>
 
-        <div className="mt-4 rounded-[8px] bg-white p-6 text-[#111] sm:p-8">
+        <div className="panel-light mt-4 rounded-[8px] p-6 sm:p-8">
           <div className="grid gap-6 sm:grid-cols-2 sm:gap-0">
             <div className="sm:pr-6">
-              <p className="font-semibold">Order Date:</p>
-              <p className="mt-1 text-[14px] text-black/55">{today}</p>
+              <p className="font-semibold text-[#111]">Data da encomenda:</p>
+              <p className="mt-1 text-[14px] text-[#111]/55">{today}</p>
             </div>
             <div className="border-t border-dashed border-black/15 pt-6 sm:border-l sm:border-t-0 sm:pl-6 sm:pt-0">
-              <p className="font-semibold">Payment method:</p>
-              <p className="mt-1 text-[14px] text-black/55">Credit/Debit Cards</p>
+              <p className="font-semibold text-[#111]">Método de pagamento:</p>
+              <p className="mt-1 text-[14px] text-[#111]/55">Cartões de crédito/débito</p>
             </div>
           </div>
 
-          <div className="mt-6 overflow-hidden rounded-[8px] border border-black/15">
-            <div className="border-b border-black/10 px-4 py-3 font-semibold">Order #{order}</div>
-            <div className="flex items-center justify-between gap-4 border-b border-black/10 px-4 py-3 text-[14px]">
-              <span>{plan.productName} x 1</span>
+          <div className="mt-6 overflow-hidden rounded-[8px] border border-black/15 text-[#111]">
+            <div className="border-b border-black/10 px-4 py-3 font-semibold text-[#111]">
+              Encomenda #{order}
+            </div>
+            <div className="flex items-center justify-between gap-4 border-b border-black/10 px-4 py-3 text-[14px] text-[#111]">
+              <span>
+                {plan.productName} × 1
+                <span className="mt-1 block text-[12px] text-[#111]/50">{connectionLabel}</span>
+              </span>
               <span>{formatMoney(plan.price)}</span>
             </div>
-            <div className="flex items-center justify-between gap-4 border-b border-black/10 px-4 py-3 text-[14px]">
+            <div className="flex items-center justify-between gap-4 border-b border-black/10 px-4 py-3 text-[14px] text-[#111]">
               <span>Subtotal:</span>
               <span>{formatMoney(plan.price)}</span>
             </div>
-            <div className="flex items-center justify-between gap-4 px-4 py-3 text-[14px] font-semibold">
+            <div className="flex items-center justify-between gap-4 px-4 py-3 text-[14px] font-semibold text-[#111]">
               <span>Total:</span>
               <span>{formatMoney(plan.price)}</span>
             </div>
@@ -89,9 +136,9 @@ function ThankYouContent() {
         </div>
 
         <p className="mt-8 text-center text-[13px] text-muted">
-          Demo page — no real payment.{" "}
+          Obrigado pela sua compra.{" "}
           <Link href="/" className="underline hover:text-white">
-            Return home
+            Voltar ao início
           </Link>
         </p>
       </div>
@@ -101,7 +148,11 @@ function ThankYouContent() {
 
 export default function ThankYouPage() {
   return (
-    <Suspense fallback={<div className="flex min-h-screen items-center justify-center bg-black text-slate">Loading…</div>}>
+    <Suspense
+      fallback={
+        <div className="flex min-h-screen items-center justify-center bg-black text-slate">A carregar…</div>
+      }
+    >
       <ThankYouContent />
     </Suspense>
   );

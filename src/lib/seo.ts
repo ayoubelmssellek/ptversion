@@ -120,7 +120,6 @@ type OfferPlan = {
   id: string;
   label: string;
   price: number;
-  checkoutUrl?: string;
 };
 
 /** Product + Offer schema for commercial IPTV plans (Portugal). */
@@ -137,14 +136,10 @@ export function productOffersJsonLd(plans: OfferPlan[]) {
     category: "IPTV Subscription",
     offers: {
       "@type": "Offer",
-      url: plan.checkoutUrl?.trim()
-        ? plan.checkoutUrl.trim()
-        : `${siteConfig.url}/subscriptions`,
+      url: `${siteConfig.url}/subscriptions`,
       priceCurrency: "EUR",
       price: plan.price.toFixed(2),
-      availability: plan.checkoutUrl?.trim()
-        ? "https://schema.org/InStock"
-        : "https://schema.org/PreOrder",
+      availability: "https://schema.org/InStock",
       areaServed: {
         "@type": "Country",
         name: "Portugal",

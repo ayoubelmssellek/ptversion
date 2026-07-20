@@ -35,7 +35,7 @@ export default function RenewForm() {
         </button>
         {sent && (
           <p className="mt-4 border border-line px-4 py-3 text-[14px] text-slate">
-            Pedido demo recebido — o suporte confirmaria a renovação por email em minutos.
+            Pedido recebido — o suporte confirmará a renovação por email em minutos.
           </p>
         )}
       </form>

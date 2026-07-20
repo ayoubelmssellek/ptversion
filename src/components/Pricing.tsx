@@ -3,12 +3,19 @@
 import Link from "next/link";
 import { useState } from "react";
 import { planFeatures, plans } from "@/data/content";
+import { getFamilyPlanCompare, getFamilyPlanPrice } from "@/lib/plan-pricing";
 
 type Plan = (typeof plans.one)[number] | (typeof plans.two)[number];
+
+function checkoutHref(planId: string, connections: number) {
+  return `/checkout?plan=${encodeURIComponent(planId)}&connections=${connections}`;
+}
 
 export default function Pricing() {
   const [connections, setConnections] = useState<1 | 2>(1);
   const list = connections === 1 ? plans.one : plans.two;
+  const familyPrice = getFamilyPlanPrice();
+  const familyCompare = getFamilyPlanCompare();
 
   return (
     <div id="plans">
@@ -50,13 +57,18 @@ export default function Pricing() {
             Três streams em simultâneo para família ou amigos. O melhor valor anual para comprar IPTV com mais
             ligações.
           </p>
+          <div className="mt-4 flex items-baseline gap-2">
+            <span className="text-[28px] tracking-[-0.6px] text-white">${familyPrice}</span>
+            <span className="text-[14px] text-muted line-through">${familyCompare}</span>
+            <span className="text-[12px] text-muted">/ ano</span>
+          </div>
         </div>
         <Link
-          href="/checkout?plan=3conn&connections=3"
+          href={checkoutHref("3conn", 3)}
           className="btn btn-solid shrink-0"
           aria-label="Escolher plano IPTV familiar de 3 ligações"
         >
-          Escolher Plano Familiar
+          Comprar Agora
         </Link>
       </div>
     </div>
@@ -65,9 +77,6 @@ export default function Pricing() {
 
 function PlanCard({ plan, connections }: { plan: Plan; connections: number }) {
   const featured = Boolean(plan.highlight || plan.popular);
-  const checkoutUrl = plan.checkoutUrl?.trim() ?? "";
-  const hasCheckout = checkoutUrl.length > 0;
-  const ctaLabel = hasCheckout ? "Comprar Agora" : "Em breve";
 
   return (
     <article
@@ -99,22 +108,13 @@ function PlanCard({ plan, connections }: { plan: Plan; connections: number }) {
           </li>
         ))}
       </ul>
-      <button
-        type="button"
-        disabled={!hasCheckout}
-        aria-label={
-          hasCheckout
-            ? `Comprar IPTV ${plan.label} — Get Instant IPTV Access`
-            : `Plano ${plan.label} em breve`
-        }
-        onClick={() => {
-          if (!hasCheckout) return;
-          window.location.href = checkoutUrl;
-        }}
+      <Link
+        href={checkoutHref(plan.id, connections)}
+        aria-label={`Comprar IPTV ${plan.label}`}
         className={`btn mt-8 w-full ${featured ? "btn-solid" : "btn-ghost"}`}
       >
-        {ctaLabel}
-      </button>
+        Comprar Agora
+      </Link>
     </article>
   );
 }

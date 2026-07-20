@@ -74,8 +74,31 @@ a {
 }
 
 ::selection {
-  background: rgba(255, 255, 255, 0.18);
-  color: #fff;
+  background: #52525b;
+  color: #ffffff;
+}
+
+.panel-light {
+  background: #ffffff;
+  color: #111111;
+}
+
+.panel-light ::selection,
+.panel-light *::selection {
+  background: #27272a;
+  color: #ffffff;
+}
+
+input::selection,
+textarea::selection,
+select::selection {
+  background: #52525b;
+  color: #ffffff;
+}
+
+select option {
+  background: #0a0a0a;
+  color: #ffffff;
 }
 
 .section-shell {

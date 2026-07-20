@@ -1,13 +1,9 @@
+import { getPlans } from "@/lib/plan-pricing";
+
 export const site = {
   name: "PortugalIPTV",
   tagline: "IPTV Portugal — veja mais, pague menos",
   email: "support@portugaliptvpro.shop",
-  phone: "0673897450",
-  whatsappDisplay: "0673897450",
-  /** International digits for wa.me (Morocco +212, local 0 dropped) */
-  whatsappIntl: "212673897450",
-  demoNotice:
-    "A PortugalIPTV é um website de demonstração criado para aprendizagem em Next.js. Não é um serviço IPTV real e não vende acesso a televisão em direto ou conteúdos protegidos.",
 };
 
 export const navLinks = [
@@ -80,79 +76,12 @@ export const planFeatures = [
   "IPTV 4K Portugal",
   "Guia TV (EPG)",
   "Smart TV, app e box",
-  "VPN incluída",
   "Tecnologia anti-freeze",
   "Suporte 24/7",
 ];
 
-export const plans = {
-  one: [
-    {
-      id: "1m",
-      label: "1 Mês",
-      price: 15,
-      compare: 25,
-      popular: true,
-      checkoutUrl: "https://buy.polar.sh/polar_cl_bo1m21CCib3EtvA6Q4RwPJRvy9ADF7I4Ma6xl2Gdceh",
-    },
-    {
-      id: "3m",
-      label: "3 Meses",
-      price: 35.99,
-      compare: 50,
-      checkoutUrl: "",
-    },
-    {
-      id: "6m",
-      label: "6 Meses",
-      price: 40,
-      compare: 70,
-      checkoutUrl: "",
-    },
-    {
-      id: "1y",
-      label: "1 Ano",
-      badge: "Melhor valor — 1 mês grátis",
-      price: 70,
-      compare: 100,
-      highlight: true,
-      checkoutUrl: "",
-    },
-  ],
-  two: [
-    {
-      id: "1m2",
-      label: "1 Mês",
-      price: 25,
-      compare: 40,
-      popular: true,
-      checkoutUrl: "",
-    },
-    {
-      id: "3m2",
-      label: "3 Meses",
-      price: 49.99,
-      compare: 70,
-      checkoutUrl: "",
-    },
-    {
-      id: "6m2",
-      label: "6 Meses",
-      price: 65,
-      compare: 100,
-      checkoutUrl: "",
-    },
-    {
-      id: "1y2",
-      label: "1 Ano",
-      badge: "Melhor valor — 1 mês grátis",
-      price: 99,
-      compare: 140,
-      highlight: true,
-      checkoutUrl: "",
-    },
-  ],
-};
+/** Prices & checkout URLs from Vercel env — see `lib/plan-pricing.ts` and `.env.example`. */
+export const plans = getPlans();
 
 export const faqs = [
   {
@@ -165,7 +94,7 @@ export const faqs = [
   },
   {
     q: "Existe teste IPTV ou IPTV teste grátis?",
-    a: "Em produtos reais, um teste IPTV ou IPTV teste grátis ajuda a testar iptv gratis antes de comprar. Neste demo o fluxo é ilustrativo — explore planos e guias e, quando disponível, peça IPTV free test ao suporte.",
+    a: "Sim. Oferecemos um teste IPTV gratuito para verificar a qualidade e a compatibilidade com os seus dispositivos antes de comprar. Contacte o suporte para pedir o seu IPTV free test.",
   },
   {
     q: "Qual é o melhor IPTV Portugal?",
@@ -193,7 +122,7 @@ export const faqs = [
   },
   {
     q: "IPTV legal — o que devo saber?",
-    a: "Este website é uma demonstração. Em contexto real, confirme a legalidade do serviço IPTV e dos direitos de transmissão em Portugal.",
+    a: "A PortugalIPTV opera de acordo com a legislação aplicável. Para dúvidas sobre o serviço ou as condições de utilização, consulte os Termos de Serviço ou contacte o suporte.",
   },
   {
     q: "Como contactar o suporte?",

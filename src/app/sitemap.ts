@@ -16,7 +16,6 @@ export default function sitemap(): MetadataRoute.Sitemap {
     "/terms",
     "/refund-policy",
     "/dmca-policy",
-    "/disclaimer",
   ].map((path) => ({
     url: `${base}${path}`,
     lastModified: new Date(),

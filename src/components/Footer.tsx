@@ -10,7 +10,6 @@ export default function Footer() {
           <p className="mt-4 max-w-xs text-[13px] leading-[1.4] tracking-[-0.16px] text-slate">
             IPTV Portugal — o melhor serviço para comprar IPTV online, ver canais IPTV PT e desporto em 4K.
           </p>
-          <p className="mt-4 text-[11px] leading-[1.4] text-footer">{site.demoNotice}</p>
         </div>
 
         <div>
@@ -82,11 +81,6 @@ export default function Footer() {
                 DMCA
               </Link>
             </li>
-            <li>
-              <Link href="/disclaimer" className="hover:text-white">
-                Aviso legal
-              </Link>
-            </li>
           </ul>
         </div>
 
@@ -94,7 +88,6 @@ export default function Footer() {
           <p className="label mb-4">Contacto</p>
           <ul className="space-y-3 text-[14px] text-footer">
             <li>{site.email}</li>
-            <li>{site.phone}</li>
           </ul>
           <Link href="/subscriptions" className="btn btn-ghost mt-6" aria-label="Buy IPTV Now — Comprar IPTV Portugal">
             Comprar IPTV Agora
@@ -105,7 +98,7 @@ export default function Footer() {
       <div className="border-t border-line">
         <div className="section-shell flex flex-col gap-2 py-5 text-[13px] text-footer sm:flex-row sm:justify-between">
           <p>© 2025 PortugalIPTV · IPTV PT</p>
-          <p>Ativação rápida · garantia 7 dias (demo)</p>
+          <p>Ativação rápida · garantia 7 dias</p>
         </div>
       </div>
     </footer>

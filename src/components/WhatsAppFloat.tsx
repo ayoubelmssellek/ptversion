@@ -1,13 +1,13 @@
 import Link from "next/link";
-import { site } from "@/data/content";
+import { getWhatsAppIntl } from "@/lib/whatsapp";
 
 export default function WhatsAppFloat() {
   return (
     <Link
-      href={`https://wa.me/${site.whatsappIntl}`}
+      href={`https://wa.me/${getWhatsAppIntl()}`}
       target="_blank"
       rel="noopener noreferrer"
-      aria-label={`Chat on WhatsApp ${site.whatsappDisplay}`}
+      aria-label="Contactar por WhatsApp"
       className="fixed bottom-5 right-5 z-[60] flex h-12 w-12 items-center justify-center rounded-full bg-[#25D366] text-white shadow-[0_8px_24px_rgba(37,211,102,0.45)] transition hover:bg-[#20BD5A] hover:shadow-[0_10px_28px_rgba(37,211,102,0.55)] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#25D366]"
     >
       <svg viewBox="0 0 32 32" className="h-6 w-6 fill-current" aria-hidden>

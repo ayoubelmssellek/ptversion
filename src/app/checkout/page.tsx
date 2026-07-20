@@ -10,28 +10,64 @@ import { checkoutBenefits, formatMoney, resolvePlan } from "@/data/plans";
 function CheckoutForm() {
   const router = useRouter();
   const params = useSearchParams();
-  const [couponOpen, setCouponOpen] = useState(false);
+  const [submitting, setSubmitting] = useState(false);
+  const [error, setError] = useState("");
   const plan = useMemo(
     () => resolvePlan(params.get("plan"), params.get("connections")),
     [params],
   );
 
-  function onSubmit(e: FormEvent<HTMLFormElement>) {
+  async function onSubmit(e: FormEvent<HTMLFormElement>) {
     e.preventDefault();
+    setError("");
+    setSubmitting(true);
+
     const form = new FormData(e.currentTarget);
     const orderId = String(4000 + Math.floor(Math.random() * 5000));
-    const q = new URLSearchParams({
-      order: orderId,
+    const payload = {
+      orderId,
       plan: plan.id,
-      connections: String(plan.connections),
+      connections: plan.connections,
       email: String(form.get("email") || ""),
       name: String(form.get("firstName") || ""),
-    });
-    router.push(`/thank-you?${q.toString()}`);
+      whatsapp: String(form.get("whatsapp") || ""),
+      country: String(form.get("country") || ""),
+    };
+
+    try {
+      const res = await fetch("/api/orders", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify(payload),
+      });
+      const data = (await res.json()) as { ok?: boolean; orderId?: string; error?: string };
+      if (!res.ok || !data.ok) {
+        throw new Error(data.error || "Não foi possível concluir a encomenda.");
+      }
+
+      const q = new URLSearchParams({
+        order: data.orderId || orderId,
+        plan: plan.id,
+        connections: String(plan.connections),
+        email: payload.email,
+        name: payload.name,
+        whatsapp: payload.whatsapp,
+        country: payload.country,
+      });
+      router.push(`/thank-you?${q.toString()}`);
+    } catch (err) {
+      setError(
+        err instanceof Error ? err.message : "Algo correu mal. Por favor, tente novamente.",
+      );
+      setSubmitting(false);
+    }
   }
 
   const field =
     "mt-2 w-full rounded-[4px] border border-line bg-transparent px-4 py-3 text-[16px] text-white outline-none focus:border-white/50";
+
+  const connectionLabel =
+    plan.connections === 1 ? "1 ligação" : `${plan.connections} ligações`;
 
   return (
     <div className="min-h-screen bg-black">
@@ -40,128 +76,127 @@ function CheckoutForm() {
       <div className="mx-auto grid w-full max-w-6xl gap-12 px-4 py-10 sm:px-6 lg:grid-cols-[1.05fr_0.95fr] lg:py-14">
         <form onSubmit={onSubmit} className="space-y-10">
           <section>
-            <h2 className="text-[24px] text-white">Customer information</h2>
+            <h2 className="text-[24px] text-white">Informação do cliente</h2>
             <label className="mt-5 block text-[14px] text-slate">
-              Email Address <span className="text-white">*</span>
-              <input required type="email" name="email" className={field} placeholder="you@email.com" />
+              Endereço de email <span className="text-white">*</span>
+              <input required type="email" name="email" className={field} placeholder="voce@email.com" />
             </label>
           </section>
 
           <section>
-            <h2 className="text-[24px] text-white">Billing details</h2>
+            <h2 className="text-[24px] text-white">Dados de faturação</h2>
             <div className="mt-5 space-y-4">
               <label className="block text-[14px] text-slate">
-                First name <span className="text-white">*</span>
+                Nome <span className="text-white">*</span>
                 <input required name="firstName" className={field} />
               </label>
               <label className="block text-[14px] text-slate">
-                Country / Region <span className="text-white">*</span>
+                País / Região <span className="text-white">*</span>
                 <select
                   required
                   name="country"
-                  defaultValue="United States"
+                  defaultValue="Portugal"
                   className={`${field} bg-black`}
                 >
-                  {["United States", "Canada", "United Kingdom", "Morocco", "France", "Germany", "Other"].map(
-                    (c) => (
-                      <option key={c} value={c}>
-                        {c}
-                      </option>
-                    ),
-                  )}
+                  {[
+                    "Portugal",
+                    "Espanha",
+                    "França",
+                    "Reino Unido",
+                    "Marrocos",
+                    "Alemanha",
+                    "Outro",
+                  ].map((c) => (
+                    <option key={c} value={c}>
+                      {c}
+                    </option>
+                  ))}
                 </select>
               </label>
               <label className="block text-[14px] text-slate">
-                WhatsApp Number for Fast Support <span className="text-mid">(optional)</span>
-                <input name="whatsapp" className={field} placeholder="0673897450" />
+                Número de WhatsApp para suporte rápido{" "}
+                <span className="text-mid">(opcional)</span>
+                <input name="whatsapp" className={field} placeholder="O seu número WhatsApp" />
               </label>
             </div>
           </section>
 
           <section>
-            <h2 className="text-[24px] text-white">Your order</h2>
-            <div className="mt-5 overflow-hidden rounded-[8px] bg-white text-[#111]">
-              <div className="grid grid-cols-[1fr_auto] gap-4 border-b border-black/10 px-5 py-4 text-[14px] font-semibold">
-                <span>Product</span>
+            <h2 className="text-[24px] text-white">A sua encomenda</h2>
+            <div className="panel-light mt-5 overflow-hidden rounded-[8px]">
+              <div className="grid grid-cols-[1fr_auto] gap-4 border-b border-black/10 px-5 py-4 text-[14px] font-semibold text-[#111]">
+                <span>Produto</span>
                 <span>Subtotal</span>
               </div>
-              <div className="grid grid-cols-[1fr_auto] gap-4 border-b border-black/10 px-5 py-4 text-[14px]">
+              <div className="grid grid-cols-[1fr_auto] gap-4 border-b border-black/10 px-5 py-4 text-[14px] text-[#111]">
                 <span>
                   {plan.productName} x 1
-                  <span className="mt-1 block text-[12px] text-black/50">
-                    {plan.connections} connection{plan.connections > 1 ? "s" : ""}
-                  </span>
+                  <span className="mt-1 block text-[12px] text-[#111]/70">{connectionLabel}</span>
                 </span>
                 <span>{formatMoney(plan.price)}</span>
               </div>
-              <div className="grid grid-cols-[1fr_auto] gap-4 border-b border-black/10 px-5 py-3 text-[14px]">
+              <div className="grid grid-cols-[1fr_auto] gap-4 border-b border-black/10 px-5 py-3 text-[14px] text-[#111]">
                 <span>Subtotal</span>
                 <span>{formatMoney(plan.price)}</span>
               </div>
-              <div className="grid grid-cols-[1fr_auto] gap-4 px-5 py-4 text-[16px] font-semibold">
+              <div className="grid grid-cols-[1fr_auto] gap-4 px-5 py-4 text-[16px] font-semibold text-[#111]">
                 <span>Total</span>
                 <span>{formatMoney(plan.price)}</span>
               </div>
             </div>
-            <button
-              type="button"
-              onClick={() => setCouponOpen((v) => !v)}
-              className="mt-3 text-[14px] text-slate underline hover:text-white"
-            >
-              Have a coupon?
-            </button>
-            {couponOpen && (
-              <div className="mt-3 flex gap-2">
-                <input name="coupon" placeholder="Coupon code" className={`${field} mt-0 flex-1`} />
-                <button type="button" className="btn btn-ghost">
-                  Apply
-                </button>
-              </div>
-            )}
           </section>
 
           <section>
-            <h2 className="text-[24px] text-white">Payment</h2>
-            <div className="mt-5 rounded-[8px] border border-line p-4">
+            <h2 className="text-[24px] text-white">Pagamento</h2>
+            <div className="panel-light mt-5 rounded-[8px] border border-black/10 p-4">
               <label className="flex cursor-pointer items-center justify-between gap-3">
-                <span className="flex items-center gap-3 text-[14px] font-semibold text-white">
-                  <span className="flex h-4 w-4 items-center justify-center rounded-full border border-white bg-white">
-                    <span className="h-1.5 w-1.5 rounded-full bg-black" />
+                <span className="flex items-center gap-3 text-[14px] font-semibold text-[#111]">
+                  <span className="flex h-4 w-4 items-center justify-center rounded-full border border-[#111] bg-white">
+                    <span className="h-1.5 w-1.5 rounded-full bg-[#111]" />
                   </span>
-                  Credit/Debit Cards
+                  Cartões de crédito/débito
                 </span>
-                <span className="flex flex-wrap gap-1.5 text-[10px] font-semibold uppercase tracking-[0.35px] text-muted">
+                <span className="flex flex-wrap gap-1.5 text-[10px] font-semibold uppercase tracking-[0.35px]">
                   {["Visa", "MC", "Amex", "Disc"].map((c) => (
-                    <span key={c} className="rounded-[4px] bg-white px-1.5 py-0.5 text-[#111]">
+                    <span
+                      key={c}
+                      className="rounded-[4px] border border-black/15 bg-[#f3f4f6] px-1.5 py-0.5 text-[#111]"
+                    >
                       {c}
                     </span>
                   ))}
                 </span>
               </label>
-              <p className="mt-4 text-[14px] leading-[1.45] text-slate">
-                Pay securely with any major credit or debit card, Apple Pay, or Google Pay, and get your account
-                details delivered instantly via WhatsApp/Email.
+              <p className="mt-4 text-[14px] leading-[1.45] text-[#111]/70">
+                Pague com segurança com qualquer cartão de crédito ou débito, Apple Pay ou Google Pay. Os dados da
+                conta são enviados por WhatsApp ou email após o pagamento.
               </p>
             </div>
           </section>
 
-          <button type="submit" className="btn btn-solid w-full py-4">
+          {error ? (
+            <p className="rounded-[8px] border border-red-500/40 bg-red-500/10 px-4 py-3 text-[14px] text-red-200">
+              {error}
+            </p>
+          ) : null}
+
+          <button type="submit" disabled={submitting} className="btn btn-solid w-full py-4 disabled:opacity-60">
             <Lock size={14} />
-            Place Order {formatMoney(plan.price)}
+            {submitting ? "A processar encomenda…" : `Finalizar encomenda ${formatMoney(plan.price)}`}
           </button>
           <p className="text-center text-[13px] text-muted">
-            Demo checkout only — no real payment.{" "}
+            Pagamento seguro.{" "}
             <Link href="/" className="underline hover:text-white">
-              Back to home
+              Voltar ao início
             </Link>
           </p>
         </form>
 
         <aside className="space-y-10 lg:pt-1">
           <div>
-            <h2 className="text-[24px] text-white">What you&apos;ll get</h2>
+            <h2 className="text-[24px] text-white">O que vai receber</h2>
             <p className="mt-3 text-[14px] leading-[1.45] text-slate">
-              High-quality streaming with live channels, sports & PPV, plus a massive VOD library.
+              Streaming de alta qualidade com canais em direto, desporto e PPV, mais uma enorme biblioteca VOD.
             </p>
             <ul className="mt-5 space-y-2.5">
               {checkoutBenefits.map((item) => (
@@ -174,33 +209,32 @@ function CheckoutForm() {
           </div>
 
           <div>
-            <h2 className="text-[24px] text-white">Purchase with confidence</h2>
+            <h2 className="text-[24px] text-white">Compre com confiança</h2>
             <div className="mt-4 border border-line bg-surface p-5">
               <div className="flex items-start gap-4">
                 <div className="flex h-16 w-16 shrink-0 items-center justify-center rounded-[8px] border border-line text-center text-[10px] font-semibold uppercase leading-tight text-white">
-                  7 Days
+                  7 Dias
                   <br />
-                  Money
-                  <br />
-                  Back
+                  Garantia
                 </div>
                 <div>
-                  <p className="font-semibold text-white">7-days money back guarantee!</p>
+                  <p className="font-semibold text-white">Garantia de reembolso de 7 dias!</p>
                   <p className="mt-2 text-[14px] leading-[1.45] text-slate">
-                    If you&apos;re not satisfied within 7 days, request a refund — demo policy copy.
+                    Se não ficar satisfeito nos primeiros 7 dias, peça um reembolso de acordo com a nossa Política de
+                    Reembolso.
                   </p>
                 </div>
               </div>
             </div>
             <ul className="mt-5 space-y-3 text-[14px] text-slate">
               <li className="flex items-center gap-3">
-                <ShieldCheck size={16} className="text-white" /> SSL secured checkout
+                <ShieldCheck size={16} className="text-white" /> Checkout protegido por SSL
               </li>
               <li className="flex items-center gap-3">
-                <Crosshair size={16} className="text-white" /> 24/7 support available
+                <Crosshair size={16} className="text-white" /> Suporte disponível 24/7
               </li>
               <li className="flex items-center gap-3">
-                <CreditCard size={16} className="text-white" /> Multiple Payment options
+                <CreditCard size={16} className="text-white" /> Várias opções de pagamento
               </li>
             </ul>
           </div>
@@ -212,7 +246,13 @@ function CheckoutForm() {
 
 export default function CheckoutPage() {
   return (
-    <Suspense fallback={<div className="flex min-h-screen items-center justify-center bg-black text-slate">Loading checkout…</div>}>
+    <Suspense
+      fallback={
+        <div className="flex min-h-screen items-center justify-center bg-black text-slate">
+          A carregar checkout…
+        </div>
+      }
+    >
       <CheckoutForm />
     </Suspense>
   );

@@ -7,7 +7,7 @@ export default function CheckoutHeader({ step }: { step: 1 | 2 }) {
         <Link href="/" className="text-[16px] font-semibold text-white">
           PortugalIPTV
           <span className="mt-0.5 block text-[11px] font-normal uppercase tracking-[0.35px] text-slate">
-            Premium provider
+            Fornecedor premium
           </span>
         </Link>
 
@@ -31,7 +31,7 @@ export default function CheckoutHeader({ step }: { step: 1 | 2 }) {
             >
               2
             </span>
-            <span className="hidden sm:inline">Payment</span>
+            <span className="hidden sm:inline">Pagamento</span>
           </div>
         </div>
       </div>

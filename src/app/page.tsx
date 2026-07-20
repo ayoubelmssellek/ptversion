@@ -135,7 +135,7 @@ export default function HomePage() {
             ))}
           </div>
           <p className="mt-8 text-center text-[13px] text-muted">
-            Ativação rápida — sem renovação automática neste demo
+            Ativação rápida — comece a ver em minutos
           </p>
         </div>
       </section>
@@ -237,7 +237,7 @@ export default function HomePage() {
         <div className="mt-16 border border-line px-6 py-8 text-center">
           <p className="micro text-white">Trustpilot</p>
           <p className="mt-2 text-[24px] text-white">Excelente · ★★★★★</p>
-          <p className="mt-2 text-[13px] text-slate">Com base em avaliações demo da PortugalIPTV</p>
+          <p className="mt-2 text-[13px] text-slate">Com base em avaliações de clientes PortugalIPTV</p>
         </div>
       </section>
 
@@ -271,8 +271,8 @@ export default function HomePage() {
               Garantia de 7 dias
             </h2>
             <p className="mt-3 max-w-xl text-[14px] text-slate">
-              Explore sem risco. Não ficou satisfeito? Mensagem de reembolso total — política apenas de
-              demonstração.
+              Explore sem risco. Não ficou satisfeito? Contacte-nos para um reembolso total — veja a nossa Política de
+              Reembolso.
             </p>
           </div>
           <Link href="/subscriptions" className="btn btn-solid shrink-0" aria-label="Start Streaming Today">
