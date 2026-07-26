@@ -20,9 +20,9 @@ export const guides: Guide[] = [
       "Como instalar IPTV Android Portugal com Xtream Codes: telemóvel, tablet, Android TV e Google TV. Passo a passo em português.",
     seoTitle: "IPTV Android Portugal — Como instalar (telemóvel e TV)",
     seoDescription:
-      "Guia completo IPTV Android Portugal: instalar IPTV Smarters, login Xtream Codes e ver canais PT no telemóvel, tablet ou Android TV.",
+      "HowTo: instalar IPTV Android Portugal passo a passo (Play Store, Xtream Codes). Erros e troubleshooting estão no artigo do blog — não nesta página.",
     intro:
-      "Se procura IPTV Android Portugal, este guia cobre telemóvel, tablet, Android TV e Google TV. Em poucos minutos instala um player (IPTV Smarters ou similar), inicia sessão com Xtream Codes e acede a canais portugueses, desporto e VOD. As credenciais chegam por email após ativar um plano em PortugalIPTV.",
+      "Este é o HowTo oficial de instalação IPTV Android Portugal (telemóvel, tablet, Android TV e Google TV): instalar o player, login Xtream e carregar canais. Se o app já falha com Invalid details, sem streams ou buffering, use o artigo de troubleshooting /blog/iptv-android-portugal-como-instalar em vez de repetir estes passos. Credenciais chegam por email após ativar um plano em PortugalIPTV.",
     needs: [
       "Dispositivo Android (telemóvel, tablet, Android TV ou Google TV)",
       "Internet estável (Wi‑Fi 5 GHz recomendado para HD/FHD)",
@@ -184,11 +184,11 @@ export const guides: Guide[] = [
     title: "Fire Stick — IPTV Smarters Pro e Android Box",
     short:
       "Instalar IPTV Smarters Pro no Fire Stick: Downloader, Xtream Codes e canais Portugal no ecrã grande.",
-    seoTitle: "Fire Stick IPTV Portugal — Smarters Pro passo a passo",
+    seoTitle: "Fire Stick IPTV Portugal — instalação passo a passo",
     seoDescription:
-      "Como instalar IPTV Smarters Pro no Fire Stick e Android box com Xtream Codes. Guia em português para IPTV Portugal.",
+      "HowTo: instalar IPTV no Fire Stick (Downloader/Appstore, abrir o player, Xtream). Login detalhado e erros → blog Smarters; comparar apps → blog de players.",
     intro:
-      "O Fire Stick é uma das formas mais populares de ver IPTV Portugal na sala. Com IPTV Smarters Pro (ou Smarters Player) e login Xtream Codes, carrega canais PT, Sport TV e VOD. Este guia cobre instalação via loja/Downloader, login e dicas anti-buffering.",
+      "Este guia é só instalação no Fire Stick / Android box: preparar o Stick, instalar o player e fazer o primeiro login Xtream. Para campos Xtream e erros (Invalid details, etc.) use /blog/iptv-smarters-pro-portugal. Para comparar Smarters vs TiviMate use /blog/top-apps-for-firestick-2026 — sem repetir o HowTo aqui.",
     needs: [
       "Fire Stick (ou Android box) ligado à TV e à internet",
       "Conta Amazon no Fire Stick",
@@ -230,8 +230,8 @@ export const guides: Guide[] = [
       {
         heading: "IPTV Smarters Pro Portugal no Fire Stick",
         paragraphs: [
-          "IPTV Smarters Pro Portugal é o fluxo que a maioria dos clientes Fire Stick usa: interface simples, Xtream Codes e VOD. O “Pro” no nome da app não é o mesmo que o nosso domínio — é o player. As credenciais são sempre as do seu plano PortugalIPTV.",
-          "Para comparação de players e alternativas, leia o artigo «Melhores apps IPTV» no blog e o post dedicado a IPTV Smarters Pro Portugal.",
+          "Na instalação do Fire Stick usamos tipicamente IPTV Smarters / Pro: interface simples e Xtream Codes. O “Pro” no nome da app não é o nosso domínio — é o player. Credenciais = plano PortugalIPTV.",
+          "Comparar players (Smarters vs TiviMate): /blog/top-apps-for-firestick-2026. Login e erros do Smarters: /blog/iptv-smarters-pro-portugal. Este HowTo não duplica esses artigos.",
         ],
       },
       {

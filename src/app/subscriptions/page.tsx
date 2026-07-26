@@ -13,7 +13,7 @@ import subscriptionsHero from "@/assets/images/subscriptions_hero.png";
 export const metadata: Metadata = buildMetadata({
   title: "Comprar IPTV Portugal — planos e preços",
   description:
-    "Comprar IPTV Portugal: compare assinatura, preço e 1–3 ligações. Ativação após pagamento, teste 24h e garantia 7 dias.",
+    "Comprar IPTV Portugal: grelha de planos, preço e 1–3 ligações. Página comercial oficial — ativação após pagamento, teste 24h e garantia 7 dias.",
   path: "/subscriptions",
 });
 
@@ -94,11 +94,12 @@ export default function SubscriptionsPage() {
             as 2 ligações costumam ser o equilíbrio certo.
           </p>
           <p className="mt-3 text-[15px] leading-7 text-slate">
-            Quer o detalhe comercial e exemplos de custo? Leia{" "}
+            Esta página é onde compra e vê os preços atualizados. Para entender a lógica (duração × ligações × custo
+            mensal equivalente) sem a grelha de checkout, leia o guia educativo{" "}
             <Link href="/blog/iptv-portugal-preco-planos" className="text-white underline-offset-4 hover:underline">
-              IPTV Portugal preço e planos
+              como ler o preço IPTV
             </Link>
-            . Para critérios de escolha (não só preço), veja{" "}
+            . Critérios de escolha além do preço:{" "}
             <Link href="/blog/melhor-iptv-portugal-2026" className="text-white underline-offset-4 hover:underline">
               Melhor IPTV Portugal 2026
             </Link>
@@ -208,8 +209,8 @@ export default function SubscriptionsPage() {
             },
             {
               href: "/blog/iptv-portugal-preco-planos",
-              label: "IPTV Portugal preço",
-              description: "Como ler durações e ligações.",
+              label: "Como ler o preço IPTV",
+              description: "Educativo — compra fica nesta página.",
             },
             {
               href: "/blog/teste-iptv-portugal",

@@ -23,7 +23,7 @@ export default function RenewPage() {
       />
       <p className="label">Clientes existentes</p>
       <h1 className="mt-4 text-[40px] tracking-[-1.2px] text-white md:text-[48px]">
-        Renovar a sua assinatura IPTV
+        Renovar assinatura IPTV Portugal
       </h1>
       <p className="mt-4 max-w-2xl text-[16px] text-slate">
         Esta página é só para quem já tem conta PortugalIPTV e quer prolongar o acesso. Se ainda não é cliente, vá a{" "}

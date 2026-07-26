@@ -39,14 +39,14 @@ export default async function DeviceGuidePage({ params }: { params: Promise<{ de
     guide.slug === "android"
       ? {
           href: "/blog/iptv-android-portugal-como-instalar",
-          label: "IPTV Android Portugal — guia comercial",
-          description: "Contexto e erros comuns além do passo a passo.",
+          label: "IPTV Android — erros e troubleshooting",
+          description: "Invalid details, streams vazios e rede — não o HowTo.",
         }
       : guide.slug === "firestick"
         ? {
             href: "/blog/iptv-smarters-pro-portugal",
-            label: "IPTV Smarters Pro Portugal",
-            description: "Login, erros e dicas Smarters.",
+            label: "IPTV Smarters Pro — login e erros",
+            description: "Xtream e mensagens do player (instalação = este guia).",
           }
         : guide.slug === "ios"
           ? {
@@ -56,8 +56,8 @@ export default async function DeviceGuidePage({ params }: { params: Promise<{ de
             }
           : {
               href: "/blog/top-apps-for-firestick-2026",
-              label: "Melhores apps IPTV",
-              description: "Smarters e players recomendados.",
+              label: "Comparar apps IPTV",
+              description: "Smarters vs TiviMate — só comparação.",
             };
 
   return (

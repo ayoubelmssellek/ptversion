@@ -19,7 +19,7 @@ export default function ChannelsFinalCta() {
           <div className="mx-auto max-w-3xl rounded-3xl border border-white/15 bg-white/[0.04] px-6 py-12 text-center backdrop-blur-md md:px-12 md:py-16">
             <p className="label text-white/60">Comprar IPTV Portugal</p>
             <h2 className="mt-4 text-[36px] tracking-[-0.9px] text-white md:text-[48px]">
-              Pronto para o melhor IPTV Portugal?
+              Pronto para ver canais PT no seu ecrã?
             </h2>
             <p className="mx-auto mt-5 max-w-xl text-[16px] text-slate">
               Escolha um plano PortugalIPTV e comece a ver televisão portuguesa, Liga Portugal e entretenimento premium

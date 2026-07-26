@@ -220,7 +220,7 @@ export const libraryFeatures: LibraryFeature[] = [
   },
   {
     title: "Atualizado todos os dias",
-    description: "Catálogo renovado para o melhor IPTV Portugal se manter sempre fresco.",
+    description: "Catálogo renovado para o IPTV Portugal se manter útil no dia-a-dia.",
     icon: Sparkles,
   },
   {

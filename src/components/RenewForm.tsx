@@ -43,8 +43,8 @@ export default function RenewForm() {
       <div className="border border-line bg-surface p-6 md:p-8">
         <h2 className="text-[20px] text-white">Prefere comprar IPTV de novo?</h2>
         <p className="mt-3 text-[14px] text-slate">
-          Comece com um plano completo se as credenciais expiraram ou se precisa de mais ligações. Compare o IPTV
-          preço e escolha o melhor IPTV Portugal para si.
+          Comece com um plano completo se as credenciais expiraram ou se precisa de mais ligações. Compare preços e
+          ligações em Subscrições.
         </p>
         <div className="mt-6 flex flex-wrap gap-3">
           <Link href="/subscriptions" className="btn btn-ghost" aria-label="Comprar IPTV Agora">

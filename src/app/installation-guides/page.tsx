@@ -6,7 +6,7 @@ import { guides } from "@/data/guides";
 import { buildMetadata } from "@/lib/seo";
 
 export const metadata: Metadata = buildMetadata({
-  title: "Instalar IPTV — Smart TV, App e Box",
+  title: "Como instalar IPTV Portugal — Smart TV, App e Box",
   description:
     "Como instalar IPTV em Portugal: Smart TV, Fire Stick, Android, Windows, iOS e MAG. Guias passo a passo após comprar IPTV.",
   path: "/installation-guides",
@@ -23,7 +23,7 @@ export default function InstallationGuidesPage() {
       />
       <p className="label">Guias de instalação</p>
       <h1 className="mt-4 text-[40px] tracking-[-1.2px] text-white md:text-[48px]">
-        Como instalar IPTV em qualquer dispositivo
+        Como instalar IPTV Portugal — Smart TV, App e Box
       </h1>
       <p className="mt-4 max-w-2xl text-[16px] text-slate">
         Encontre o guia para Smart TV IPTV, IPTV app Android, IPTV player Windows ou Apple TV. Precisa de ajuda?

@@ -22,10 +22,10 @@ export default function Pricing() {
       <div className="mb-12 max-w-2xl">
         <p className="label">IPTV preço — pagamento único</p>
         <h2 className="mt-4 text-[36px] tracking-[-0.9px] text-white md:text-[40px]">
-          Escolha o Melhor IPTV Portugal
+          Escolha o plano IPTV Portugal
         </h2>
         <p className="mt-4 text-[16px] leading-[1.4] text-slate">
-          Compare o IPTV preço e compre IPTV online com canais PT, Sport TV e streaming 4K. Cada plano inclui a
+          Compare preços e ligações e compre IPTV online com canais PT, Sport TV e streaming 4K. Cada plano inclui a
           biblioteca completa para o número de ligações — ideal para IPTV em Portugal.
         </p>
         <div className="mt-6 inline-flex border border-line">

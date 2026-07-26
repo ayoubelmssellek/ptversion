@@ -9,12 +9,12 @@ export default function ChannelsSportAuthority() {
         <Reveal>
           <p className="label">Desporto · autoridade</p>
           <h2 className="mt-4 max-w-3xl text-[36px] tracking-[-0.9px] text-white md:text-[44px]">
-            Sport TV, Liga Portugal e Benfica TV — sem listas grátis
+            Desporto no catálogo: Sport TV, Liga e Benfica TV
           </h2>
           <p className="mt-4 max-w-2xl text-[16px] leading-[1.5] text-slate">
-            Informação útil para ver desporto português no serviço PortugalIPTV. Não publicamos listas M3U partilhadas
-            nem “actualizadas Sport TV” para download. Catálogo revisto em {sportContentReviewed} — atualizar a cada
-            época desportiva.
+            O que encontra no serviço PortugalIPTV — sem listas M3U partilhadas. Para o passo a passo de{" "}
+            <em className="text-slate">como ver</em> Sport TV (player, favoritos, rede), use o guia do blog. Catálogo
+            revisto em {sportContentReviewed} — atualizar a cada época desportiva.
           </p>
         </Reveal>
 
@@ -35,7 +35,7 @@ export default function ChannelsSportAuthority() {
 
         <Reveal className="mt-12 flex flex-wrap gap-3">
           <Link href="/blog/iptv-sport-tv-portugal" className="btn btn-ghost">
-            Guia Sport TV IPTV
+            Como ver Sport TV (guia)
           </Link>
           <Link href="/blog/iptv-liga-portugal-e-benfica-tv" className="btn btn-ghost">
             Liga Portugal e Benfica TV

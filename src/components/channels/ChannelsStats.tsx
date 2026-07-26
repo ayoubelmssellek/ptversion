@@ -8,7 +8,7 @@ export default function ChannelsStats() {
         <Reveal>
           <p className="label text-center">IPTV Portugal em números</p>
           <h2 className="mx-auto mt-4 max-w-2xl text-center text-[36px] tracking-[-0.9px] text-white md:text-[44px]">
-            O melhor IPTV Portugal, com números claros
+            Catálogo IPTV Portugal, com números claros
           </h2>
         </Reveal>
 

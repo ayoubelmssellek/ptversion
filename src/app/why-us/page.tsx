@@ -23,12 +23,13 @@ export default function WhyUsPage() {
       />
       <p className="label">Sobre a PortugalIPTV</p>
       <h1 className="mt-4 max-w-3xl text-[40px] tracking-[-1.2px] text-white md:text-[48px]">
-        Quem somos e porquê confiar
+        PortugalIPTV — review e porquê confiar
       </h1>
       <p className="mt-4 max-w-2xl text-[16px] leading-[1.5] text-slate">
-        Se chegou aqui à procura de um IPTV Portugal review ou do “melhor serviço IPTV em Portugal”, esta página
-        explica a nossa operação — sem avaliações inventadas nem promessas de listas milagrosas. A {site.name} foca-se
-        em ativação clara, catálogo útil (canais PT, desporto, VOD) e suporte quando o ecrã falha.
+        Se chegou aqui à procura de um IPTV Portugal review — quem somos, como operamos e em que pode confiar — esta
+        página explica a nossa operação sem avaliações inventadas nem promessas de listas milagrosas. A {site.name}{" "}
+        foca-se em ativação clara, catálogo útil (canais PT, desporto, VOD) e suporte quando o ecrã falha. Para a
+        pesquisa “melhor IPTV Portugal”, o artigo principal é o do blog; aqui não competimos por esse ranking.
       </p>
 
       <section className="mt-12 max-w-3xl space-y-4 text-[15px] leading-[1.55] text-slate">
@@ -182,7 +183,10 @@ export default function WhyUsPage() {
           Ver canais
         </Link>
         <Link href="/blog/melhor-iptv-portugal-2026" className="btn btn-ghost">
-          Guia melhor IPTV 2026
+          Artigo: melhor IPTV 2026
+        </Link>
+        <Link href="/blog/how-to-choose-streaming-subscription-2026" className="btn btn-ghost">
+          Checklist antes de assinar
         </Link>
       </div>
       <RelatedContent
@@ -201,7 +205,12 @@ export default function WhyUsPage() {
             {
               href: "/blog/melhor-iptv-portugal-2026",
               label: "Melhor IPTV Portugal 2026",
-              description: "Checklist antes de assinar.",
+              description: "Artigo principal dessa pesquisa.",
+            },
+            {
+              href: "/blog/how-to-choose-streaming-subscription-2026",
+              label: "Checklist antes de assinar",
+              description: "Verificação rápida — não ranking.",
             },
             {
               href: "/channels",

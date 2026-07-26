@@ -101,8 +101,8 @@ export const faqs = [
     a: "Pode pedir um teste de 24 horas ao suporte antes de pagar, para validar dispositivos e rede. Após a compra, aplica-se a garantia de satisfação de 7 dias nos termos da Política de Reembolso — não é IPTV grátis ilimitado.",
   },
   {
-    q: "Qual o melhor IPTV Portugal para a minha casa?",
-    a: "Depende do número de ecrãs, se precisa de Sport TV e da estabilidade da sua rede. Use o nosso checklist no blog Melhor IPTV Portugal 2026 e compare planos — não existe um único “nº 1” para todos.",
+    q: "Como decidir se um IPTV Portugal serve a minha casa?",
+    a: "Veja ecrãs em simultâneo, Sport TV, rede e suporte. Checklist curto no blog; para a pesquisa “melhor IPTV Portugal”, o artigo principal é Melhor IPTV Portugal 2026 — depois compare planos.",
   },
   {
     q: "O que diferencia a PortugalIPTV?",
@@ -165,8 +165,8 @@ export const subscriptionFaqs = [
     a: "Sim: peça o teste de 24 horas ao suporte. Depois da compra, a garantia de 7 dias aplica-se conforme a Política de Reembolso. Não prometemos “IPTV Portugal teste grátis” ilimitado.",
   },
   {
-    q: "É o melhor serviço IPTV Portugal para a minha casa?",
-    a: "Depende do uso: estabilidade na sua rede, número de ecrãs e se precisa de Sport TV no dia-a-dia. Compare planos aqui, leia Sobre nós e o artigo Melhor IPTV Portugal 2026 no blog.",
+    q: "A PortugalIPTV encaixa no meu uso?",
+    a: "Depende da sua rede, número de ecrãs e se precisa de Sport TV no dia-a-dia. Compare planos nesta página e leia Sobre nós. Para rankings/critérios de “melhor IPTV”, use o artigo do blog 2026 — não esta FAQ.",
   },
 ];
 

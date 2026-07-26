@@ -18,9 +18,9 @@ import { channelLogos, entertainmentBrands, sportsBrands } from "@/data/media";
 import { buildMetadata, faqJsonLd } from "@/lib/seo";
 
 export const metadata: Metadata = buildMetadata({
-  title: "Canais IPTV Portugal — Sport TV e desporto",
+  title: "Canais IPTV Portugal — RTP, SIC, TVI e desporto",
   description:
-    "Canais IPTV Portugal: RTP, SIC, TVI, Sport TV, Liga Portugal e Benfica TV. Catálogo PortugalIPTV — sem listas M3U grátis.",
+    "Catálogo Canais IPTV Portugal: RTP, SIC, TVI, Sport TV, Liga Portugal e Benfica TV. Hub PortugalIPTV — o que existe no serviço (como ver Sport TV está no blog).",
   path: "/channels",
 });
 

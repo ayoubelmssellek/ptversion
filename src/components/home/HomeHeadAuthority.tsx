@@ -18,8 +18,8 @@ const hubs = [
   },
   {
     href: "/blog/melhor-iptv-portugal-2026",
-    label: "Melhor IPTV Portugal",
-    detail: "Checklist antes de assinar",
+    label: "Critérios de escolha",
+    detail: "Artigo “melhor IPTV” 2026",
   },
 ];
 
@@ -46,16 +46,23 @@ export default function HomeHeadAuthority() {
             ao suporte se quiser validar a rede antes de assinar.
           </p>
           <p>
-            “Melhor IPTV Portugal” depende do seu uso. Use o{" "}
+            A decidir entre fornecedores? O artigo principal para “melhor IPTV Portugal” está no{" "}
             <Link href="/blog/melhor-iptv-portugal-2026" className="text-white underline-offset-4 hover:underline">
-              checklist 2026
+              blog 2026
             </Link>
-            , veja{" "}
+            ; para uma lista curta de verificação use o{" "}
+            <Link
+              href="/blog/how-to-choose-streaming-subscription-2026"
+              className="text-white underline-offset-4 hover:underline"
+            >
+              checklist
+            </Link>
+            . A página{" "}
             <Link href="/why-us" className="text-white underline-offset-4 hover:underline">
               quem somos
-            </Link>
-            , e só depois feche o plano. Nota de marca: o domínio portugaliptvpro.shop identifica este site — “Pro” aqui
-            não é afiliação a outras marcas IPTV Pro.
+            </Link>{" "}
+            explica a operação — sem rankings. Nota de marca: o domínio portugaliptvpro.shop identifica este site —
+            “Pro” aqui não é afiliação a outras marcas IPTV Pro.
           </p>
         </div>
 
