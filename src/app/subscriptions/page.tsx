@@ -8,7 +8,7 @@ import Pricing from "@/components/Pricing";
 import RelatedContent from "@/components/RelatedContent";
 import { faqs, plans, subscriptionFaqs } from "@/data/content";
 import { buildMetadata, faqJsonLd, productOffersJsonLd, serviceJsonLd } from "@/lib/seo";
-import subscriptionsHero from "@/assets/images/subscriptions_hero.png";
+import subscriptionsHero from "@/assets/images/subscriptions_hero.jpg";
 
 export const metadata: Metadata = buildMetadata({
   title: "Comprar IPTV Portugal — planos e preços",
@@ -49,6 +49,7 @@ export default function SubscriptionsPage() {
           title="Comprar IPTV Portugal"
           fill
           priority
+          quality={65}
           className="object-cover"
           sizes="100vw"
         />

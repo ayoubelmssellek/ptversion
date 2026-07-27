@@ -25,7 +25,7 @@ import {
   sportsBrands,
 } from "@/data/media";
 import { buildMetadata, faqJsonLd, siteConfig } from "@/lib/seo";
-import heroImage from "@/assets/images/hero.png";
+import heroImage from "@/assets/images/hero.jpg";
 
 export const metadata = buildMetadata({
   title: siteConfig.defaultTitle,
@@ -46,24 +46,26 @@ export default function HomePage() {
           title="IPTV Portugal — PortugalIPTV"
           fill
           priority
+          quality={65}
           className="object-cover"
           sizes="100vw"
         />
         <div className="absolute inset-0 bg-gradient-to-t from-black via-black/55 to-black/30" />
 
         <div className="section-shell relative flex min-h-[100svh] flex-col justify-end pb-16 pt-28 md:pb-24">
-          <p className="animate-rise label text-white/70">PortugalIPTV</p>
-          <h1 className="animate-rise-delay-1 mt-5 max-w-4xl text-[40px] tracking-[-1.2px] text-white md:text-[48px] lg:text-[56px]">
+          {/* Motion-only rise: no opacity:0 so H1 cannot delay LCP */}
+          <p className="animate-rise-y label text-white/70">PortugalIPTV</p>
+          <h1 className="animate-rise-y-delay-1 mt-5 max-w-4xl text-[40px] tracking-[-1.2px] text-white md:text-[48px] lg:text-[56px]">
             PortugalIPTV — IPTV Portugal para o dia-a-dia
           </h1>
-          <p className="animate-rise-delay-1 mt-3 max-w-xl text-[20px] leading-[1.2] tracking-[-0.26px] text-white/90 md:text-[24px]">
+          <p className="animate-rise-y-delay-1 mt-3 max-w-xl text-[20px] leading-[1.2] tracking-[-0.26px] text-white/90 md:text-[24px]">
             Canais PT, desporto e VOD — com instalação guiada e suporte quando precisa.
           </p>
-          <p className="animate-rise-delay-2 mt-5 max-w-lg text-[16px] leading-[1.4] text-slate">
+          <p className="animate-rise-y-delay-2 mt-5 max-w-lg text-[16px] leading-[1.4] text-slate">
             Compare planos e preços, escolha o número de ligações e ative no ecrã que já tem. Sem listas M3U grátis —
             serviço com ativação e apoio em português.
           </p>
-          <div className="animate-rise-delay-2 mt-8 flex flex-wrap gap-3">
+          <div className="animate-rise-y-delay-2 mt-8 flex flex-wrap gap-3">
             <Link href="/subscriptions" className="btn btn-solid" aria-label="Ver planos">
               Ver planos
             </Link>

@@ -189,6 +189,28 @@ select option {
   animation: fade-up 0.7s ease 0.22s both;
 }
 
+/* Hero LCP-safe motion: translate only (never hide text with opacity:0) */
+@keyframes rise-y {
+  from {
+    transform: translateY(12px);
+  }
+  to {
+    transform: translateY(0);
+  }
+}
+
+.animate-rise-y {
+  animation: rise-y 0.7s ease both;
+}
+
+.animate-rise-y-delay-1 {
+  animation: rise-y 0.7s ease 0.12s both;
+}
+
+.animate-rise-y-delay-2 {
+  animation: rise-y 0.7s ease 0.22s both;
+}
+
 @keyframes float-soft {
   0%,
   100% {
