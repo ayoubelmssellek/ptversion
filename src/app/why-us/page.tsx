@@ -110,7 +110,7 @@ export default function WhyUsPage() {
           </Link>
           . Questões sobre legalidade da tecnologia vs. listas piratas:{" "}
           <Link href="/blog/iptv-legal-portugal" className="text-white underline-offset-4 hover:underline">
-            IPTV é legal em Portugal?
+            Lista IPTV Portugal grátis — riscos e legalidade
           </Link>
           .
         </p>
@@ -199,7 +199,7 @@ export default function WhyUsPage() {
           },
             {
               href: "/blog/iptv-legal-portugal",
-              label: "IPTV é legal em Portugal?",
+              label: "Lista IPTV Portugal grátis — riscos e legalidade",
               description: "Contexto claro, sem listas piratas.",
             },
             {

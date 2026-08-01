@@ -76,7 +76,7 @@ export default function InstallationGuidesPage() {
           },
           {
             href: "/blog/iptv-legal-portugal",
-            label: "IPTV é legal em Portugal?",
+            label: "Lista IPTV Portugal grátis — o que evitar",
             description: "Contexto sem listas piratas.",
           },
           {

@@ -17,11 +17,34 @@ import { fileURLToPath } from "url";
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
 const root = path.join(__dirname, "..");
 
-const AVOID_RE =
-  /gratis|grátis|\bfree\b|github|reddit|aliexpress|lista definitiva 2021|\bm3u\b|playlist|listas?\b|apk\b|daily iptv list|forum portugal/i;
+/** Doorway-ish lista/m3u spam — exclude our approved explainer queries. */
+function isAvoidIntentQuery(query) {
+  const q = String(query || "")
+    .toLowerCase()
+    .trim();
+  if (
+    q === "lista iptv portugal gratis" ||
+    q === "iptv listas portugal gratis" ||
+    q === "iptv portugal lista gratis" ||
+    q === "lista de iptv portugal gratis" ||
+    q === "lista gratis iptv portugal" ||
+    q === "listas iptv m3u portugal"
+  ) {
+    return false;
+  }
+  return /gratis|grátis|\bfree\b|github|reddit|aliexpress|lista definitiva 2021|\bm3u\b|playlist|listas?\b|apk\b|daily iptv list|forum portugal/i.test(
+    q,
+  );
+}
 
 /** @type {{ keyword: string; path: string; priority: string; note?: string }[]} */
 const PAGE_MAP = [
+  ["lista iptv portugal gratis", "/blog/iptv-legal-portugal", "A"],
+  ["iptv listas portugal gratis", "/blog/iptv-legal-portugal", "A"],
+  ["iptv portugal lista gratis", "/blog/iptv-legal-portugal", "A"],
+  ["lista de iptv portugal gratis", "/blog/iptv-legal-portugal", "A"],
+  ["lista gratis iptv portugal", "/blog/iptv-legal-portugal", "A"],
+  ["listas iptv m3u portugal", "/blog/iptv-legal-portugal", "A"],
   ["iptv android portugal", "/installation-guides/android", "A"],
   ["iptv portugal android", "/installation-guides/android", "A"],
   ["iptv smart tv portugal", "/installation-guides/smart-tv", "A"],
@@ -123,7 +146,7 @@ function findMap(query) {
 function main() {
   const csvPath = process.argv[2];
   const keywords = loadKeywords();
-  const mid = keywords.filter((k) => k.volume >= 10 && !AVOID_RE.test(k.keyword));
+  const mid = keywords.filter((k) => k.volume >= 10 && !isAvoidIntentQuery(k.keyword));
 
   console.log("=== PortugalIPTV SEO match (Phase 6) ===\n");
   console.log(`keywords.json: ${keywords.length} | mid-tail Vol>=10 (filtered): ${mid.length}`);
@@ -132,7 +155,7 @@ function main() {
   if (!csvPath) {
     console.log("No GSC CSV provided — showing mid-tail coverage vs page map.\n");
     const uncovered = mid
-      .filter((k) => !findMap(k.keyword) && !AVOID_RE.test(k.keyword))
+      .filter((k) => !findMap(k.keyword) && !isAvoidIntentQuery(k.keyword))
       .sort((a, b) => b.volume - a.volume)
       .slice(0, 25);
     console.log("--- Top uncovered mid-tails (consider ONE URL or H2, not 25 pages) ---");
@@ -171,7 +194,7 @@ function main() {
     );
   }
 
-  const avoidHits = rows.filter((r) => AVOID_RE.test(r.query)).slice(0, 15);
+  const avoidHits = rows.filter((r) => isAvoidIntentQuery(r.query)).slice(0, 15);
   console.log("\n--- Avoid-intent queries showing in GSC (do not build lista/m3u doorways) ---");
   if (!avoidHits.length) console.log("(none)\n");
   for (const r of avoidHits) {

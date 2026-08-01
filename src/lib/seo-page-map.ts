@@ -12,6 +12,23 @@ export type SeoPageMapping = {
 /** Priority cheat sheet from seofllowranking.txt (+ Phase 1–5 URLs). */
 export const keywordPageMap: SeoPageMapping[] = [
   // Priority A
+  // High-impression informational (approved): educate only — never M3U dumps
+  {
+    keyword: "lista iptv portugal gratis",
+    path: "/blog/iptv-legal-portugal",
+    priority: "A",
+    note: "Vol 720 / KD 10 — informational WINNER; no piracy doorway",
+  },
+  { keyword: "iptv listas portugal gratis", path: "/blog/iptv-legal-portugal", priority: "A" },
+  { keyword: "iptv portugal lista gratis", path: "/blog/iptv-legal-portugal", priority: "A" },
+  { keyword: "lista de iptv portugal gratis", path: "/blog/iptv-legal-portugal", priority: "A" },
+  { keyword: "lista gratis iptv portugal", path: "/blog/iptv-legal-portugal", priority: "A" },
+  {
+    keyword: "listas iptv m3u portugal",
+    path: "/blog/iptv-legal-portugal",
+    priority: "A",
+    note: "same intent cluster — explain M3U risks, do not host lists",
+  },
   { keyword: "iptv android portugal", path: "/installation-guides/android", priority: "A" },
   { keyword: "iptv portugal android", path: "/installation-guides/android", priority: "A" },
   { keyword: "iptv smart tv portugal", path: "/installation-guides/smart-tv", priority: "A" },
@@ -53,9 +70,7 @@ export const keywordPageMap: SeoPageMapping[] = [
   { keyword: "portugal iptv", path: "/", priority: "C" },
   { keyword: "iptv em portugal", path: "/", priority: "C" },
   { keyword: "iptv in portugal", path: "/", priority: "C" },
-  // Avoid as primary money targets
-  { keyword: "lista iptv portugal gratis", path: "/blog/iptv-legal-portugal", priority: "avoid", note: "do not build doorway; soft redirect intent" },
-  { keyword: "listas iptv m3u portugal", path: "/blog/iptv-legal-portugal", priority: "avoid" },
+  // Avoid as primary money / doorway targets
   { keyword: "iptv portugal gratis", path: "/blog/teste-iptv-portugal", priority: "avoid", note: "explain trial ≠ gratis forever" },
 ];
 

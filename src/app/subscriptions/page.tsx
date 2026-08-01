@@ -225,7 +225,7 @@ export default function SubscriptionsPage() {
             },
             {
               href: "/blog/iptv-legal-portugal",
-              label: "IPTV é legal em Portugal?",
+              label: "Lista IPTV Portugal grátis — riscos e legalidade",
               description: "Tecnologia vs. listas piratas.",
             },
             {

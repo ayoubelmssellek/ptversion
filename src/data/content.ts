@@ -130,7 +130,7 @@ export const faqs = [
   },
   {
     q: "IPTV é legal em Portugal?",
-    a: "A tecnologia IPTV em si não responde sozinha à pergunta — importa a origem dos conteúdos e o modelo do serviço. Não publicamos listas M3U grátis. Leia o artigo IPTV é legal em Portugal? e os Termos de Serviço.",
+    a: "A tecnologia IPTV em si não responde sozinha à pergunta — importa a origem dos conteúdos e o modelo do serviço. Não publicamos listas M3U grátis. Leia o artigo sobre lista IPTV Portugal grátis (riscos e alternativas) e os Termos de Serviço.",
   },
   {
     q: "Como contacto o suporte?",

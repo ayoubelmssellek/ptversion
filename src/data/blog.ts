@@ -15,7 +15,12 @@ export type Post = {
   updated?: string;
   minutes: number;
   cover: string | StaticImageData;
+  /**
+   * Body blocks. Prefix `## ` for H2 and `### ` for H3; otherwise rendered as paragraphs.
+   */
   content: string[];
+  /** Visible FAQ + FAQPage JSON-LD when present on the article template. */
+  faqs?: { q: string; a: string }[];
   relatedPaths?: { href: string; label: string; description?: string }[];
 };
 
@@ -571,13 +576,34 @@ export const posts: Post[] = [
   },
   {
     slug: "iptv-legal-portugal",
-    title: "IPTV é legal em Portugal? — o que precisa de saber",
+    title: "Lista IPTV Portugal grátis: o que é, riscos e alternativas",
     excerpt:
-      "IPTV Portugal legal: a tecnologia vs. conteúdos sem licença. Explicação clara, sem listas piratas — e como a PortugalIPTV enquadra o serviço.",
+      "O que significa «lista IPTV Portugal grátis», diferença entre fontes legais e playlists duvidosas, riscos de links M3U e como escolher um serviço com suporte — sem listas piratas.",
     date: "2026-07-01",
-    minutes: 14,
+    updated: "2026-08-01",
+    minutes: 16,
     cover: coverIptvLegalPortugal,
     relatedPaths: [
+      {
+        href: "/blog/teste-iptv-portugal",
+        label: "Teste IPTV Portugal (24h)",
+        description: "Trial curto ≠ lista grátis para sempre.",
+      },
+      {
+        href: "/subscriptions",
+        label: "Ver planos",
+        description: "Serviço pago com credenciais privadas.",
+      },
+      {
+        href: "/installation-guides",
+        label: "Como instalar IPTV Portugal",
+        description: "Smart TV, Android, Fire Stick e mais.",
+      },
+      {
+        href: "/channels",
+        label: "Canais IPTV Portugal",
+        description: "Catálogo PT e desporto no serviço.",
+      },
       {
         href: "/why-us",
         label: "Sobre a PortugalIPTV",
@@ -588,30 +614,63 @@ export const posts: Post[] = [
         label: "Termos de Serviço",
         description: "Condições de utilização.",
       },
+    ],
+    faqs: [
       {
-        href: "/subscriptions",
-        label: "Ver planos",
-        description: "Serviço pago com credenciais.",
+        q: "O que é uma lista IPTV Portugal grátis?",
+        a: "Em geral, um ficheiro ou link (muitas vezes M3U) partilhado online com canais portugueses sem conta paga. Pode parecer conveniente, mas costuma ser instável, inseguro e, quando inclui conteúdos protegidos sem licença, problemático do ponto de vista legal.",
       },
       {
-        href: "/blog/melhor-iptv-portugal-2026",
-        label: "Escolher com critérios",
-        description: "Checklist antes de assinar.",
+        q: "A PortugalIPTV publica listas M3U grátis?",
+        a: "Não. Não publicamos playlists públicas nem «links atualizados». Após a compra, enviamos credenciais privadas (tipicamente Xtream: URL, utilizador e password) para o seu email.",
+      },
+      {
+        q: "IPTV é legal em Portugal?",
+        a: "A tecnologia IPTV em si não responde sozinha à pergunta — importa a origem e a licença dos conteúdos. Este texto é informativo e não constitui aconselhamento jurídico. Em dúvida pessoal, consulte um profissional de direito.",
+      },
+      {
+        q: "Qual a diferença entre lista M3U e login Xtream?",
+        a: "Uma lista M3U é tipicamente um ficheiro/URL de canais. O Xtream Codes usa URL do servidor + utilizador + password, com categorias e EPG mais estáveis na maioria dos players em Portugal. No nosso modelo, o caminho recomendado é Xtream com credenciais privadas.",
+      },
+      {
+        q: "Existe alternativa segura a «IPTV grátis para sempre»?",
+        a: "Sim, no sentido de reduzir risco: um teste curto (24h sob pedido) e um plano com suporte, site e políticas claras. Isso não é uma lista pública permanente — é validar o serviço antes de se comprometer.",
       },
     ],
     content: [
-      "A pergunta “IPTV é legal em Portugal?” (e variantes: iptv portugal legal, iptv legal portugal, iptv portugal é legal) merece uma resposta sóbria — não um slogan. Este texto é informativo e não constitui aconselhamento jurídico. Para um caso concreto, consulte um profissional de direito.",
-      "IPTV, enquanto tecnologia, é a entrega de televisão/vídeo sobre IP (a mesma ideia por detrás de muitos serviços de streaming oficiais). O que determina a legalidade, em regra, não é a palavra “IPTV”, mas a origem e a licença dos conteúdos e a forma como são distribuídos.",
-      "Onde as pessoas se confundem. Muitas pesquisas misturam (1) serviços de streaming licenciados, (2) ofertas pagas de agregação com qualidade variável, e (3) “listas M3U grátis”, “links IPTV Portugal” ou “códigos” partilhados em fóruns. O terceiro grupo é o que mais aparece associado a pirataria, malware e instabilidade — e não é o modelo PortugalIPTV.",
-      "Listas, URLs e “códigos”. Pesquisas como iptv portugal url, iptv portugal links ou códigos iptv portugal costumam procurar ficheiros ou links públicos. Nós não publicamos playlists M3U grátis nem “links atualizados”. Após a compra, enviamos credenciais privadas (tipicamente Xtream: URL do servidor, utilizador e password) para o seu email — uso doméstico conforme o plano.",
-      "Pirataria vs. serviço com suporte. “IPTV Portugal pirata” é uma intenção de pesquisa que existe; não a alimentamos com conteúdo de como obter canais sem pagar direitos. Explicamos como funciona o nosso checkout, a instalação e o suporte. Se o seu objetivo é uma lista anónima, este site não é o destino certo.",
-      "O que fazemos na PortugalIPTV. Operamos um site comercial (portugaliptvpro.shop), planos públicos em /subscriptions, políticas em /terms, /privacy-policy e /refund-policy, contacto de suporte real, e guias de instalação. Isso não substitui a análise jurídica de cada catálogo de canais no mundo — mas deixa claro que não somos um dump de playlists.",
-      "Responsabilidades do utilizador. Use o serviço nos termos acordados, não revenda acessos, não partilhe passwords em grupos públicos, e respeite o número de ligações. Problemas de rede doméstica não são “prova” de ilegalidade nem o contrário.",
-      "Reviews e confiança. Se chegou via “iptv portugal review”, leia /why-us (compromissos factuais, sem testemunhos inventados) e a Política de Reembolso. Peça o teste de 24 horas ao suporte antes de pagar, se quiser validar dispositivos.",
-      "Revendedores. “IPTV Portugal revendedor” é outro cluster. Este site vende ao consumidor final online. Parcerias comerciais, se existirem, tratam-se por contacto direto — não por packs de listas para revenda em marketplaces.",
-      "Resumo prático. “É legal?” depende do serviço e dos conteúdos — não de um checkbox num blog. Evite listas grátis e APKs duvidosos. Prefira providers com site, suporte e condições claras. Para avançar connosco: /subscriptions, instalação em /installation-guides, catálogo em /channels.",
-      "Leitura relacionada. Melhor escolha: /blog/melhor-iptv-portugal-2026. Teste: /blog/teste-iptv-portugal. Sport TV sem listas: /blog/iptv-sport-tv-portugal. Players: /blog/top-apps-for-firestick-2026.",
-      "Atualização. Mantemos este artigo alinhado com a nossa operação pública. Se a legislação ou a nossa política mudar de forma material, atualizamos Termos e esta página. Em dúvida jurídica pessoal, fale com um advogado — o suporte PortugalIPTV ajuda com ativação e instalação, não com pareceres legais.",
+      "Quem pesquisa «lista IPTV Portugal grátis» (e variantes como lista de IPTV Portugal grátis, IPTV Portugal lista grátis ou listas IPTV M3U Portugal) costuma querer canais portugueses no telemóvel ou na TV sem pagar um pacote tradicional. Este artigo explica o que essa pesquisa significa, o que é IPTV, onde está a linha entre fontes legítimas e ofertas duvidosas, e que riscos acompanham links anónimos — sem publicar playlists piratas nem «links atualizados».",
+      "Texto informativo: não constitui aconselhamento jurídico. Para um caso concreto, consulte um profissional de direito. Em Portugal, a Inspeção-Geral das Atividades Culturais (IGAC) é a entidade pública especializada em direito de autor e direitos conexos, incluindo o ambiente digital — ver [IGAC](https://www.igac.gov.pt/).",
+      "## O que é IPTV?",
+      "IPTV (Internet Protocol Television) é a entrega de televisão ou vídeo sobre a rede IP — a mesma família tecnológica por detrás de muitos serviços de streaming oficiais. Em casa, isso traduz-se tipicamente num player (app ou box), uma ligação à Internet e credenciais ou uma playlist que o player carrega.",
+      "O que determina a legalidade, em regra, não é a palavra «IPTV», mas a origem e a licença dos conteúdos e a forma como são distribuídos.",
+      "## O que significa «lista IPTV Portugal grátis»?",
+      "Na prática, «lista» quase sempre aponta para um ficheiro ou URL (frequentemente M3U / M3U8) com dezenas ou centenas de canais — incluindo gerais PT, desporto ou VOD — partilhado em fóruns, Telegram, Pastebin ou sites de «listas atualizadas».",
+      "«Grátis» nesta pesquisa raramente significa um serviço oficial sem custo. Significa, na maior parte dos resultados de pesquisa, acesso sem pagar direitos ou sem uma relação comercial clara com quem detém as licenças. Por isso esta página responde à intenção de pesquisa de forma útil, mas não entrega o ficheiro que muitos sites usam como isco.",
+      "### Playlist, M3U e «iptv link»",
+      "Uma playlist IPTV Portugal é a lista de streams que o player lê. Um «iptv link» ou URL pública costuma ser o atalho para essa playlist. Em modelos sérios, o equivalente útil é um login privado (Xtream) ou, quando aplicável, um M3U HTTPS enviado só ao cliente — não um dump público indexado no Google.",
+      "## Fontes legais vs. serviços e listas não autorizados",
+      "Três mundos misturam-se nas pesquisas:",
+      "1) Serviços de streaming ou TV por IP com licença clara (operadores e plataformas oficiais).",
+      "2) Ofertas pagas de agregação com qualidade e transparência variáveis — site, suporte, fatura e condições ajudam a distinguir.",
+      "3) Listas M3U grátis, códigos e links partilhados anonimamente. Este terceiro grupo é o que mais aparece ligado a pirataria, malware, URLs que morrem em dias e instabilidade no desporto.",
+      "A PortugalIPTV opera no segundo modelo: site comercial, planos públicos, políticas e suporte. Não somos um repositório de playlists. Se o seu objetivo é uma lista anónima para partilhar em grupo, este site não é o destino certo.",
+      "## Como identificar fontes mais seguras e transparentes",
+      "Sinais úteis (nenhum substitui juízo próprio): domínio e contacto reais; página de planos e preços visíveis; Termos, privacidade e reembolso; credenciais privadas por email após compra; guias de instalação por dispositivo; ausência de APKs de fóruns e de «listas do dia».",
+      "Sinais de alerta: pedidos de password do email bancário; APKs «já carregados» de marketplaces duvidosos; promessas de milhares de canais premium «grátis para sempre»; links que mudam todas as semanas; pressão para partilhar a sua lista com desconhecidos.",
+      "## Como usar playlists e apps de forma legítima (quando aplicável)",
+      "Num serviço com conta, o fluxo típico em Portugal é: escolher um player compatível (ex. IPTV Smarters ou equivalente na loja do dispositivo), introduzir Xtream Codes (URL + utilizador + password) e carregar o guia TV. Os nossos tutoriais estão em /installation-guides; o login Smarters em detalhe em /blog/iptv-smarters-pro-portugal.",
+      "Alguns players aceitam também «Add Playlist / M3U». Se o suporte enviar um link M3U HTTPS privado, use só essa fonte. Não cole URLs encontradas em pesquisas de «lista IPTV Portugal grátis» ou «portugal iptv m3u» sem saber a origem.",
+      "Quer validar antes de pagar? Peça o teste de 24 horas — explicado em /blog/teste-iptv-portugal. Isso não é IPTV grátis ilimitado; é uma janela curta com suporte.",
+      "## Riscos comuns de links e listas IPTV desconhecidos",
+      "Instabilidade: canais caem em jogos e jornadas. Segurança: APKs e páginas de download com malware ou phishing. Privacidade: partilha de dados em sites opacos. Qualidade: buffering, sem EPG fiável, áudio dessincronizado. Consequências legais e comerciais: distribuição de conteúdos protegidos sem autorização pode envolver responsabilidades — o combate à pirataria online em Portugal envolve a IGAC e bloqueios de domínios; o enquadramento exato de cada situação deve ser analisado caso a caso com aconselhamento adequado.",
+      "Resumo prático: o atalho «grátis» costuma sair caro em tempo, risco e frustração. Prefira um caminho com credenciais privadas e suporte.",
+      "## IPTV é legal em Portugal?",
+      "A pergunta «IPTV é legal em Portugal?» (iptv portugal legal, iptv legal portugal) merece uma resposta sóbria. A tecnologia pode ser usada de forma lícita; o problema surge quando os conteúdos são distribuídos ou acedidos sem a devida autorização. Evite listas grátis e APKs duvidosos. Prefira providers com site, suporte e condições claras.",
+      "O que fazemos na PortugalIPTV: planos em /subscriptions, políticas em /terms, /privacy-policy e /refund-policy, contacto de suporte, guias de instalação e catálogo em /channels. Isso não substitui a análise jurídica de cada catálogo no mundo — mas deixa claro que não somos um dump de playlists.",
+      "Responsabilidades do utilizador: use o serviço nos termos acordados, não revenda acessos, não partilhe passwords em grupos públicos e respeite o número de ligações.",
+      "## Resumo e próximos passos",
+      "«Lista IPTV Portugal grátis» descreve uma intenção de pesquisa, não um produto que este site oferece. Aqui fica o mapa: perceber IPTV, distinguir legal de duvidoso, evitar links anónimos e, se quiser o nosso modelo, avançar por /subscriptions ou pedir o teste. Leitura relacionada: Sport TV sem listas em /blog/iptv-sport-tv-portugal · players em /blog/top-apps-for-firestick-2026 · confiança em /why-us.",
+      "Atualização. Mantemos este artigo alinhado com a operação pública. Se a legislação ou a nossa política mudar de forma material, atualizamos Termos e esta página. Em dúvida jurídica pessoal, fale com um advogado — o suporte PortugalIPTV ajuda com ativação e instalação, não com pareceres legais.",
     ],
   },
   {
