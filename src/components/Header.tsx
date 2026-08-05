@@ -5,6 +5,7 @@ import { usePathname } from "next/navigation";
 import { useState } from "react";
 import { Menu, X } from "lucide-react";
 import { navLinks } from "@/data/content";
+import TrialBanner from "@/components/TrialBanner";
 
 export default function Header() {
   const pathname = usePathname();
@@ -12,6 +13,7 @@ export default function Header() {
 
   return (
     <header className="sticky top-0 z-50 border-b border-line/80 bg-black/90 backdrop-blur-md">
+      <TrialBanner />
       <div className="section-shell flex h-16 items-center justify-between gap-4 md:h-20">
         <Link href="/" className="text-[16px] font-semibold tracking-[-0.16px] text-white">
           PortugalIPTV
