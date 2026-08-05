@@ -71,13 +71,20 @@ export const whyCards = [
 ];
 
 export const planFeatures = [
-  "Canais em direto",
-  "Filmes e séries (VOD)",
-  "Qualidade até 4K",
-  "Guia TV (EPG)",
+  "Canais em direto (+45.000)",
+  "Filmes e séries (VOD) (+200.000 filmes · +40.000 séries)",
+  "Todos os eventos PPV e desporto premium",
+  "Qualidade 4K / FHD / HD",
+  "Guia TV (EPG) e Catch-up",
   "Smart TV, app e box",
   "Tecnologia anti-freeze",
+  "Garantia de disponibilidade 99,9%",
+  "Xtream Codes / M3U / MAG",
+  "Ativação imediata",
   "Suporte 24/7",
+  "VPN integrada e proteção da privacidade",
+  "Canais adultos (opcional)",
+  "Garantia de 7 dias",
 ];
 
 /** Prices & checkout URLs from Vercel env — see `lib/plan-pricing.ts` and `.env.example`. */

@@ -25,7 +25,7 @@ import {
   sportsBrands,
 } from "@/data/media";
 import { buildMetadata, faqJsonLd, siteConfig } from "@/lib/seo";
-import heroImage from "@/assets/images/hero.jpg";
+import heroImage from "@/assets/images/portugaliptv-na-smart-tv-da-sala.jpeg";
 
 export const metadata = buildMetadata({
   title: siteConfig.defaultTitle,
@@ -42,8 +42,8 @@ export default function HomePage() {
       <section className="relative isolate min-h-[100svh] overflow-hidden">
         <Image
           src={heroImage}
-          alt="IPTV Portugal — PortugalIPTV com canais PT e desporto"
-          title="IPTV Portugal — PortugalIPTV"
+          alt="PortugalIPTV na Smart TV da sala — pessoa a ver catálogo IPTV Portugal"
+          title="PortugalIPTV na Smart TV da sala"
           fill
           priority
           quality={65}
@@ -351,7 +351,7 @@ export default function HomePage() {
               <div className="img-frame relative aspect-[16/10]">
                 <Image
                   src={post.cover}
-                  alt={post.title}
+                  alt={post.coverAlt}
                   title={post.title}
                   fill
                   className="object-cover transition duration-500 group-hover:scale-[1.02]"

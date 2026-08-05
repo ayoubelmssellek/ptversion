@@ -52,16 +52,18 @@ export function formatMoney(amount: number) {
 }
 
 export const checkoutBenefits = [
-  "Mais de 35.000 canais em direto",
-  "Canais de Portugal, EUA, Canadá e Reino Unido",
-  "Todos os eventos PPV",
-  "Mais de 140.000 filmes e séries (VOD)",
-  "Guia TV (EPG)",
-  "99,9% de disponibilidade",
+  "Canais em direto (+45.000)",
+  "Filmes e séries (VOD) (+200.000 filmes · +40.000 séries)",
+  "Todos os eventos PPV e desporto premium",
   "Qualidade 4K / FHD / HD",
-  "Funciona em qualquer dispositivo",
-  "Catch-Up TV",
+  "Guia TV (EPG) e Catch-up",
+  "Smart TV, app e box",
+  "Tecnologia anti-freeze",
+  "Garantia de disponibilidade 99,9%",
   "Xtream Codes / M3U / MAG",
-  "Aplicação de player gratuita",
-  "Ativação imediata do serviço",
+  "Ativação imediata",
+  "Suporte 24/7",
+  "VPN integrada e proteção da privacidade",
+  "Canais adultos (opcional)",
+  "Garantia de 7 dias",
 ];

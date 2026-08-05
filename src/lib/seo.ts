@@ -11,7 +11,7 @@ export const siteConfig = {
   defaultDescription:
     "IPTV Portugal com a PortugalIPTV: canais PT, Sport TV, VOD e planos com 1–3 ligações. Ativação com suporte em português.",
   /** Absolute URL for default social / Open Graph image (1200×630-class). */
-  ogImage: "/og-default.png",
+  ogImage: "/portugaliptv-imagem-open-graph.jpg",
 };
 
 function absoluteOgImage(): string {

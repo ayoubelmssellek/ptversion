@@ -97,10 +97,6 @@ export default async function BlogPostPage({ params }: { params: Promise<{ slug:
   const related = Array.from(relatedMap.values()).slice(0, 6);
 
   const coverSrc = postCoverSrc(post.cover);
-  const coverAlt =
-    post.slug === "iptv-legal-portugal"
-      ? "Lista IPTV Portugal grátis — explicação sobre riscos e alternativas legais"
-      : post.title;
 
   return (
     <article className="section-shell py-16 md:py-24">
@@ -141,7 +137,7 @@ export default async function BlogPostPage({ params }: { params: Promise<{ slug:
       <div className="img-frame relative mt-8 aspect-[21/9]">
         <Image
           src={post.cover}
-          alt={coverAlt}
+          alt={post.coverAlt}
           title={post.title}
           fill
           className="object-cover"

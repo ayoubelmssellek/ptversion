@@ -35,7 +35,7 @@ export default function BlogPage() {
             <div className="img-frame relative aspect-[16/9]">
               <Image
                 src={post.cover}
-                alt={post.title}
+                alt={post.coverAlt}
                 title={post.title}
                 fill
                 className="object-cover"

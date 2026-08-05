@@ -50,8 +50,8 @@ export default function Pricing() {
         ))}
       </div>
 
-      <div className="mt-4 flex flex-col justify-between gap-6 border border-line bg-surface p-6 md:flex-row md:items-center md:p-8">
-        <div>
+      <div className="mt-4 flex flex-col justify-between gap-6 border border-line bg-surface p-6 md:flex-row md:items-start md:p-8">
+        <div className="min-w-0 flex-1">
           <h3 className="text-[24px] tracking-normal text-white">IPTV Premium para Portugal — 3 ligações</h3>
           <p className="mt-2 max-w-xl text-[14px] text-slate">
             Três streams em simultâneo para família ou amigos. O melhor valor anual para comprar IPTV com mais
@@ -62,10 +62,19 @@ export default function Pricing() {
             <span className="text-[14px] text-muted line-through">${familyCompare}</span>
             <span className="text-[12px] text-muted">/ ano</span>
           </div>
+          <p className="mt-1 text-[12px] text-muted">IPTV preço · pagamento único</p>
+          <ul className="mt-6 grid gap-2.5 sm:grid-cols-2">
+            {planFeatures.map((f) => (
+              <li key={f} className="text-[13px] leading-[1.35] text-slate">
+                <span className="mr-2 text-white">—</span>
+                {f}
+              </li>
+            ))}
+          </ul>
         </div>
         <Link
           href={checkoutHref("3conn", 3)}
-          className="btn btn-solid shrink-0"
+          className="btn btn-solid shrink-0 self-start md:self-center"
           aria-label="Escolher plano IPTV familiar de 3 ligações"
         >
           Comprar Agora

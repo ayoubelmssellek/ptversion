@@ -1,10 +1,20 @@
 import type { StaticImageData } from "next/image";
 
-import coverBoxIptvPortugal from "@/assets/blogs/box-iptv-portugal.png";
-import coverIptv4kPortugal from "@/assets/blogs/iptv-4k-portugal.png";
-import coverIptvLegalPortugal from "@/assets/blogs/iptv-e-legal-em-portugal.jpg";
-import coverIptvSmartersProPortugal from "@/assets/blogs/iptv-smarters-pro-portugal.png";
-import coverMelhorIptvPortugal2026 from "@/assets/blogs/melhor-iptv-portugal-2026.png";
+import coverBoxIptvPortugal from "@/assets/blogs/box-iptv-portugal-fire-stick-chromecast-e-android.webp";
+import coverIptv4kPortugal from "@/assets/blogs/iptv-4k-portugal-qualidade-real-na-smart-tv.webp";
+import coverIptvLegalPortugal from "@/assets/blogs/lista-iptv-portugal-grátis-riscos-e-iptv-legal.webp";
+import coverIptvSmartersProPortugal from "@/assets/blogs/iptv-smarters-pro-portugal-login-xtream-codes.webp";
+import coverMelhorIptvPortugal2026 from "@/assets/blogs/melhor-iptv-portugal-2026-canais-pt-na-smart-tv.webp";
+import coverHowToChoose from "@/assets/blogs/ChatGPT Image Aug 4, 2026, 06_58_24 PM.png";
+import coverTopAppsFirestick from "@/assets/blogs/ChatGPT Image Aug 4, 2026, 07_04_08 PM.png";
+import coverBestLiveTv from "@/assets/blogs/ChatGPT Image Aug 4, 2026, 07_10_47 PM.png";
+import coverSetupIphoneIpad from "@/assets/blogs/photo-1512941937669-90a1b58e7e9c.webp";
+import coverAndroidPortugal from "@/assets/blogs/photo-1511707171634-5f897ff02aa9.webp";
+import coverBufferingPortugal from "@/assets/blogs/photo-1550751827-4bd374c3f58b.webp";
+import coverPrecoPlanos from "@/assets/blogs/photo-1554224155-6726b3ff858f.webp";
+import coverTesteIptv from "@/assets/blogs/photo-1460925895917-afdab827c52f.webp";
+import coverSportTvPortugal from "@/assets/blogs/photo-1574629810360-7efbbe195018.webp";
+import coverLigaBenficaTv from "@/assets/blogs/photo-1522778119026-d647f0596c20.webp";
 
 export type Post = {
   slug: string;
@@ -15,6 +25,8 @@ export type Post = {
   updated?: string;
   minutes: number;
   cover: string | StaticImageData;
+  /** Accessible description of the cover image (not the article title). */
+  coverAlt: string;
   /**
    * Body blocks. Prefix `## ` for H2 and `### ` for H3; otherwise rendered as paragraphs.
    */
@@ -37,8 +49,8 @@ export const posts: Post[] = [
     date: "2026-03-12",
     updated: "2026-07-26",
     minutes: 9,
-    cover:
-      "https://images.unsplash.com/photo-1522869635100-9f4c5e86aa37?auto=format&fit=crop&w=1400&q=80",
+    cover: coverHowToChoose,
+    coverAlt: "Comando apontado para Smart TV com serviço de streaming",
     relatedPaths: [
       {
         href: "/blog/melhor-iptv-portugal-2026",
@@ -78,8 +90,8 @@ export const posts: Post[] = [
     date: "2026-02-28",
     updated: "2026-07-26",
     minutes: 12,
-    cover:
-      "https://images.unsplash.com/photo-1593359677879-a4bb92f829d1?auto=format&fit=crop&w=1400&q=80",
+    cover: coverTopAppsFirestick,
+    coverAlt: "Smart TV com grelha de aplicações de streaming",
     relatedPaths: [
       {
         href: "/installation-guides/firestick",
@@ -126,8 +138,8 @@ export const posts: Post[] = [
       "Dicas de buffering, bitrate e guia TV para desporto e notícias em 4K IPTV.",
     date: "2026-01-18",
     minutes: 8,
-    cover:
-      "https://images.unsplash.com/photo-1574629810360-7efbbe195018?auto=format&fit=crop&w=1400&q=80",
+    cover: coverBestLiveTv,
+    coverAlt: "Bola e chuteiras num campo de futebol",
     relatedPaths: [
       {
         href: "/channels",
@@ -160,8 +172,8 @@ export const posts: Post[] = [
       "Como instalar IPTV no iPhone, iPad e Apple TV: App Store, Xtream Codes, AirPlay e rede.",
     date: "2026-04-02",
     minutes: 12,
-    cover:
-      "https://images.unsplash.com/photo-1512941937669-90a1b58e7e9c?auto=format&fit=crop&w=1400&q=80",
+    cover: coverSetupIphoneIpad,
+    coverAlt: "iPhone com ecrã de aplicações",
     relatedPaths: [
       {
         href: "/installation-guides/ios",
@@ -204,6 +216,7 @@ export const posts: Post[] = [
     updated: "2026-07-26",
     minutes: 11,
     cover: coverIptvSmartersProPortugal,
+    coverAlt: "IPTV Smarters Pro com login Xtream numa Smart TV e Fire Stick",
     relatedPaths: [
       {
         href: "/installation-guides/firestick",
@@ -244,8 +257,8 @@ export const posts: Post[] = [
     date: "2026-05-12",
     updated: "2026-07-26",
     minutes: 11,
-    cover:
-      "https://images.unsplash.com/photo-1511707171634-5f897ff02aa9?auto=format&fit=crop&w=1400&q=80",
+    cover: coverAndroidPortugal,
+    coverAlt: "Smartphone e portátil numa secretária",
     relatedPaths: [
       {
         href: "/installation-guides/android",
@@ -286,8 +299,8 @@ export const posts: Post[] = [
       "IPTV com buffering, erro de login ou canais a falhar: checklist de rede, player e ligações em português.",
     date: "2026-05-14",
     minutes: 11,
-    cover:
-      "https://images.unsplash.com/photo-1550751827-4bd374c3f58b?auto=format&fit=crop&w=1400&q=80",
+    cover: coverBufferingPortugal,
+    coverAlt: "",
     relatedPaths: [
       {
         href: "/installation-guides",
@@ -331,6 +344,7 @@ export const posts: Post[] = [
     updated: "2026-07-26",
     minutes: 18,
     cover: coverMelhorIptvPortugal2026,
+    coverAlt: "Casal a ver interface IPTV Portugal numa Smart TV com canais RTP, SIC, TVI e Sport TV",
     relatedPaths: [
       {
         href: "/blog/how-to-choose-streaming-subscription-2026",
@@ -409,8 +423,8 @@ export const posts: Post[] = [
     date: "2026-06-03",
     updated: "2026-07-26",
     minutes: 10,
-    cover:
-      "https://images.unsplash.com/photo-1554224155-6726b3ff858f?auto=format&fit=crop&w=1400&q=80",
+    cover: coverPrecoPlanos,
+    coverAlt: "",
     relatedPaths: [
       {
         href: "/subscriptions",
@@ -451,8 +465,8 @@ export const posts: Post[] = [
       "IPTV Portugal teste e trial: como pedir 24 horas, o que a garantia de 7 dias cobre, e porquê não existe “teste grátis” ilimitado.",
     date: "2026-06-05",
     minutes: 10,
-    cover:
-      "https://images.unsplash.com/photo-1460925895917-afdab827c52f?auto=format&fit=crop&w=1400&q=80",
+    cover: coverTesteIptv,
+    coverAlt: "Portátil com painel de dados e gráficos",
     relatedPaths: [
       {
         href: "/subscriptions",
@@ -496,8 +510,8 @@ export const posts: Post[] = [
     date: "2026-06-18",
     updated: "2026-07-26",
     minutes: 11,
-    cover:
-      "https://images.unsplash.com/photo-1574629810360-7efbbe195018?auto=format&fit=crop&w=1400&q=80",
+    cover: coverSportTvPortugal,
+    coverAlt: "Bola e chuteiras num campo de futebol",
     relatedPaths: [
       {
         href: "/channels#sport-tv",
@@ -538,8 +552,8 @@ export const posts: Post[] = [
       "Ver Liga Portugal e Benfica TV no IPTV Portugal: favoritos, ligações, rede e o que evitar nas “listas” de clube.",
     date: "2026-06-20",
     minutes: 11,
-    cover:
-      "https://images.unsplash.com/photo-1522778119026-d647f0596c20?auto=format&fit=crop&w=1400&q=80",
+    cover: coverLigaBenficaTv,
+    coverAlt: "Estádio de futebol com jogo em direto à noite",
     relatedPaths: [
       {
         href: "/channels#liga",
@@ -583,6 +597,7 @@ export const posts: Post[] = [
     updated: "2026-08-01",
     minutes: 16,
     cover: coverIptvLegalPortugal,
+    coverAlt: "Balança da justiça, Código Penal Português e interface IPTV numa Smart TV",
     relatedPaths: [
       {
         href: "/blog/teste-iptv-portugal",
@@ -681,6 +696,7 @@ export const posts: Post[] = [
     date: "2026-07-03",
     minutes: 11,
     cover: coverIptv4kPortugal,
+    coverAlt: "Smart TV em 4K a transmitir um jogo de futebol com box IPTV e router",
     relatedPaths: [
       {
         href: "/subscriptions",
@@ -723,6 +739,7 @@ export const posts: Post[] = [
     date: "2026-07-05",
     minutes: 10,
     cover: coverBoxIptvPortugal,
+    coverAlt: "Fire Stick, Chromecast e box Android para IPTV numa consola de TV",
     relatedPaths: [
       {
         href: "/installation-guides/firestick",

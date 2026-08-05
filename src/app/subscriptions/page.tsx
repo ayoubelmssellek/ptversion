@@ -8,7 +8,7 @@ import Pricing from "@/components/Pricing";
 import RelatedContent from "@/components/RelatedContent";
 import { faqs, plans, subscriptionFaqs } from "@/data/content";
 import { buildMetadata, faqJsonLd, productOffersJsonLd, serviceJsonLd } from "@/lib/seo";
-import subscriptionsHero from "@/assets/images/subscriptions_hero.jpg";
+import subscriptionsHero from "@/assets/images/parede-digital-de-ecrãs-de-streaming.webp";
 
 export const metadata: Metadata = buildMetadata({
   title: "Comprar IPTV Portugal — planos e preços",
@@ -45,8 +45,8 @@ export default function SubscriptionsPage() {
       <section className="relative isolate min-h-[70svh] overflow-hidden md:min-h-[80svh]">
         <Image
           src={subscriptionsHero}
-          alt="Comprar IPTV Portugal — planos e preços PortugalIPTV"
-          title="Comprar IPTV Portugal"
+          alt="Parede digital de ecrãs de streaming — canais, filmes e broadcasts"
+          title="Parede digital de ecrãs de streaming"
           fill
           priority
           quality={65}
@@ -129,15 +129,21 @@ export default function SubscriptionsPage() {
           <h2 className="text-[24px] text-white">O que está incluído ao comprar IPTV</h2>
           <ul className="mt-4 grid gap-2 text-[14px] text-slate sm:grid-cols-2">
             {[
-              "Canais em direto (PT e internacionais conforme catálogo)",
-              "Desporto, incluindo Sport TV quando disponível",
-              "Filmes e séries on demand (VOD)",
-              "Guia TV (EPG)",
-              "Qualidade até 4K consoante a sua rede",
+              "Canais em direto (+45.000)",
+              "Filmes e séries (VOD) (+200.000 filmes · +40.000 séries)",
+              "Todos os eventos PPV e desporto premium",
+              "Qualidade 4K / FHD / HD",
+              "Guia TV (EPG) e Catch-up",
               "Compatível com Smart TV, app, Fire Stick e box",
+              "Tecnologia anti-freeze",
+              "Garantia de disponibilidade 99,9%",
+              "Xtream Codes / M3U / MAG",
+              "Ativação imediata",
+              "VPN integrada e proteção da privacidade",
+              "Canais adultos (opcional)",
               "Credenciais Xtream após pagamento",
               "Suporte 24/7 (email e WhatsApp)",
-              "Teste 24h sob pedido + garantia 7 dias (ver política)",
+              "Teste 24h sob pedido + garantia de 7 dias (ver política)",
             ].map((item) => (
               <li key={item}>
                 <span className="mr-2 text-white">—</span>
