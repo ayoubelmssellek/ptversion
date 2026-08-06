@@ -7,7 +7,7 @@
  * Example:
  *   NEXT_PUBLIC_PRICE_1CONN_1M=15
  *   NEXT_PUBLIC_COMPARE_1CONN_1M=25
- *   NEXT_PUBLIC_WHATSAPP_INTL=212637573773
+ *   NEXT_PUBLIC_WHATSAPP_INTL=212640606282
  */
 
 function envNumber(key: string, fallback: number): number {
