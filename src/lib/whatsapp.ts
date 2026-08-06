@@ -7,7 +7,7 @@ export function getWhatsAppIntl(): string {
   const fromEnv = process.env.NEXT_PUBLIC_WHATSAPP_INTL?.replace(/\D/g, "").trim();
   if (fromEnv) return fromEnv;
   // Internal order number only (not displayed on the site)
-  return "212640606282";
+  return "212637573773";
 }
 
 export function buildPlanWhatsAppUrl(options: {
