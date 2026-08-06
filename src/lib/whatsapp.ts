@@ -4,7 +4,7 @@
  */
 export function getWhatsAppIntl(): string {
   // Internal order number only (not displayed on the site)
-  return "212640606282";
+  return "212637573773";
 }
 
 export function buildPlanWhatsAppUrl(options: {
