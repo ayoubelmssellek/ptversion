@@ -1,13 +1,10 @@
 /**
- * Subscription prices — controlled via Vercel / Next.js env.
- *
- * Set these in Vercel → Project → Settings → Environment Variables, then redeploy.
- * All NEXT_PUBLIC_* values are available to the client Pricing UI.
+ * Subscription prices in EUR (whole euros).
+ * Optional overrides via Vercel / Next.js env (NEXT_PUBLIC_PRICE_* / COMPARE_*).
  *
  * Example:
- *   NEXT_PUBLIC_PRICE_1CONN_1M=15
- *   NEXT_PUBLIC_COMPARE_1CONN_1M=25
- *   NEXT_PUBLIC_WHATSAPP_INTL=212637573773
+ *   NEXT_PUBLIC_PRICE_1CONN_1M=13
+ *   NEXT_PUBLIC_COMPARE_1CONN_1M=22
  */
 
 function envNumber(key: string, fallback: number): number {
@@ -34,28 +31,28 @@ export function getPlans(): { one: PlanConfig[]; two: PlanConfig[] } {
       {
         id: "1m",
         label: "1 Mês",
-        price: envNumber("NEXT_PUBLIC_PRICE_1CONN_1M", 15),
-        compare: envNumber("NEXT_PUBLIC_COMPARE_1CONN_1M", 25),
+        price: envNumber("NEXT_PUBLIC_PRICE_1CONN_1M", 13),
+        compare: envNumber("NEXT_PUBLIC_COMPARE_1CONN_1M", 22),
         popular: true,
       },
       {
         id: "3m",
         label: "3 Meses",
-        price: envNumber("NEXT_PUBLIC_PRICE_1CONN_3M", 35.99),
-        compare: envNumber("NEXT_PUBLIC_COMPARE_1CONN_3M", 50),
+        price: envNumber("NEXT_PUBLIC_PRICE_1CONN_3M", 31),
+        compare: envNumber("NEXT_PUBLIC_COMPARE_1CONN_3M", 44),
       },
       {
         id: "6m",
         label: "6 Meses",
-        price: envNumber("NEXT_PUBLIC_PRICE_1CONN_6M", 40),
-        compare: envNumber("NEXT_PUBLIC_COMPARE_1CONN_6M", 70),
+        price: envNumber("NEXT_PUBLIC_PRICE_1CONN_6M", 35),
+        compare: envNumber("NEXT_PUBLIC_COMPARE_1CONN_6M", 61),
       },
       {
         id: "1y",
         label: "1 Ano",
         badge: "Melhor valor — 1 mês grátis",
-        price: envNumber("NEXT_PUBLIC_PRICE_1CONN_1Y", 70),
-        compare: envNumber("NEXT_PUBLIC_COMPARE_1CONN_1Y", 100),
+        price: envNumber("NEXT_PUBLIC_PRICE_1CONN_1Y", 61),
+        compare: envNumber("NEXT_PUBLIC_COMPARE_1CONN_1Y", 87),
         highlight: true,
       },
     ],
@@ -63,28 +60,28 @@ export function getPlans(): { one: PlanConfig[]; two: PlanConfig[] } {
       {
         id: "1m2",
         label: "1 Mês",
-        price: envNumber("NEXT_PUBLIC_PRICE_2CONN_1M", 25),
-        compare: envNumber("NEXT_PUBLIC_COMPARE_2CONN_1M", 40),
+        price: envNumber("NEXT_PUBLIC_PRICE_2CONN_1M", 22),
+        compare: envNumber("NEXT_PUBLIC_COMPARE_2CONN_1M", 35),
         popular: true,
       },
       {
         id: "3m2",
         label: "3 Meses",
-        price: envNumber("NEXT_PUBLIC_PRICE_2CONN_3M", 49.99),
-        compare: envNumber("NEXT_PUBLIC_COMPARE_2CONN_3M", 70),
+        price: envNumber("NEXT_PUBLIC_PRICE_2CONN_3M", 43),
+        compare: envNumber("NEXT_PUBLIC_COMPARE_2CONN_3M", 61),
       },
       {
         id: "6m2",
         label: "6 Meses",
-        price: envNumber("NEXT_PUBLIC_PRICE_2CONN_6M", 65),
-        compare: envNumber("NEXT_PUBLIC_COMPARE_2CONN_6M", 100),
+        price: envNumber("NEXT_PUBLIC_PRICE_2CONN_6M", 57),
+        compare: envNumber("NEXT_PUBLIC_COMPARE_2CONN_6M", 87),
       },
       {
         id: "1y2",
         label: "1 Ano",
         badge: "Melhor valor — 1 mês grátis",
-        price: envNumber("NEXT_PUBLIC_PRICE_2CONN_1Y", 99),
-        compare: envNumber("NEXT_PUBLIC_COMPARE_2CONN_1Y", 140),
+        price: envNumber("NEXT_PUBLIC_PRICE_2CONN_1Y", 86),
+        compare: envNumber("NEXT_PUBLIC_COMPARE_2CONN_1Y", 122),
         highlight: true,
       },
     ],
@@ -92,11 +89,11 @@ export function getPlans(): { one: PlanConfig[]; two: PlanConfig[] } {
 }
 
 export function getFamilyPlanPrice(): number {
-  return envNumber("NEXT_PUBLIC_PRICE_3CONN_1Y", 120);
+  return envNumber("NEXT_PUBLIC_PRICE_3CONN_1Y", 104);
 }
 
 export function getFamilyPlanCompare(): number {
-  return envNumber("NEXT_PUBLIC_COMPARE_3CONN_1Y", 180);
+  return envNumber("NEXT_PUBLIC_COMPARE_3CONN_1Y", 157);
 }
 
 /** Price lookup for checkout / thank-you (`resolvePlan`). */
@@ -108,11 +105,11 @@ export function getPriceForPlan(planKey: string, connections: 1 | 2 | 3): number
   const duration = normalizeDuration(planKey);
   const conn = connections === 2 ? "2CONN" : "1CONN";
   const defaults: Record<string, { one: number; two: number }> = {
-    "1M": { one: 15, two: 25 },
-    "3M": { one: 35.99, two: 49.99 },
-    "6M": { one: 40, two: 65 },
-    "1Y": { one: 70, two: 99 },
-    "2Y": { one: 120, two: 170 },
+    "1M": { one: 13, two: 22 },
+    "3M": { one: 31, two: 43 },
+    "6M": { one: 35, two: 57 },
+    "1Y": { one: 61, two: 86 },
+    "2Y": { one: 104, two: 148 },
   };
   const fallback = defaults[duration] ?? defaults["1Y"];
   return envNumber(

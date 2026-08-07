@@ -21,7 +21,7 @@ export function buildPlanWhatsAppUrl(options: {
     `Quero comprar o seguinte plano:`,
     `• Plano: ${planLabel}`,
     `• Ligações: ${connectionLabel}`,
-    `• Preço: $${price}`,
+    `• Preço: €${price}`,
     ``,
     `Por favor, enviem-me os detalhes de pagamento e ativação.`,
   ].join("\n");

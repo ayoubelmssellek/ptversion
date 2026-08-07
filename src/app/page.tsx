@@ -74,7 +74,7 @@ export default function HomePage() {
             </Link>
           </div>
           <p className="mt-6 text-[13px] text-muted">
-            Teste 24h sob pedido · garantia 7 dias · ativação após pagamento
+            Teste 2h sob pedido · garantia 7 dias · ativação após pagamento
           </p>
         </div>
       </section>
@@ -253,7 +253,7 @@ export default function HomePage() {
           <div>
             <h2 className="text-[24px] text-white md:text-[36px] md:tracking-[-0.9px]">Garantia de 7 dias</h2>
             <p className="mt-3 max-w-xl text-[14px] text-slate">
-              Peça o teste de 24 horas ao suporte antes de pagar. Depois da compra, a garantia de 7 dias aplica-se
+              Peça o teste de 2 horas ao suporte antes de pagar. Depois da compra, a garantia de 7 dias aplica-se
               conforme a nossa{" "}
               <Link href="/refund-policy" className="text-white underline-offset-4 hover:underline">
                 Política de Reembolso

@@ -48,7 +48,7 @@ export function resolvePlan(planId?: string | null, connectionsParam?: string | 
 }
 
 export function formatMoney(amount: number) {
-  return `$${amount.toFixed(2)}`;
+  return `€${Math.round(amount)}`;
 }
 
 export const checkoutBenefits = [

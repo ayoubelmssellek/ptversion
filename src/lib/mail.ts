@@ -66,7 +66,7 @@ export function createMailTransport() {
 }
 
 function money(amount: number) {
-  return `$${amount.toFixed(2)}`;
+  return `€${Math.round(amount)}`;
 }
 
 function customerHtml(order: OrderPayload) {

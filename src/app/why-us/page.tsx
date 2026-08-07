@@ -95,7 +95,7 @@ export default function WhyUsPage() {
       <section className="mt-14 max-w-3xl space-y-4 text-[15px] leading-[1.55] text-slate">
         <h2 className="text-[22px] text-white">Teste, garantia e reembolso</h2>
         <p>
-          Pode pedir um <strong className="text-white">teste de 24 horas</strong> ao suporte antes de pagar, para
+          Pode pedir um <strong className="text-white">teste de 2 horas</strong> ao suporte antes de pagar, para
           validar Smart TV, Fire Stick ou telemóvel. Após a compra, aplica-se a{" "}
           <strong className="text-white">garantia de satisfação de 7 dias</strong> nos termos da{" "}
           <Link href="/refund-policy" className="text-white underline-offset-4 hover:underline">

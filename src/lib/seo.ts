@@ -152,8 +152,8 @@ export function serviceJsonLd() {
     offers: {
       "@type": "AggregateOffer",
       priceCurrency: "EUR",
-      lowPrice: lowPrice.toFixed(2),
-      highPrice: highPrice.toFixed(2),
+      lowPrice: String(Math.round(lowPrice)),
+      highPrice: String(Math.round(highPrice)),
       offerCount,
       url: `${siteConfig.url}/subscriptions`,
       availability: "https://schema.org/InStock",
@@ -236,7 +236,7 @@ export function productOffersJsonLd(plans: OfferPlan[]) {
         "@type": "Offer",
         url: subscriptionsUrl,
         priceCurrency: "EUR",
-        price: plan.price.toFixed(2),
+        price: String(Math.round(plan.price)),
         availability: "https://schema.org/InStock",
         itemCondition: "https://schema.org/NewCondition",
         areaServed: {

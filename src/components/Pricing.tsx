@@ -58,8 +58,8 @@ export default function Pricing() {
             ligações.
           </p>
           <div className="mt-4 flex items-baseline gap-2">
-            <span className="text-[28px] tracking-[-0.6px] text-white">${familyPrice}</span>
-            <span className="text-[14px] text-muted line-through">${familyCompare}</span>
+            <span className="text-[28px] tracking-[-0.6px] text-white">€{familyPrice}</span>
+            <span className="text-[14px] text-muted line-through">€{familyCompare}</span>
             <span className="text-[12px] text-muted">/ ano</span>
           </div>
           <p className="mt-1 text-[12px] text-muted">IPTV preço · pagamento único</p>
@@ -105,8 +105,8 @@ function PlanCard({ plan, connections }: { plan: Plan; connections: number }) {
         Para {connections} ligaç{connections > 1 ? "ões" : "ão"}
       </p>
       <div className="mt-6 flex items-baseline gap-2">
-        <span className="text-[40px] tracking-[-1px] text-white">${plan.price}</span>
-        <span className="text-[14px] text-muted line-through">${plan.compare}</span>
+        <span className="text-[40px] tracking-[-1px] text-white">€{plan.price}</span>
+        <span className="text-[14px] text-muted line-through">€{plan.compare}</span>
       </div>
       <p className="mt-1 text-[12px] text-muted">IPTV preço · pagamento único</p>
       <ul className="mt-6 flex-1 space-y-2.5">

@@ -13,7 +13,7 @@ import subscriptionsHero from "@/assets/images/parede-digital-de-ecrãs-de-strea
 export const metadata: Metadata = buildMetadata({
   title: "Comprar IPTV Portugal — planos e preços",
   description:
-    "Comprar IPTV Portugal: grelha de planos, preço e 1–3 ligações. Página comercial oficial — ativação após pagamento, teste 24h e garantia 7 dias.",
+    "Comprar IPTV Portugal: grelha de planos, preço e 1–3 ligações. Página comercial oficial — ativação após pagamento, teste 2h e garantia 7 dias.",
   path: "/subscriptions",
 });
 
@@ -143,7 +143,7 @@ export default function SubscriptionsPage() {
               "Canais adultos (opcional)",
               "Credenciais Xtream após pagamento",
               "Suporte 24/7 (email e WhatsApp)",
-              "Teste 24h sob pedido + garantia de 7 dias (ver política)",
+              "Teste 2h sob pedido + garantia de 7 dias (ver política)",
             ].map((item) => (
               <li key={item}>
                 <span className="mr-2 text-white">—</span>
@@ -222,7 +222,7 @@ export default function SubscriptionsPage() {
             {
               href: "/blog/teste-iptv-portugal",
               label: "Teste IPTV Portugal",
-              description: "24h + garantia 7 dias explicados.",
+              description: "2h + garantia 7 dias explicados.",
             },
             {
               href: "/channels",

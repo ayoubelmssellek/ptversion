@@ -105,7 +105,7 @@ export const faqs = [
   },
   {
     q: "Existe período de teste ou garantia?",
-    a: "Pode pedir um teste de 24 horas ao suporte antes de pagar, para validar dispositivos e rede. Após a compra, aplica-se a garantia de satisfação de 7 dias nos termos da Política de Reembolso — não é IPTV grátis ilimitado.",
+    a: "Pode pedir um teste de 2 horas ao suporte antes de pagar, para validar dispositivos e rede. Após a compra, aplica-se a garantia de satisfação de 7 dias nos termos da Política de Reembolso — não é IPTV grátis ilimitado.",
   },
   {
     q: "Como decidir se um IPTV Portugal serve a minha casa?",
@@ -169,7 +169,7 @@ export const subscriptionFaqs = [
   },
   {
     q: "Posso testar antes de assinar?",
-    a: "Sim: peça o teste de 24 horas ao suporte. Depois da compra, a garantia de 7 dias aplica-se conforme a Política de Reembolso. Não prometemos “IPTV Portugal teste grátis” ilimitado.",
+    a: "Sim: peça o teste de 2 horas ao suporte. Depois da compra, a garantia de 7 dias aplica-se conforme a Política de Reembolso. Não prometemos “IPTV Portugal teste grátis” ilimitado.",
   },
   {
     q: "A PortugalIPTV encaixa no meu uso?",
@@ -184,7 +184,7 @@ export const trustCommitments = [
   },
   {
     title: "Garantia de 7 dias",
-    body: "Teste de 24 horas sob pedido ao suporte. Após compra, garantia de 7 dias segundo a Política de Reembolso.",
+    body: "Teste de 2 horas sob pedido ao suporte. Após compra, garantia de 7 dias segundo a Política de Reembolso.",
   },
   {
     title: "Suporte em português",

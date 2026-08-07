@@ -169,7 +169,7 @@ export default async function BlogPostPage({ params }: { params: Promise<{ slug:
           Guias de instalação
         </Link>
         <Link href="/blog/teste-iptv-portugal" className="btn btn-ghost">
-          Pedir teste 24h
+          Pedir teste 2h
         </Link>
       </div>
       <RelatedContent title="Leitura e páginas relacionadas" links={related} />
