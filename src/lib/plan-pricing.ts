@@ -34,27 +34,27 @@ export function getPlans(): { one: PlanConfig[]; two: PlanConfig[] } {
       {
         id: "1m",
         label: "1 Mês",
-        price: envNumber("NEXT_PUBLIC_PRICE_1CONN_1M", 12),
+        price: envNumber("NEXT_PUBLIC_PRICE_1CONN_1M", 11),
         compare: envNumber("NEXT_PUBLIC_COMPARE_1CONN_1M", 19),
         popular: true,
       },
       {
         id: "3m",
         label: "3 Meses",
-        price: envNumber("NEXT_PUBLIC_PRICE_1CONN_3M", 29),
+        price: envNumber("NEXT_PUBLIC_PRICE_1CONN_3M", 25),
         compare: envNumber("NEXT_PUBLIC_COMPARE_1CONN_3M", 39),
       },
       {
         id: "6m",
         label: "6 Meses",
-        price: envNumber("NEXT_PUBLIC_PRICE_1CONN_6M", 35),
+        price: envNumber("NEXT_PUBLIC_PRICE_1CONN_6M", 32),
         compare: envNumber("NEXT_PUBLIC_COMPARE_1CONN_6M", 49),
       },
       {
         id: "1y",
         label: "1 Ano",
         badge: "Melhor valor — 1 mês grátis",
-        price: envNumber("NEXT_PUBLIC_PRICE_1CONN_1Y", 59),
+        price: envNumber("NEXT_PUBLIC_PRICE_1CONN_1Y", 45),
         compare: envNumber("NEXT_PUBLIC_COMPARE_1CONN_1Y", 79),
         highlight: true,
       },
@@ -108,10 +108,10 @@ export function getPriceForPlan(planKey: string, connections: 1 | 2 | 3): number
   const duration = normalizeDuration(planKey);
   const conn = connections === 2 ? "2CONN" : "1CONN";
   const defaults: Record<string, { one: number; two: number }> = {
-    "1M": { one: 12, two: 19 },
-    "3M": { one: 29, two: 39 },
-    "6M": { one: 35, two: 59 },
-    "1Y": { one: 59, two: 89 },
+    "1M": { one: 11, two: 19 },
+    "3M": { one: 25, two: 39 },
+    "6M": { one: 32, two: 59 },
+    "1Y": { one: 45, two: 89 },
     "2Y": { one: 104, two: 148 },
   };
   const fallback = defaults[duration] ?? defaults["1Y"];
