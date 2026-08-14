@@ -23,7 +23,8 @@ export default function StreamingPlatforms({ platforms }: StreamingPlatformsProp
             Entretenimento premium para famílias em Portugal
           </h2>
           <p className="mt-4 max-w-2xl text-[16px] text-slate">
-            HBO Max, Disney+, Prime Video e mais — cinema e séries num só serviço IPTV Portugal.
+            Referências visuais de entretenimento e desporto — o catálogo VOD e os canais ao vivo estão no serviço
+            PortugalIPTV. Não implica subscrições oficiais dessas marcas.
           </p>
         </Reveal>
 
@@ -44,7 +45,7 @@ export default function StreamingPlatforms({ platforms }: StreamingPlatformsProp
                 <h3 className="mt-6 text-[20px] text-white">{platform.entity}</h3>
                 <p className="mt-2 flex-1 text-[14px] leading-[1.45] text-slate">
                   {platformDescriptions[platform.entity] ??
-                    "Entretenimento premium disponível no seu IPTV Português."}
+                    "Referência visual de estilo de conteúdo no catálogo VOD."}
                 </p>
               </article>
             </Reveal>

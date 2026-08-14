@@ -71,14 +71,14 @@ const sections = [
   },
   {
     title: "7. Cookies e Tecnologias Similares",
-    body: "O website utiliza cookies para:",
+    body:
+      "Face ao inventário atual da aplicação (código do frontend), não utilizamos cookies de análise (analytics) nem pixels de marketing de terceiros. O tratamento limita-se ao necessário para operar o website:",
     list: [
-      "Melhorar a experiência de navegação.",
-      "Analisar estatísticas de utilização.",
-      "Otimizar o desempenho.",
+      "Cookies ou armazenamento técnico essencial, quando o alojamento ou o fluxo de checkout os definir (sessão, segurança, funcionamento).",
+      "Preferências técnicas estritamente necessárias ao serviço, quando aplicável.",
     ],
     footer:
-      "Os utilizadores podem gerir ou desativar cookies através das definições do seu navegador. A utilização continuada do website implica a aceitação do uso de cookies, conforme descrito nesta política.",
+      "Não existe uma página dedicada de cookies porque, no inventário atual, não há cookies não essenciais de análise ou marketing a catalogar. Se introduzirmos cookies de terceiros para estatísticas ou publicidade, atualizaremos esta secção e, se necessário, publicaremos uma política de cookies dedicada. Pode gerir ou bloquear cookies nas definições do seu navegador.",
   },
   {
     title: "8. Conservação de Dados",

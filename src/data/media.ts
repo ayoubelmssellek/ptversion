@@ -239,7 +239,7 @@ export const sportsBrands: SeoImage[] = [
   },
 ];
 
-export const moviePosters: SeoImage[] = [
+const moviePosters: SeoImage[] = [
   {
     src: theOdesy,
     alt: "The Odyssey Movie Poster IPTV Portugal",
@@ -312,7 +312,7 @@ export const moviePosters: SeoImage[] = [
   },
 ];
 
-export const tvShowPosters: SeoImage[] = [
+const tvShowPosters: SeoImage[] = [
   {
     src: strangerThings,
     alt: "Stranger Things TV Series Poster",
@@ -374,7 +374,6 @@ export const posterImages: SeoImage[] = [
   moviePosters[3],
 ];
 
-export const featuredChannelImage = channelLogos[0];
 export const featuredSportsImage = sportsBrands[0];
 
 export const paymentMethods: SeoImage[] = [

@@ -16,7 +16,8 @@ export default function FeaturedPortugueseChannels({ channels }: FeaturedPortugu
             Veja os seus canais portugueses favoritos
           </h2>
           <p className="mt-4 max-w-2xl text-[16px] text-slate">
-            RTP1, SIC, TVI, Sport TV e mais — o núcleo do IPTV Português num serviço pensado para Portugal.
+            RTP1, SIC, TVI, Sport TV e mais — exemplos de canais disponíveis no catálogo ativo, num serviço pensado para
+            Portugal.
           </p>
         </Reveal>
 

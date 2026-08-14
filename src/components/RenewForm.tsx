@@ -35,7 +35,7 @@ export default function RenewForm() {
         </button>
         {sent && (
           <p className="mt-4 border border-line px-4 py-3 text-[14px] text-slate">
-            Pedido recebido — o suporte confirmará a renovação por email em minutos.
+            Pedido recebido — o suporte confirmará a renovação por email após o processamento.
           </p>
         )}
       </form>
@@ -47,13 +47,13 @@ export default function RenewForm() {
           ligações em Subscrições.
         </p>
         <div className="mt-6 flex flex-wrap gap-3">
-          <Link href="/subscriptions" className="btn btn-ghost" aria-label="Comprar IPTV Agora">
+          <Link href="/precos" className="btn btn-ghost" aria-label="Comprar IPTV Agora">
             Comprar Agora
           </Link>
           <Link href="/installation-guides" className="btn btn-solid">
             Guias de instalação
           </Link>
-          <Link href="/#faq" className="text-[14px] text-slate hover:text-white">
+          <Link href="/faq" className="text-[14px] text-slate hover:text-white">
             FAQ →
           </Link>
         </div>

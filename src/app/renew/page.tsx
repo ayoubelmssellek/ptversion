@@ -27,7 +27,7 @@ export default function RenewPage() {
       </h1>
       <p className="mt-4 max-w-2xl text-[16px] text-slate">
         Esta página é só para quem já tem conta PortugalIPTV e quer prolongar o acesso. Se ainda não é cliente, vá a{" "}
-        <Link href="/subscriptions" className="text-white underline-offset-4 hover:underline">
+        <Link href="/precos" className="text-white underline-offset-4 hover:underline">
           Comprar IPTV Portugal
         </Link>{" "}
         — planos e preços de primeira compra estão lá, não aqui.
@@ -57,7 +57,7 @@ export default function RenewPage() {
           </li>
           <li>
             <strong className="text-white">Comprar plano novo:</strong> primeira vez, ou quer mudar duração/ligações
-            via checkout em /subscriptions.
+            via checkout em /precos.
           </li>
         </ul>
         <p>
@@ -80,7 +80,7 @@ export default function RenewPage() {
         title="Ajuda adicional"
         links={[
           {
-            href: "/subscriptions",
+            href: "/precos",
             label: "Ver planos (compra nova)",
             description: "Durações e número de ligações.",
           },
@@ -95,7 +95,7 @@ export default function RenewPage() {
             description: "Teste 2h e garantia 7 dias.",
           },
           {
-            href: "/why-us",
+            href: "/sobre-nos",
             label: "Sobre o serviço",
             description: "Suporte e compromissos.",
           },

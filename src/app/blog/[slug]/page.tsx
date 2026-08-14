@@ -79,12 +79,12 @@ export default async function BlogPostPage({ params }: { params: Promise<{ slug:
       description: "PortugalIPTV: oferta e como começar.",
     },
     {
-      href: "/subscriptions",
+      href: "/precos",
       label: "Comprar IPTV Portugal",
       description: "Planos, preço e ligações.",
     },
     {
-      href: "/channels",
+      href: "/canais",
       label: "Canais IPTV Portugal",
       description: "PT, Sport TV e desporto.",
     },
@@ -162,7 +162,7 @@ export default async function BlogPostPage({ params }: { params: Promise<{ slug:
         </div>
       ) : null}
       <div className="mt-12 flex flex-wrap justify-center gap-3">
-        <Link href="/subscriptions" className="btn btn-solid" aria-label="Comprar IPTV Agora">
+        <Link href="/precos" className="btn btn-solid" aria-label="Comprar IPTV Agora">
           Ver planos
         </Link>
         <Link href="/installation-guides" className="btn btn-ghost">

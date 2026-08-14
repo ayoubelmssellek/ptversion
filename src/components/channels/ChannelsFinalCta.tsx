@@ -1,7 +1,7 @@
 import Link from "next/link";
 import Reveal from "@/components/channels/Reveal";
 
-const trustBadges = ["Ativação instantânea", "Garantia 7 dias", "Suporte 24/7", "Checkout seguro"];
+const trustBadges = ["Teste 2 horas sob pedido", "Garantia 7 dias", "Suporte 24/7", "Checkout seguro"];
 
 export default function ChannelsFinalCta() {
   return (
@@ -22,15 +22,16 @@ export default function ChannelsFinalCta() {
               Pronto para ver canais PT no seu ecrã?
             </h2>
             <p className="mx-auto mt-5 max-w-xl text-[16px] text-slate">
-              Escolha um plano PortugalIPTV e comece a ver televisão portuguesa, Liga Portugal e entretenimento premium
-              em minutos.
+              Escolha um plano PortugalIPTV, configure um player no dispositivo que já tem e comece a ver televisão
+              portuguesa, desporto e VOD. Pode pedir o teste de 2 horas ao suporte; após a compra, conta com a garantia
+              de 7 dias.
             </p>
             <div className="mt-8 flex flex-wrap justify-center gap-3">
-              <Link href="/subscriptions" className="btn btn-solid" aria-label="Comprar IPTV Portugal agora">
-                Comprar IPTV Agora
+              <Link href="/precos" className="btn btn-solid" aria-label="Ver planos IPTV Portugal">
+                Ver planos
               </Link>
-              <Link href="/subscriptions" className="btn btn-ghost" aria-label="Ver planos IPTV PT">
-                Ver Planos de Subscrição
+              <Link href="/apps" className="btn btn-ghost" aria-label="Ver aplicações compatíveis">
+                Ver aplicações
               </Link>
             </div>
             <ul className="mt-10 flex flex-wrap items-center justify-center gap-x-6 gap-y-2">

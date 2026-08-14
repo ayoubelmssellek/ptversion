@@ -125,15 +125,16 @@ export default function ChannelsShowcase({ channels }: ChannelsShowcaseProps) {
               Canais IPTV e Sport TV
             </h2>
             <p className="mt-4 text-[15px] leading-[1.55] text-slate md:text-[16px]">
-              Canais portugueses e internacionais. Explore Sport TV IPTV, RTP, SIC e TVI no seu IPTV português.
+              Canais portugueses no centro do dia-a-dia — RTP, SIC, TVI, notícias e Sport TV — com opções internacionais
+              no mesmo catálogo. Explore a lista completa em Canais.
             </p>
           </div>
 
           <div className="flex shrink-0 flex-wrap gap-3">
-            <Link href="/subscriptions" className="btn btn-solid" aria-label="Comprar IPTV Online">
+            <Link href="/precos" className="btn btn-solid" aria-label="Comprar IPTV Online">
               Comprar Agora
             </Link>
-            <Link href="/channels" className="btn btn-ghost" aria-label="Ver lista de canais IPTV Portugal">
+            <Link href="/canais" className="btn btn-ghost" aria-label="Ver lista de canais IPTV Portugal">
               Lista de canais
             </Link>
           </div>
@@ -253,7 +254,7 @@ export default function ChannelsShowcase({ channels }: ChannelsShowcaseProps) {
                 Use ↑ ↓ para mudar de canal · {activeIndex + 1} / {guideChannels.length}
               </p>
               <Link
-                href="/channels"
+                href="/canais"
                 className="text-[13px] text-white underline-offset-4 hover:underline focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white"
               >
                 Abrir catálogo completo →

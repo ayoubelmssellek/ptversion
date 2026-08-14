@@ -1,8 +1,20 @@
 import Link from "next/link";
 import { site } from "@/data/content";
+import { packList } from "@/data/packs";
+import { getWhatsAppIntl } from "@/lib/whatsapp";
+
+function footerPackLabel(pack: (typeof packList)[number]): string {
+  const price = pack.getPrice();
+  const period =
+    pack.slug === "trimestral"
+      ? "/3 meses"
+      : "/ano";
+  return `${pack.name} · €${price}${period}`;
+}
 
 export default function Footer() {
   const year = new Date().getFullYear();
+  const wa = `https://wa.me/${getWhatsAppIntl()}`;
 
   return (
     <footer className="mt-auto border-t border-line bg-black">
@@ -15,7 +27,7 @@ export default function Footer() {
         </div>
 
         <div>
-          <p className="label mb-4">Páginas</p>
+          <p className="label mb-4">Explorar</p>
           <ul className="space-y-3 text-[14px] text-footer">
             <li>
               <Link href="/" className="hover:text-white">
@@ -23,23 +35,33 @@ export default function Footer() {
               </Link>
             </li>
             <li>
-              <Link href="/subscriptions" className="hover:text-white">
-                Planos e preços
+              <Link href="/o-que-e-iptv" className="hover:text-white">
+                O que é IPTV
               </Link>
             </li>
             <li>
-              <Link href="/renew" className="hover:text-white">
-                Renovar
-              </Link>
-            </li>
-            <li>
-              <Link href="/channels" className="hover:text-white">
+              <Link href="/canais" className="hover:text-white">
                 Canais
               </Link>
             </li>
             <li>
-              <Link href="/installation-guides" className="hover:text-white">
-                Guias de instalação
+              <Link href="/apps" className="hover:text-white">
+                Apps
+              </Link>
+            </li>
+            <li>
+              <Link href="/precos" className="hover:text-white">
+                Preços
+              </Link>
+            </li>
+            <li>
+              <Link href="/faq" className="hover:text-white">
+                FAQ
+              </Link>
+            </li>
+            <li>
+              <Link href="/sobre-nos" className="hover:text-white">
+                Sobre nós
               </Link>
             </li>
             <li>
@@ -47,21 +69,36 @@ export default function Footer() {
                 Blog
               </Link>
             </li>
-            <li>
-              <Link href="/#faq" className="hover:text-white">
-                FAQ
-              </Link>
-            </li>
-            <li>
-              <Link href="/why-us" className="hover:text-white">
-                Sobre nós
-              </Link>
-            </li>
           </ul>
         </div>
 
         <div>
-          <p className="label mb-4">Legal</p>
+          <p className="label mb-4">Planos</p>
+          <ul className="space-y-3 text-[14px] text-footer">
+            <li>
+              <Link href="/precos" className="hover:text-white">
+                Planos e preços
+              </Link>
+            </li>
+            {packList.map((pack) => (
+              <li key={pack.path}>
+                <Link href={pack.path} className="hover:text-white">
+                  {footerPackLabel(pack)}
+                </Link>
+              </li>
+            ))}
+            <li>
+              <Link href="/renew" className="hover:text-white">
+                Renovar
+              </Link>
+            </li>
+            <li>
+              <Link href="/installation-guides" className="hover:text-white">
+                Guias de instalação
+              </Link>
+            </li>
+          </ul>
+          <p className="label mb-4 mt-10">Legal</p>
           <ul className="space-y-3 text-[14px] text-footer">
             <li>
               <Link href="/privacy-policy" className="hover:text-white">
@@ -95,12 +132,17 @@ export default function Footer() {
               </a>
             </li>
             <li>
-              <Link href="/why-us" className="hover:text-white">
+              <a href={wa} target="_blank" rel="noopener noreferrer" className="hover:text-white">
+                WhatsApp
+              </a>
+            </li>
+            <li>
+              <Link href="/sobre-nos" className="hover:text-white">
                 Quem somos e como ajudamos
               </Link>
             </li>
           </ul>
-          <Link href="/subscriptions" className="btn btn-ghost mt-6" aria-label="Ver planos PortugalIPTV">
+          <Link href="/precos" className="btn btn-ghost mt-6" aria-label="Ver planos PortugalIPTV">
             Ver planos
           </Link>
         </div>
@@ -111,7 +153,7 @@ export default function Footer() {
           <p>
             © {year} {site.name}
           </p>
-          <p>Ativação rápida · garantia 7 dias</p>
+          <p>Ativação após pagamento · garantia 7 dias · teste 2 horas sob pedido</p>
         </div>
       </div>
     </footer>

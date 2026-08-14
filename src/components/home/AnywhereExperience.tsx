@@ -12,7 +12,7 @@ import {
   type LucideIcon,
 } from "lucide-react";
 import type { SeoImage } from "@/data/media";
-import { checklistFeatures } from "@/data/content";
+import { homeChecklistFeatures } from "@/data/home-content";
 import Reveal from "@/components/channels/Reveal";
 
 const featureIcons: LucideIcon[] = [
@@ -124,13 +124,14 @@ export default function AnywhereExperience({ posters }: AnywhereExperienceProps)
                 IPTV 4K Portugal
               </h2>
               <p className="mt-5 max-w-lg text-[16px] leading-[1.5] text-slate md:text-[17px]">
-                Desporto, notícias e entretenimento — Portugal IPTV pensado para casas portuguesas, com canais IPTV
-                estáveis e catálogo VOD.
+                Desporto, notícias e entretenimento no ecrã que já tem. Qualidade até 4K quando a rede o permite,
+                uptime de 99,9% como compromisso de disponibilidade, e suporte 24/7 em português se a configuração
+                travar.
               </p>
             </Reveal>
 
             <ul className="mt-10 grid gap-3 sm:grid-cols-2" aria-label="Vantagens do serviço IPTV">
-              {checklistFeatures.map((item, index) => {
+              {homeChecklistFeatures.map((item, index) => {
                 const Icon = featureIcons[index] ?? Tv;
                 return (
                   <Reveal key={item} delayMs={(index % 4) * 55}>
@@ -149,15 +150,15 @@ export default function AnywhereExperience({ posters }: AnywhereExperienceProps)
 
             <Reveal delayMs={120}>
               <div className="mt-10 flex flex-wrap items-center gap-3">
-                <Link href="/subscriptions" className="btn btn-solid" aria-label="Escolher Plano IPTV">
+                <Link href="/precos" className="btn btn-solid" aria-label="Escolher Plano IPTV">
                   Escolher Plano
                 </Link>
-                <Link href="/channels" className="btn btn-ghost" aria-label="Explorar canais IPTV Portugal">
+                <Link href="/canais" className="btn btn-ghost" aria-label="Explorar canais IPTV Portugal">
                   Explorar Canais
                 </Link>
               </div>
               <p className="mt-5 text-[13px] text-muted">
-                Ativação rápida · Smart TV, app e box · suporte 24/7
+                Ativação após pagamento · Smart TV, app e box · suporte 24/7
               </p>
             </Reveal>
           </div>

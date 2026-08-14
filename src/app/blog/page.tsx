@@ -51,7 +51,7 @@ export default function BlogPage() {
         ))}
       </div>
       <div className="mt-12 flex flex-wrap gap-3">
-        <Link href="/subscriptions" className="btn btn-solid" aria-label="Ver Planos IPTV">
+        <Link href="/precos" className="btn btn-solid" aria-label="Ver Planos IPTV">
           Ver Planos
         </Link>
         <Link href="/installation-guides" className="btn btn-ghost">
@@ -67,17 +67,17 @@ export default function BlogPage() {
             description: "Tutoriais por dispositivo.",
           },
           {
-            href: "/subscriptions",
+            href: "/precos",
             label: "Comprar IPTV",
             description: "Planos e preços.",
           },
           {
-            href: "/channels",
+            href: "/canais",
             label: "Canais IPTV Portugal",
             description: "O que pode ver em direto.",
           },
           {
-            href: "/why-us",
+            href: "/sobre-nos",
             label: "Porquê a PortugalIPTV",
             description: "Diferenciação do serviço.",
           },

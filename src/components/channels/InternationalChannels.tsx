@@ -31,8 +31,8 @@ export default function InternationalChannels() {
           Também inclui canais internacionais
         </h2>
         <p className="mt-4 max-w-2xl text-[16px] text-slate">
-          Além dos Canais IPTV Portugal, a subscrição inclui opções internacionais para residentes em Portugal —
-          um benefício adicional, não o produto principal.
+          Além dos Canais IPTV Portugal, o catálogo inclui opções internacionais para quem vive em Portugal — um
+          complemento, não o produto principal. Sem contagens inventadas de países: confirme no player o que está ativo.
         </p>
       </Reveal>
 

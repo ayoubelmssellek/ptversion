@@ -37,7 +37,7 @@ export default function Header() {
         </nav>
 
         <div className="flex items-center gap-3">
-          <Link href="/subscriptions" className="btn btn-solid hidden sm:inline-flex" aria-label="Obter Acesso Instantâneo IPTV">
+          <Link href="/precos" className="btn btn-solid hidden sm:inline-flex" aria-label="Ver planos IPTV">
             Comprar Agora
           </Link>
           <button
@@ -65,10 +65,10 @@ export default function Header() {
               </Link>
             ))}
             <Link
-              href="/subscriptions"
+              href="/precos"
               onClick={() => setOpen(false)}
               className="btn btn-solid mt-2 w-full"
-              aria-label="Obter Acesso Instantâneo IPTV"
+              aria-label="Obter acesso IPTV"
             >
               Comprar Agora
             </Link>

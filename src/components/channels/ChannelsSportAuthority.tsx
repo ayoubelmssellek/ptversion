@@ -7,14 +7,14 @@ export default function ChannelsSportAuthority() {
     <section className="border-y border-line bg-deep py-20 md:py-28">
       <div className="section-shell">
         <Reveal>
-          <p className="label">Desporto · autoridade</p>
+          <p className="label">Desporto no catálogo</p>
           <h2 className="mt-4 max-w-3xl text-[36px] tracking-[-0.9px] text-white md:text-[44px]">
             Desporto no catálogo: Sport TV, Liga e Benfica TV
           </h2>
           <p className="mt-4 max-w-2xl text-[16px] leading-[1.5] text-slate">
             O que encontra no serviço PortugalIPTV — sem listas M3U partilhadas. Para o passo a passo de{" "}
             <em className="text-slate">como ver</em> Sport TV (player, favoritos, rede), use o guia do blog. Catálogo
-            revisto em {sportContentReviewed} — atualizar a cada época desportiva.
+            revisto em {sportContentReviewed} — actualizar a cada época desportiva.
           </p>
         </Reveal>
 
@@ -40,7 +40,7 @@ export default function ChannelsSportAuthority() {
           <Link href="/blog/iptv-liga-portugal-e-benfica-tv" className="btn btn-ghost">
             Liga Portugal e Benfica TV
           </Link>
-          <Link href="/subscriptions" className="btn btn-solid" aria-label="Ver planos para desporto">
+          <Link href="/precos" className="btn btn-solid" aria-label="Ver planos para desporto">
             Ver planos
           </Link>
         </Reveal>

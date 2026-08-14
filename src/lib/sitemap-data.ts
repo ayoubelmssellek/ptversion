@@ -20,7 +20,7 @@ export type SitemapEntry = {
 };
 
 /** Stable content revision date for static marketing/legal pages. */
-const CONTENT_UPDATED = "2026-07-20";
+const CONTENT_UPDATED = "2026-08-10";
 
 /**
  * Explicit allowlist of indexable routes.
@@ -29,10 +29,17 @@ const CONTENT_UPDATED = "2026-07-20";
 const STATIC_INDEXABLE: Omit<SitemapEntry, "lastModified">[] = [
   // Money / conversion
   { path: "", changeFrequency: "weekly", priority: 1.0 },
-  { path: "/subscriptions", changeFrequency: "weekly", priority: 0.95 },
-  { path: "/channels", changeFrequency: "weekly", priority: 0.9 },
+  { path: "/precos", changeFrequency: "weekly", priority: 0.95 },
+  { path: "/pack-trimestral", changeFrequency: "weekly", priority: 0.88 },
+  { path: "/pack-basico", changeFrequency: "weekly", priority: 0.88 },
+  { path: "/pack-premium", changeFrequency: "weekly", priority: 0.88 },
+  { path: "/pack-familia", changeFrequency: "weekly", priority: 0.88 },
+  { path: "/canais", changeFrequency: "weekly", priority: 0.9 },
+  { path: "/apps", changeFrequency: "weekly", priority: 0.9 },
+  { path: "/o-que-e-iptv", changeFrequency: "monthly", priority: 0.85 },
+  { path: "/faq", changeFrequency: "weekly", priority: 0.85 },
   // Trust / retention
-  { path: "/why-us", changeFrequency: "monthly", priority: 0.75 },
+  { path: "/sobre-nos", changeFrequency: "monthly", priority: 0.75 },
   { path: "/renew", changeFrequency: "monthly", priority: 0.7 },
   // Support clusters
   { path: "/installation-guides", changeFrequency: "weekly", priority: 0.85 },

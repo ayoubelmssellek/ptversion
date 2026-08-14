@@ -8,66 +8,10 @@ export const site = {
 
 export const navLinks = [
   { href: "/", label: "Início" },
-  { href: "/subscriptions", label: "Subscrições" },
-  { href: "/channels", label: "Canais" },
-  { href: "/renew", label: "Renovar" },
-  { href: "/why-us", label: "Sobre nós" },
-  { href: "/installation-guides", label: "Instalação" },
-  { href: "/blog", label: "Blog" },
-];
-
-export const featureBullets = [
-  "Qualidade até 4K quando a rede o permite",
-  "Streaming pensado para estabilidade em Portugal",
-  "EPG e guia TV incluídos",
-  "Canais portugueses e internacionais",
-  "Biblioteca ampla de filmes e séries (VOD)",
-  "Desporto em direto, incluindo Sport TV",
-  "Atualizações regulares de catálogo",
-  "Pedidos de canais e VOD quando disponíveis",
-  "PPV em direto em HD / 4K",
-  "Compatível com Smart TV, app Android e boxes",
-  "Catch-up — recupere programas recentes",
-  "Garantia de 7 dias",
-  "Suporte 24/7 por email e WhatsApp",
-];
-
-export const checklistFeatures = [
-  "Canais em direto",
-  "VOD (filmes e séries)",
-  "Qualidade até 4K",
-  "Smart TV e apps",
-  "Suporte 24/7",
-  "Foco em uptime",
-  "Tecnologia anti-freeze",
-  "Streams protegidos",
-];
-
-export const whyCards = [
-  {
-    title: "Instalação fácil",
-    body: "Comece em minutos na Smart TV, Android ou box — ativação simples, com guias passo a passo.",
-  },
-  {
-    title: "Menos bloqueios do ISP",
-    body: "VPN integrada para ajudar a proteger a ligação e reduzir limitações do operador.",
-  },
-  {
-    title: "Servidores estáveis",
-    body: "Infraestrutura pensada para noites de jogo e uso diário em Portugal — menos buffering, mais continuidade.",
-  },
-  {
-    title: "Conteúdo PT e internacional",
-    body: "Canais em português, desporto e catálogo internacional num só plano.",
-  },
-  {
-    title: "App, Smart TV e box",
-    body: "Funciona com os dispositivos que já tem em casa — Smart TV, Fire Stick, Android e mais.",
-  },
-  {
-    title: "Suporte 24/7",
-    body: "Ajuda com instalação, renovação e configuração — quando precisar, não só em horário de expediente.",
-  },
+  { href: "/canais", label: "Canais" },
+  { href: "/precos", label: "Preços" },
+  { href: "/apps", label: "Apps" },
+  { href: "/faq", label: "FAQ" },
 ];
 
 export const planFeatures = [
@@ -78,9 +22,9 @@ export const planFeatures = [
   "Guia TV (EPG) e Catch-up",
   "Smart TV, app e box",
   "Tecnologia anti-freeze",
-  "Garantia de disponibilidade 99,9%",
+  "Uptime 99,9% (compromisso de disponibilidade)",
   "Xtream Codes / M3U / MAG",
-  "Ativação imediata",
+  "Ativação após confirmação do pagamento",
   "Suporte 24/7",
   "VPN integrada e proteção da privacidade",
   "Canais adultos (opcional)",
@@ -149,37 +93,9 @@ export const faqs = [
  * Trust commitments — factual service promises, NOT fabricated customer reviews.
  * Do not present these as named third-party testimonials.
  */
-/** Commercial FAQs for /subscriptions — compra / preço / ligações. */
-export const subscriptionFaqs = [
-  {
-    q: "Quanto custa o IPTV Portugal neste site?",
-    a: "O IPTV Portugal preço depende da duração (1 mês a 2 anos) e do número de ligações (1, 2 ou pack de 3). Os valores atualizados estão na grelha de planos desta página — pagamento único, sem renovação automática surpresa.",
-  },
-  {
-    q: "Como comprar IPTV Portugal com a PortugalIPTV?",
-    a: "Escolha o plano, avance para o checkout, pague e receba as credenciais por email. Depois instale um player (ex. IPTV Smarters) com Xtream Codes. O suporte WhatsApp ajuda se o login falhar.",
-  },
-  {
-    q: "1, 2 ou 3 ligações — qual escolher?",
-    a: "1 ligação: um ecrã de cada vez (sala OU telemóvel). 2 ligações: sala + quarto/tablet em simultâneo. 3 ligações: pack familiar para várias TVs. Cada ecrã a reproduzir conta como uma ligação.",
-  },
-  {
-    q: "O que está incluído na assinatura IPTV Portugal?",
-    a: "Canais em direto (incluindo PT e desporto conforme catálogo), VOD, EPG, qualidade até 4K consoante a rede, e suporte 24/7. Confirme o catálogo em Canais antes de decidir.",
-  },
-  {
-    q: "Posso testar antes de assinar?",
-    a: "Sim: peça o teste de 2 horas ao suporte. Depois da compra, a garantia de 7 dias aplica-se conforme a Política de Reembolso. Não prometemos “IPTV Portugal teste grátis” ilimitado.",
-  },
-  {
-    q: "A PortugalIPTV encaixa no meu uso?",
-    a: "Depende da sua rede, número de ecrãs e se precisa de Sport TV no dia-a-dia. Compare planos nesta página e leia Sobre nós. Para rankings/critérios de “melhor IPTV”, use o artigo do blog 2026 — não esta FAQ.",
-  },
-];
-
 export const trustCommitments = [
   {
-    title: "Ativação rápida",
+    title: "Ativação após pagamento",
     body: "Após a confirmação do pagamento, enviamos os dados de acesso e acompanhamos a instalação se precisar.",
   },
   {

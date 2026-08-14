@@ -25,7 +25,9 @@ export default function ChannelCategories() {
                 </div>
                 <div className="mt-5 flex items-start justify-between gap-3">
                   <h3 className="text-[18px] tracking-normal text-white">{category.title}</h3>
-                  <span className="shrink-0 text-[13px] text-muted">{category.count}</span>
+                  {category.label ? (
+                    <span className="shrink-0 text-[13px] text-muted">{category.label}</span>
+                  ) : null}
                 </div>
                 <p className="mt-3 text-[14px] leading-[1.45] text-slate">{category.description}</p>
               </article>

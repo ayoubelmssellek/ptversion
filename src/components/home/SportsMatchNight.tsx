@@ -67,17 +67,17 @@ export default function SportsMatchNight({ competitions, featured }: SportsMatch
                 IPTV Premium para Portugal
               </h2>
               <p className="mt-6 max-w-md text-[16px] leading-[1.55] text-slate">
-                Mais de 2.000 canais de desporto em clareza 4K — Liga Portugal, Champions e Sport TV no seu serviço
-                IPTV.
+                Liga Portugal, Champions e Sport TV no mesmo serviço IPTV — em HD, Full HD ou 4K quando a rede e o
+                canal o permitem. Catálogo com mais de 45.000 canais em direto no plano.
               </p>
             </div>
 
             <div className="border-t border-white/10 pt-8">
-              <p className="font-mono text-[11px] uppercase tracking-[0.22em] text-mid">Cobertura</p>
+              <p className="font-mono text-[11px] uppercase tracking-[0.22em] text-mid">Catálogo</p>
               <p className="mt-3 text-[72px] leading-none tracking-[-3px] text-white md:text-[96px]">
-                2.000<span className="text-white/35">+</span>
+                45.000<span className="text-white/35">+</span>
               </p>
-              <p className="mt-3 text-[15px] text-slate">canais de desporto · HD / FHD / 4K</p>
+              <p className="mt-3 text-[15px] text-slate">canais em direto · desporto · HD / FHD / 4K</p>
               <Link href="#plans" className="btn btn-solid mt-8 inline-flex" aria-label="Escolher Plano IPTV">
                 Escolher Plano
               </Link>

@@ -12,6 +12,13 @@ const nextConfig: NextConfig = {
       },
     ],
   },
+  async redirects() {
+    return [
+      { source: "/channels", destination: "/canais", permanent: true },
+      { source: "/subscriptions", destination: "/precos", permanent: true },
+      { source: "/why-us", destination: "/sobre-nos", permanent: true },
+    ];
+  },
 };
 
 export default nextConfig;

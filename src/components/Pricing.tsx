@@ -11,7 +11,12 @@ function checkoutHref(planId: string, connections: number) {
   return `/checkout?plan=${encodeURIComponent(planId)}&connections=${connections}`;
 }
 
-export default function Pricing() {
+type PricingProps = {
+  /** Override feature bullets (e.g. `/precos` verified list). Defaults keep other surfaces unchanged. */
+  features?: string[];
+};
+
+export default function Pricing({ features = planFeatures }: PricingProps) {
   const [connections, setConnections] = useState<1 | 2>(1);
   const list = connections === 1 ? plans.one : plans.two;
   const familyPrice = getFamilyPlanPrice();
@@ -46,7 +51,7 @@ export default function Pricing() {
 
       <div className="grid gap-4 md:grid-cols-2 xl:grid-cols-4">
         {list.map((plan) => (
-          <PlanCard key={plan.id} plan={plan} connections={connections} />
+          <PlanCard key={plan.id} plan={plan} connections={connections} features={features} />
         ))}
       </div>
 
@@ -64,7 +69,7 @@ export default function Pricing() {
           </div>
           <p className="mt-1 text-[12px] text-muted">IPTV preço · pagamento único</p>
           <ul className="mt-6 grid gap-2.5 sm:grid-cols-2">
-            {planFeatures.map((f) => (
+            {features.map((f) => (
               <li key={f} className="text-[13px] leading-[1.35] text-slate">
                 <span className="mr-2 text-white">—</span>
                 {f}
@@ -84,7 +89,15 @@ export default function Pricing() {
   );
 }
 
-function PlanCard({ plan, connections }: { plan: Plan; connections: number }) {
+function PlanCard({
+  plan,
+  connections,
+  features,
+}: {
+  plan: Plan;
+  connections: number;
+  features: string[];
+}) {
   const featured = Boolean(plan.highlight || plan.popular);
 
   return (
@@ -110,7 +123,7 @@ function PlanCard({ plan, connections }: { plan: Plan; connections: number }) {
       </div>
       <p className="mt-1 text-[12px] text-muted">IPTV preço · pagamento único</p>
       <ul className="mt-6 flex-1 space-y-2.5">
-        {planFeatures.map((f) => (
+        {features.map((f) => (
           <li key={f} className="text-[13px] leading-[1.35] text-slate">
             <span className="mr-2 text-white">—</span>
             {f}

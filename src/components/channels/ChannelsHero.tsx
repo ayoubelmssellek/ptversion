@@ -31,16 +31,19 @@ export default function ChannelsHero({ floatingLogos }: ChannelsHeroProps) {
             </h1>
             <p className="animate-rise-delay-2 mt-6 max-w-xl text-[16px] leading-[1.5] text-slate md:text-[18px]">
               RTP, SIC, TVI, Sport TV e Benfica TV no mesmo serviço — com foco no que as casas em Portugal veem de
-              verdade. Internacionais entram como extra, não como desculpa para listas infinitas.
+              verdade. Filmes, séries e internacionais entram no catálogo; confirme sempre o que está ativo no player.
             </p>
             <div className="animate-rise-delay-2 mt-8 flex flex-wrap gap-3">
-              <Link href="/subscriptions" className="btn btn-solid" aria-label="Comprar IPTV Portugal">
-                Comprar IPTV Portugal
+              <Link href="/precos" className="btn btn-solid" aria-label="Consultar os nossos planos">
+                Ver preços
               </Link>
-              <Link href="/subscriptions" className="btn btn-ghost" aria-label="Ver Planos IPTV PT">
-                Ver Planos
+              <Link href="/apps" className="btn btn-ghost" aria-label="Ver aplicações compatíveis">
+                Ver aplicações
               </Link>
             </div>
+            <p className="mt-6 text-[13px] text-muted">
+              Teste de 2 horas sob pedido · garantia 7 dias · suporte 24/7
+            </p>
 
             <div className="mt-12 grid grid-cols-2 gap-3 sm:grid-cols-4">
               {heroStats.map((stat, i) => (

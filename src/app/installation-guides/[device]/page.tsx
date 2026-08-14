@@ -6,6 +6,22 @@ import RelatedContent from "@/components/RelatedContent";
 import { getGuide, guides } from "@/data/guides";
 import { buildMetadata, faqJsonLd, howToJsonLd } from "@/lib/seo";
 
+/** Visible FAQ may wrap “Política de Reembolso”; schema uses plain guide.faqs strings. */
+function withRefundPolicyLink(answer: string) {
+  const marker = "Política de Reembolso";
+  const index = answer.indexOf(marker);
+  if (index === -1) return answer;
+  return (
+    <>
+      {answer.slice(0, index)}
+      <Link href="/refund-policy" className="text-white underline-offset-4 hover:underline">
+        {marker}
+      </Link>
+      {answer.slice(index + marker.length)}
+    </>
+  );
+}
+
 export function generateStaticParams() {
   return guides.map((g) => ({ device: g.slug }));
 }
@@ -25,6 +41,13 @@ export default async function DeviceGuidePage({ params }: { params: Promise<{ de
   const { device } = await params;
   const guide = getGuide(device);
   if (!guide) notFound();
+
+  const breadcrumbItems = [
+    { name: "Início", path: "/" },
+    { name: "Aplicações", path: "/apps" },
+    { name: "Guias de instalação", path: "/installation-guides" },
+    { name: guide.title, path: `/installation-guides/${guide.slug}` },
+  ];
 
   const otherGuides = guides
     .filter((g) => g.slug !== guide.slug)
@@ -55,37 +78,54 @@ export default async function DeviceGuidePage({ params }: { params: Promise<{ de
               description: "Hábitos e rede em iOS.",
             }
           : {
-              href: "/blog/top-apps-for-firestick-2026",
-              label: "Comparar apps IPTV",
-              description: "Smarters vs TiviMate — só comparação.",
+              href: "/blog/iptv-nao-funciona-buffering-portugal",
+              label: "IPTV não funciona / buffering",
+              description: "Checklist de rede e qualidade.",
             };
+
+  const androidExtraLinks =
+    guide.slug === "android"
+      ? [
+          {
+            href: "/blog/iptv-smarters-pro-portugal",
+            label: "IPTV Smarters Pro — login",
+            description: "Campos Xtream e erros do player.",
+          },
+          {
+            href: "/blog/iptv-nao-funciona-buffering-portugal",
+            label: "IPTV não funciona / buffering",
+            description: "Checklist de rede e qualidade.",
+          },
+        ]
+      : [];
+
+  const jsonLd = [
+    howToJsonLd({
+      name: `Como instalar IPTV — ${guide.title}`,
+      description: guide.short,
+      path: `/installation-guides/${guide.slug}`,
+      steps: guide.steps,
+    }),
+    ...(guide.faqs && guide.faqs.length > 0 ? [faqJsonLd(guide.faqs)] : []),
+  ];
 
   return (
     <article className="section-shell py-16 md:py-24">
-      <JsonLd
-        data={howToJsonLd({
-          name: `Como instalar IPTV — ${guide.title}`,
-          description: guide.short,
-          path: `/installation-guides/${guide.slug}`,
-          steps: guide.steps,
-        })}
-      />
-      {guide.faqs && guide.faqs.length > 0 ? <JsonLd data={faqJsonLd(guide.faqs)} /> : null}
-      <Breadcrumbs
-        items={[
-          { name: "Início", path: "/" },
-          { name: "Instalação IPTV", path: "/installation-guides" },
-          { name: guide.title, path: `/installation-guides/${guide.slug}` },
-        ]}
-      />
-      <Link href="/installation-guides" className="text-[14px] text-slate hover:text-white">
-        ← Todos os guias de instalação
-      </Link>
+      <JsonLd data={jsonLd} />
+      <Breadcrumbs items={breadcrumbItems} />
+      <div className="flex flex-wrap gap-4 text-[14px]">
+        <Link href="/apps" className="text-slate hover:text-white">
+          ← Aplicações IPTV
+        </Link>
+        <Link href="/installation-guides" className="text-slate hover:text-white">
+          Todos os guias
+        </Link>
+      </div>
       <h1 className="mt-4 text-[40px] tracking-[-1.2px] text-white md:text-[48px]">{guide.title}</h1>
       <p className="mt-4 max-w-3xl text-[16px] text-slate">{guide.intro}</p>
 
       <section className="mt-10 border border-line bg-deep p-6 md:p-8">
-        <h2 className="text-[20px] text-white">O que precisa</h2>
+        <h2 className="text-[20px] text-white">Antes de começar</h2>
         <ul className="mt-4 space-y-2 text-[14px] text-slate">
           {guide.needs.map((n) => (
             <li key={n}>— {n}</li>
@@ -95,14 +135,16 @@ export default async function DeviceGuidePage({ params }: { params: Promise<{ de
 
       <section className="mt-8 space-y-4">
         <h2 className="text-[20px] text-white">Passos para instalar IPTV</h2>
-        {guide.steps.map((step, i) => (
-          <div key={step.title} className="border border-line bg-black p-5">
-            <h3 className="text-[16px] font-medium text-white">
-              <span className="text-slate">{i + 1}.</span> {step.title}
-            </h3>
-            <p className="mt-2 text-[14px] text-slate">{step.body}</p>
-          </div>
-        ))}
+        <ol className="mt-4 space-y-4">
+          {guide.steps.map((step, i) => (
+            <li key={step.title} className="border border-line bg-black p-5">
+              <h3 className="text-[16px] font-medium text-white">
+                <span className="text-slate">{i + 1}.</span> {step.title}
+              </h3>
+              <p className="mt-2 text-[14px] text-slate">{step.body}</p>
+            </li>
+          ))}
+        </ol>
       </section>
 
       {guide.sections?.map((section) => (
@@ -132,7 +174,7 @@ export default async function DeviceGuidePage({ params }: { params: Promise<{ de
             {guide.faqs.map((f) => (
               <div key={f.q} className="border border-line bg-deep p-5">
                 <h3 className="text-[16px] font-medium text-white">{f.q}</h3>
-                <p className="mt-2 text-[14px] text-slate">{f.a}</p>
+                <p className="mt-2 text-[14px] text-slate">{withRefundPolicyLink(f.a)}</p>
               </div>
             ))}
           </div>
@@ -140,10 +182,10 @@ export default async function DeviceGuidePage({ params }: { params: Promise<{ de
       ) : null}
 
       <div className="mt-10 flex flex-wrap gap-3">
-        <Link href="/subscriptions" className="btn btn-solid" aria-label="Ver planos IPTV">
+        <Link href="/precos" className="btn btn-solid" aria-label="Ver planos IPTV">
           Ver planos
         </Link>
-        <Link href="/channels" className="btn btn-ghost">
+        <Link href="/canais" className="btn btn-ghost">
           Canais Sport TV e PT
         </Link>
         <Link href="/blog/iptv-nao-funciona-buffering-portugal" className="btn btn-ghost">
@@ -155,16 +197,27 @@ export default async function DeviceGuidePage({ params }: { params: Promise<{ de
         title="Mais guias e compra"
         links={[
           {
-            href: "/subscriptions",
-            label: "Ver planos PortugalIPTV",
+            href: "/apps",
+            label: "Hub de aplicações IPTV",
+            description: "Visão geral de dispositivos e players.",
+          },
+          {
+            href: "/installation-guides",
+            label: "Todos os guias de instalação",
+            description: "Router por dispositivo.",
+          },
+          {
+            href: "/precos",
+            label: "Consultar os nossos planos",
             description: "Ativação e credenciais após o pagamento.",
           },
           {
-            href: "/channels",
+            href: "/canais",
             label: "Ver canais PT",
             description: "RTP, SIC, TVI e desporto.",
           },
           relatedBlog,
+          ...androidExtraLinks,
           ...otherGuides,
         ]}
       />

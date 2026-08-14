@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import { getFamilyPlanPrice, getPlans } from "@/lib/plan-pricing";
+import { PACK_OWNED_PLAN_IDS } from "@/data/packs";
 
 export const siteConfig = {
   name: "PortugalIPTV",
@@ -147,15 +148,15 @@ export function serviceJsonLd() {
       name: "Portugal",
     },
     description:
-      "Serviço IPTV em Portugal com canais em direto, desporto, VOD e qualidade até 4K. Planos mensais e anuais com ativação rápida.",
-    url: `${siteConfig.url}/subscriptions`,
+      "Serviço IPTV em Portugal com canais em direto, desporto, VOD e qualidade até 4K. Planos mensais e anuais com ativação após confirmação do pagamento.",
+    url: `${siteConfig.url}/precos`,
     offers: {
       "@type": "AggregateOffer",
       priceCurrency: "EUR",
       lowPrice: String(Math.round(lowPrice)),
       highPrice: String(Math.round(highPrice)),
       offerCount,
-      url: `${siteConfig.url}/subscriptions`,
+      url: `${siteConfig.url}/precos`,
       availability: "https://schema.org/InStock",
     },
   };
@@ -209,53 +210,122 @@ function digitalReturnPolicyJsonLd() {
 }
 
 /**
- * Product + Offer schema — use on /subscriptions only to avoid duplicate Products.
- * Digital IPTV: include image + return policy; mark no physical shipping (doesNotShip).
+ * Product + Offer for non-pack SKUs on /precos.
+ * Pack-owned SKUs (3m, 1y, 1y2, 3conn) use dedicated Product on /pack-* pages instead.
  */
 export function productOffersJsonLd(plans: OfferPlan[]) {
   const image = absoluteOgImage();
-  const subscriptionsUrl = `${siteConfig.url}/subscriptions`;
+  const subscriptionsUrl = `${siteConfig.url}/precos`;
+  const packOwned = PACK_OWNED_PLAN_IDS;
 
-  return plans.map((plan) => {
-    const productId = `${subscriptionsUrl}#plan-${plan.id}`;
-    return {
-      "@context": "https://schema.org",
-      "@type": "Product",
-      "@id": productId,
-      name: `Plano PortugalIPTV ${plan.label}`,
-      description: `Subscrição IPTV Portugal (${plan.label}). Canais em direto, desporto e streaming até 4K consoante a rede. Entrega digital (credenciais por email).`,
-      image: [image],
-      sku: `portugaliptv-${plan.id}`,
-      brand: {
-        "@type": "Brand",
-        name: siteConfig.name,
-      },
-      category: "IPTV Subscription",
-      url: productId,
-      offers: {
-        "@type": "Offer",
-        url: subscriptionsUrl,
-        priceCurrency: "EUR",
-        price: String(Math.round(plan.price)),
-        availability: "https://schema.org/InStock",
-        itemCondition: "https://schema.org/NewCondition",
-        areaServed: {
-          "@type": "Country",
-          name: "Portugal",
+  return plans
+    .filter((plan) => !packOwned.has(plan.id))
+    .map((plan) => {
+      const productId = `${subscriptionsUrl}#plan-${plan.id}`;
+      return {
+        "@context": "https://schema.org",
+        "@type": "Product",
+        "@id": productId,
+        name: `Plano PortugalIPTV ${plan.label}`,
+        description: `Subscrição IPTV Portugal (${plan.label}). Canais em direto, desporto e streaming até 4K consoante a rede. Entrega digital (credenciais por email).`,
+        image: [image],
+        sku: `portugaliptv-${plan.id}`,
+        brand: {
+          "@type": "Brand",
+          name: siteConfig.name,
         },
-        /** Digital goods — no physical parcel shipping. */
-        shippingDetails: {
-          "@type": "OfferShippingDetails",
-          doesNotShip: true,
-          shippingDestination: {
-            "@type": "DefinedRegion",
-            addressCountry: "PT",
+        category: "IPTV Subscription",
+        url: productId,
+        offers: {
+          "@type": "Offer",
+          url: subscriptionsUrl,
+          priceCurrency: "EUR",
+          price: String(Math.round(plan.price)),
+          availability: "https://schema.org/InStock",
+          itemCondition: "https://schema.org/NewCondition",
+          areaServed: {
+            "@type": "Country",
+            name: "Portugal",
           },
+          shippingDetails: {
+            "@type": "OfferShippingDetails",
+            doesNotShip: true,
+            shippingDestination: {
+              "@type": "DefinedRegion",
+              addressCountry: "PT",
+            },
+          },
+          hasMerchantReturnPolicy: digitalReturnPolicyJsonLd(),
         },
-        hasMerchantReturnPolicy: digitalReturnPolicyJsonLd(),
+      };
+    });
+}
+
+/**
+ * Product + Offer on a pack landing — @id/url = pack canonical; Offer points to checkout.
+ * Must match visible price and connections on the page. No AggregateRating.
+ */
+export function packProductJsonLd(input: {
+  path: string;
+  planId: string;
+  name: string;
+  description: string;
+  price: number;
+  connections: number;
+  durationLabel: string;
+}) {
+  const pageUrl = `${siteConfig.url}${input.path.startsWith("/") ? input.path : `/${input.path}`}`;
+  const checkoutUrl = `${siteConfig.url}/checkout?plan=${encodeURIComponent(input.planId)}&connections=${input.connections}`;
+  const image = absoluteOgImage();
+
+  return {
+    "@context": "https://schema.org",
+    "@type": "Product",
+    "@id": `${pageUrl}#product`,
+    name: `${input.name} — PortugalIPTV`,
+    description: input.description,
+    image: [image],
+    sku: `portugaliptv-${input.planId}`,
+    brand: {
+      "@type": "Brand",
+      name: siteConfig.name,
+    },
+    category: "IPTV Subscription",
+    url: pageUrl,
+    offers: {
+      "@type": "Offer",
+      url: checkoutUrl,
+      priceCurrency: "EUR",
+      price: String(Math.round(input.price)),
+      availability: "https://schema.org/InStock",
+      itemCondition: "https://schema.org/NewCondition",
+      areaServed: {
+        "@type": "Country",
+        name: "Portugal",
       },
-    };
-  });
+      shippingDetails: {
+        "@type": "OfferShippingDetails",
+        doesNotShip: true,
+        shippingDestination: {
+          "@type": "DefinedRegion",
+          addressCountry: "PT",
+        },
+      },
+      hasMerchantReturnPolicy: digitalReturnPolicyJsonLd(),
+    },
+    additionalProperty: [
+      {
+        "@type": "PropertyValue",
+        name: "Simultaneous connections",
+        value: String(input.connections),
+      },
+      {
+        "@type": "PropertyValue",
+        name: "Duration",
+        value: input.durationLabel,
+      },
+    ],
+  };
 }
 
 export function articleJsonLd(input: {
@@ -318,6 +388,52 @@ export function howToJsonLd(input: {
       position: index + 1,
       name: step.title,
       text: step.body,
+    })),
+  };
+}
+
+/** AboutPage — only when the URL is a real about/trust page with visible factual copy. */
+export function aboutPageJsonLd(input: {
+  name: string;
+  description: string;
+  path: string;
+}) {
+  const url = new URL(input.path, siteConfig.url).toString();
+  return {
+    "@context": "https://schema.org",
+    "@type": "AboutPage",
+    "@id": `${url}#aboutpage`,
+    url,
+    name: input.name,
+    description: input.description,
+    inLanguage: siteConfig.language,
+    isPartOf: { "@id": `${siteConfig.url}/#website` },
+    about: { "@id": `${siteConfig.url}/#organization` },
+  };
+}
+
+/**
+ * ItemList for a visible on-page named list (e.g. featured channels).
+ * Do not use for M3U dumps or implied downloadable playlists.
+ */
+export function itemListJsonLd(input: {
+  name: string;
+  description?: string;
+  path: string;
+  items: { name: string }[];
+}) {
+  const pageUrl = new URL(input.path, siteConfig.url).toString();
+  return {
+    "@context": "https://schema.org",
+    "@type": "ItemList",
+    name: input.name,
+    ...(input.description ? { description: input.description } : {}),
+    numberOfItems: input.items.length,
+    url: pageUrl,
+    itemListElement: input.items.map((item, index) => ({
+      "@type": "ListItem",
+      position: index + 1,
+      name: item.name,
     })),
   };
 }
