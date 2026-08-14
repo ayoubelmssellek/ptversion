@@ -1,21 +1,14 @@
 /**
  * Subscription prices in EUR (whole euros).
  *
- * Prefer Vercel / `.env` overrides (`NEXT_PUBLIC_PRICE_*` / `COMPARE_*`).
- * Code defaults below are used if an env var is missing (so the site never crashes).
+ * SINGLE SOURCE OF TRUTH for every customer-facing price: pricing grids,
+ * pack pages, footer, checkout totals and Product/Offer JSON-LD all derive
+ * from the tables below.
  *
- * Important for Vercel:
- * - NEXT_PUBLIC_* is baked in at **build** time.
- * - After adding/changing price env vars, you must **redeploy**.
- * - Set them for Production (and Preview if you use preview deploys).
+ * Prices are hard-coded ON PURPOSE. Environment variables must NOT override
+ * pricing: server-rendered HTML and the client bundle must always show the
+ * exact same values. To change a price, edit this file and redeploy.
  */
-
-function envNumber(key: string, fallback: number): number {
-  const raw = process.env[key]?.trim();
-  if (!raw) return fallback;
-  const value = Number(raw);
-  return Number.isFinite(value) && value >= 0 ? value : fallback;
-}
 
 export type PlanConfig = {
   id: string;
@@ -27,35 +20,57 @@ export type PlanConfig = {
   badge?: string;
 };
 
-/** Builds 1-connection and 2-connection plan lists from env (with code defaults). */
+type PriceEntry = { price: number; compare: number };
+type Duration = "1M" | "3M" | "6M" | "1Y";
+
+const ONE_CONNECTION: Record<Duration, PriceEntry> = {
+  "1M": { price: 11, compare: 19 },
+  "3M": { price: 25, compare: 39 },
+  "6M": { price: 32, compare: 49 },
+  "1Y": { price: 45, compare: 79 },
+};
+
+const TWO_CONNECTIONS: Record<Duration, PriceEntry> = {
+  "1M": { price: 19, compare: 29 },
+  "3M": { price: 39, compare: 55 },
+  "6M": { price: 59, compare: 79 },
+  "1Y": { price: 89, compare: 119 },
+};
+
+const THREE_CONNECTIONS_1Y: PriceEntry = { price: 104, compare: 157 };
+
+/** Legacy 2-year plan ids may still reach checkout resolution. */
+const LEGACY_2Y = { one: 104, two: 148 };
+
+/** Builds 1-connection and 2-connection plan lists. */
 export function getPlans(): { one: PlanConfig[]; two: PlanConfig[] } {
   return {
     one: [
       {
         id: "1m",
         label: "1 Mês",
-        price: envNumber("NEXT_PUBLIC_PRICE_1CONN_1M", 11),
-        compare: envNumber("NEXT_PUBLIC_COMPARE_1CONN_1M", 19),
+        price: ONE_CONNECTION["1M"].price,
+        compare: ONE_CONNECTION["1M"].compare,
         popular: true,
       },
       {
         id: "3m",
         label: "3 Meses",
-        price: envNumber("NEXT_PUBLIC_PRICE_1CONN_3M", 25),
-        compare: envNumber("NEXT_PUBLIC_COMPARE_1CONN_3M", 39),
+        price: ONE_CONNECTION["3M"].price,
+        compare: ONE_CONNECTION["3M"].compare,
       },
       {
         id: "6m",
         label: "6 Meses",
-        price: envNumber("NEXT_PUBLIC_PRICE_1CONN_6M", 32),
-        compare: envNumber("NEXT_PUBLIC_COMPARE_1CONN_6M", 49),
+        price: ONE_CONNECTION["6M"].price,
+        compare: ONE_CONNECTION["6M"].compare,
       },
       {
         id: "1y",
         label: "1 Ano",
         badge: "Melhor valor — 1 mês grátis",
-        price: envNumber("NEXT_PUBLIC_PRICE_1CONN_1Y", 45),
-        compare: envNumber("NEXT_PUBLIC_COMPARE_1CONN_1Y", 79),
+        price: ONE_CONNECTION["1Y"].price,
+        compare: ONE_CONNECTION["1Y"].compare,
         highlight: true,
       },
     ],
@@ -63,28 +78,28 @@ export function getPlans(): { one: PlanConfig[]; two: PlanConfig[] } {
       {
         id: "1m2",
         label: "1 Mês",
-        price: envNumber("NEXT_PUBLIC_PRICE_2CONN_1M", 19),
-        compare: envNumber("NEXT_PUBLIC_COMPARE_2CONN_1M", 29),
+        price: TWO_CONNECTIONS["1M"].price,
+        compare: TWO_CONNECTIONS["1M"].compare,
         popular: true,
       },
       {
         id: "3m2",
         label: "3 Meses",
-        price: envNumber("NEXT_PUBLIC_PRICE_2CONN_3M", 39),
-        compare: envNumber("NEXT_PUBLIC_COMPARE_2CONN_3M", 55),
+        price: TWO_CONNECTIONS["3M"].price,
+        compare: TWO_CONNECTIONS["3M"].compare,
       },
       {
         id: "6m2",
         label: "6 Meses",
-        price: envNumber("NEXT_PUBLIC_PRICE_2CONN_6M", 59),
-        compare: envNumber("NEXT_PUBLIC_COMPARE_2CONN_6M", 79),
+        price: TWO_CONNECTIONS["6M"].price,
+        compare: TWO_CONNECTIONS["6M"].compare,
       },
       {
         id: "1y2",
         label: "1 Ano",
         badge: "Melhor valor — 1 mês grátis",
-        price: envNumber("NEXT_PUBLIC_PRICE_2CONN_1Y", 89),
-        compare: envNumber("NEXT_PUBLIC_COMPARE_2CONN_1Y", 119),
+        price: TWO_CONNECTIONS["1Y"].price,
+        compare: TWO_CONNECTIONS["1Y"].compare,
         highlight: true,
       },
     ],
@@ -92,11 +107,11 @@ export function getPlans(): { one: PlanConfig[]; two: PlanConfig[] } {
 }
 
 export function getFamilyPlanPrice(): number {
-  return envNumber("NEXT_PUBLIC_PRICE_3CONN_1Y", 104);
+  return THREE_CONNECTIONS_1Y.price;
 }
 
 export function getFamilyPlanCompare(): number {
-  return envNumber("NEXT_PUBLIC_COMPARE_3CONN_1Y", 157);
+  return THREE_CONNECTIONS_1Y.compare;
 }
 
 /** Price lookup for checkout / thank-you (`resolvePlan`). */
@@ -106,19 +121,13 @@ export function getPriceForPlan(planKey: string, connections: 1 | 2 | 3): number
   }
 
   const duration = normalizeDuration(planKey);
-  const conn = connections === 2 ? "2CONN" : "1CONN";
-  const defaults: Record<string, { one: number; two: number }> = {
-    "1M": { one: 11, two: 19 },
-    "3M": { one: 25, two: 39 },
-    "6M": { one: 32, two: 59 },
-    "1Y": { one: 45, two: 89 },
-    "2Y": { one: 104, two: 148 },
-  };
-  const fallback = defaults[duration] ?? defaults["1Y"];
-  return envNumber(
-    `NEXT_PUBLIC_PRICE_${conn}_${duration}`,
-    connections === 2 ? fallback.two : fallback.one,
-  );
+  if (duration === "2Y") {
+    return connections === 2 ? LEGACY_2Y.two : LEGACY_2Y.one;
+  }
+
+  const table = connections === 2 ? TWO_CONNECTIONS : ONE_CONNECTION;
+  const entry = table[duration as Duration] ?? table["1Y"];
+  return entry.price;
 }
 
 function normalizeDuration(planId: string): string {
