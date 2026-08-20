@@ -256,7 +256,7 @@ export const canaisPageFaqs: ChannelFaq[] = [
   },
   {
     q: "Existe teste gratuito?",
-    a: "Pode pedir um teste de 2 horas ao suporte antes de pagar, para validar dispositivo e rede. Após a compra, a garantia de 7 dias aplica-se conforme a Política de Reembolso.",
+    a: "Pode pedir um teste de 24 horas ao suporte antes de pagar, para validar dispositivo e rede. Após a compra, a garantia de 7 dias aplica-se conforme a Política de Reembolso.",
   },
   {
     q: "Como começo?",
@@ -312,7 +312,7 @@ export const libraryStats: ChannelStat[] = [
   { value: "15,000+", label: "Canais em direto" },
   { value: "140K+", label: "Filmes & Séries (VOD)" },
   { value: "4K", label: "Quando a rede permite" },
-  { value: "2h", label: "Teste sob pedido" },
+  { value: "24h", label: "Teste sob pedido" },
   { value: "24/7", label: "Suporte" },
   { value: "7 dias", label: "Garantia" },
 ];

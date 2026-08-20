@@ -77,7 +77,7 @@ export default function HomePage() {
             </Link>
           </div>
           <p className="mt-6 text-[13px] text-muted">
-            Teste 2 horas sob pedido · garantia 7 dias · ativação após pagamento · uptime 99,9% (compromisso de disponibilidade)
+            Teste 24 horas sob pedido · garantia 7 dias · ativação após pagamento · uptime 99,9% (compromisso de disponibilidade)
           </p>
         </div>
       </section>
@@ -127,7 +127,7 @@ export default function HomePage() {
                 body: "Escolha quantos ecrãs pode usar em simultâneo — à medida da sua casa.",
               },
               {
-                title: "Teste 2h · garantia 7 dias",
+                title: "Teste 24h · garantia 7 dias",
                 body: "Valide a rede antes de pagar; após a compra, a garantia aplica-se conforme a Política de Reembolso.",
               },
             ].map((item) => (
@@ -456,13 +456,13 @@ export default function HomePage() {
             id="garantia-heading"
             className="mt-4 max-w-2xl text-[28px] tracking-[-0.6px] text-white md:text-[40px] md:tracking-[-0.9px]"
           >
-            Teste de 2 horas e garantia de 7 dias
+            Teste de 24 horas e garantia de 7 dias
           </h2>
           <div className="mt-6 grid gap-8 md:grid-cols-2">
             <div>
-              <h3 className="text-[18px] text-white">Teste de 2 horas</h3>
+              <h3 className="text-[18px] text-white">Teste de 24 horas</h3>
               <p className="mt-3 text-[14px] leading-[1.5] text-slate">
-                Peça ao suporte um teste de 2 horas antes de pagar — para validar o dispositivo, a app e a sua rede em
+                Peça ao suporte um teste de 24 horas antes de pagar — para validar o dispositivo, a app e a sua rede em
                 casa. Não é um período ilimitado «grátis»; é uma janela controlada para decidir com informação.
               </p>
             </div>
@@ -717,7 +717,7 @@ export default function HomePage() {
             Pronto para começar?
           </h2>
           <p className="mx-auto mt-4 max-w-xl text-[15px] leading-[1.55] text-slate">
-            Compare os planos (€25, €45, €89 ou €104), peça o teste de 2 horas se quiser validar a rede, e conte com a
+            Compare os planos (€25, €45, €89 ou €104), peça o teste de 24 horas se quiser validar a rede, e conte com a
             garantia de 7 dias após a compra.
           </p>
           <div className="mt-8 flex flex-wrap items-center justify-center gap-3">

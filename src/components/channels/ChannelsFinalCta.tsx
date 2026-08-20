@@ -1,7 +1,7 @@
 import Link from "next/link";
 import Reveal from "@/components/channels/Reveal";
 
-const trustBadges = ["Teste 2 horas sob pedido", "Garantia 7 dias", "Suporte 24/7", "Checkout seguro"];
+const trustBadges = ["Teste 24 horas sob pedido", "Garantia 7 dias", "Suporte 24/7", "Checkout seguro"];
 
 export default function ChannelsFinalCta() {
   return (
@@ -23,7 +23,7 @@ export default function ChannelsFinalCta() {
             </h2>
             <p className="mx-auto mt-5 max-w-xl text-[16px] text-slate">
               Escolha um plano PortugalIPTV, configure um player no dispositivo que já tem e comece a ver televisão
-              portuguesa, desporto e VOD. Pode pedir o teste de 2 horas ao suporte; após a compra, conta com a garantia
+              portuguesa, desporto e VOD. Pode pedir o teste de 24 horas ao suporte; após a compra, conta com a garantia
               de 7 dias.
             </p>
             <div className="mt-8 flex flex-wrap justify-center gap-3">

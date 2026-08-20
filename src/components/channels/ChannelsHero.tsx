@@ -42,7 +42,7 @@ export default function ChannelsHero({ floatingLogos }: ChannelsHeroProps) {
               </Link>
             </div>
             <p className="mt-6 text-[13px] text-muted">
-              Teste de 2 horas sob pedido · garantia 7 dias · suporte 24/7
+              Teste de 24 horas sob pedido · garantia 7 dias · suporte 24/7
             </p>
 
             <div className="mt-12 grid grid-cols-2 gap-3 sm:grid-cols-4">

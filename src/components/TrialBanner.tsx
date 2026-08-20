@@ -7,7 +7,7 @@ function trialWhatsAppHref() {
   const message = [
     "Olá PortugalIPTV 👋",
     "",
-    "Quero pedir o teste grátis de 2 horas.",
+    "Quero pedir o teste grátis de 24 horas.",
     "Dispositivo principal: (Smart TV / Fire Stick / Android / iPhone)",
   ].join("\n");
   return `https://wa.me/${getWhatsAppIntl()}?text=${encodeURIComponent(message)}`;
@@ -18,7 +18,7 @@ export default function TrialBanner() {
     <div className="border-b border-line bg-surface text-center">
       <div className="section-shell flex flex-wrap items-center justify-center gap-x-3 gap-y-1 py-2.5 text-[13px] leading-snug sm:text-[14px]">
         <p className="text-slate">
-          <span className="font-semibold text-white">Teste grátis de 2 horas</span>
+          <span className="font-semibold text-white">Teste grátis de 24 horas</span>
           <span className="text-muted"> · </span>
           Valide canais e rede antes de assinar
         </p>

@@ -13,7 +13,7 @@ export const precosPlanFeatures = [
   "Xtream Codes (M3U / MAG quando indicado)",
   "Credenciais após confirmação do pagamento",
   "Suporte 24/7 (email e WhatsApp)",
-  "Teste 2 horas sob pedido",
+  "Teste 24 horas sob pedido",
   "Garantia de 7 dias (Política de Reembolso)",
 ];
 
@@ -47,7 +47,7 @@ export const precosIncludedFeatures = [
     body: "Ajuda em português por email e WhatsApp para compra, instalação e renovação.",
   },
   {
-    title: "Teste 2 horas · garantia 7 dias",
+    title: "Teste 24 horas · garantia 7 dias",
     body: "Valide a rede antes de pagar; após a compra, a garantia aplica-se conforme a Política de Reembolso.",
   },
 ];
@@ -89,11 +89,11 @@ export const precosFaqs = [
   },
   {
     q: "Posso testar antes de assinar?",
-    a: "Sim. Peça um teste de 2 horas ao suporte para validar dispositivo e rede. Após a compra, a garantia de 7 dias aplica-se nos termos da Política de Reembolso.",
+    a: "Sim. Peça um teste de 24 horas ao suporte para validar dispositivo e rede. Após a compra, a garantia de 7 dias aplica-se nos termos da Política de Reembolso.",
   },
   {
     q: "Como perceber se o plano serve a minha casa?",
-    a: "Veja quantos ecrãs precisa em simultâneo, se quer desporto e canais PT no dia-a-dia, e se a sua rede aguenta HD/4K. Compare os planos nesta página e, se quiser, peça o teste de 2 horas.",
+    a: "Veja quantos ecrãs precisa em simultâneo, se quer desporto e canais PT no dia-a-dia, e se a sua rede aguenta HD/4K. Compare os planos nesta página e, se quiser, peça o teste de 24 horas.",
   },
   {
     q: "Já sou cliente — como renovo?",

@@ -58,8 +58,8 @@ const pageFaqs = [
     a: "MAG e muitos STB usam URL de portal e endereço MAC — não a interface Xtream das apps no telemóvel. Siga o guia MAG e peça ajuda ao suporte se precisar do portal correcto.",
   },
   {
-    q: "Posso usar o teste de 2 horas?",
-    a: "Sim. Pode pedir o teste de 2 horas ao suporte para validar dispositivo e rede antes de pagar. Após a compra, a garantia de 7 dias aplica-se conforme a Política de Reembolso.",
+    q: "Posso usar o teste de 24 horas?",
+    a: "Sim. Pode pedir o teste de 24 horas ao suporte para validar dispositivo e rede antes de pagar. Após a compra, a garantia de 7 dias aplica-se conforme a Política de Reembolso.",
   },
   {
     q: "Quantas ligações posso utilizar?",
@@ -172,7 +172,7 @@ export default function InstallationGuidesPage() {
         </Link>
       </div>
       <p className="mt-6 text-[13px] text-muted">
-        Teste de 2 horas sob pedido · garantia 7 dias · suporte 24/7
+        Teste de 24 horas sob pedido · garantia 7 dias · suporte 24/7
       </p>
 
       {/* 2. Como funciona a instalação */}
@@ -193,7 +193,7 @@ export default function InstallationGuidesPage() {
             .
           </li>
           <li>
-            Tenha as credenciais do plano (ou peça o teste de 2 horas). Obtenha o acesso em{" "}
+            Tenha as credenciais do plano (ou peça o teste de 24 horas). Obtenha o acesso em{" "}
             <Link href="/precos" className="text-white underline-offset-4 hover:underline">
               Preços
             </Link>
@@ -274,7 +274,7 @@ export default function InstallationGuidesPage() {
         </h2>
         <ul className="list-disc space-y-2 pl-5">
           <li>
-            Tenha um plano activo ou peça o <strong className="text-white">teste de 2 horas</strong> ao suporte.
+            Tenha um plano activo ou peça o <strong className="text-white">teste de 24 horas</strong> ao suporte.
           </li>
           <li>Saiba qual é o dispositivo e abra o guia certo nesta página.</li>
           <li>Guarde as credenciais do email (Xtream ou portal MAG).</li>
@@ -411,7 +411,7 @@ export default function InstallationGuidesPage() {
         <h2 className="text-[24px] text-white">Pronto para instalar?</h2>
         <p className="mt-3 max-w-2xl text-[15px] text-slate">
           Escolha o guia do seu dispositivo acima, ou obtenha o plano e as credenciais em Preços. Pode pedir o teste de
-          2 horas ao suporte; após a compra conta com garantia de 7 dias e suporte 24/7.
+          24 horas ao suporte; após a compra conta com garantia de 7 dias e suporte 24/7.
         </p>
         <div className="mt-6 flex flex-wrap gap-3">
           <a href="#dispositivos" className="btn btn-solid">

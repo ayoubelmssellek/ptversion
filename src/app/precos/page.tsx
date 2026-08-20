@@ -21,7 +21,7 @@ import subscriptionsHero from "@/assets/images/parede-digital-de-ecrãs-de-strea
 export const metadata: Metadata = buildMetadata({
   title: "Comprar IPTV Portugal — planos e preços",
   description:
-    "Comprar IPTV Portugal: grelha de planos, preço e 1–3 ligações. Página comercial oficial — ativação após pagamento, teste 2h e garantia 7 dias.",
+    "Comprar IPTV Portugal: grelha de planos, preço e 1–3 ligações. Página comercial oficial — ativação após pagamento, teste 24h e garantia 7 dias.",
   path: "/precos",
 });
 
@@ -80,7 +80,7 @@ export default function PrecosPage() {
             </Link>
           </div>
           <p className="mt-6 text-[13px] text-muted">
-            Teste 2 horas sob pedido · garantia 7 dias · uptime 99,9% (compromisso de disponibilidade)
+            Teste 24 horas sob pedido · garantia 7 dias · uptime 99,9% (compromisso de disponibilidade)
           </p>
         </div>
       </section>
@@ -229,7 +229,7 @@ export default function PrecosPage() {
           </p>
           <p>
             Duas streams 4K em simultâneo pedem plano de 2 ou mais ligações e margem de internet. Se a casa só tem um
-            ecrã principal, comece com 1 ligação e valide a imagem — pode pedir o teste de 2 horas ao suporte antes de
+            ecrã principal, comece com 1 ligação e valide a imagem — pode pedir o teste de 24 horas ao suporte antes de
             decidir.
           </p>
         </section>
@@ -238,13 +238,13 @@ export default function PrecosPage() {
         <section className="mt-16 border border-line bg-deep px-6 py-10 md:px-10" aria-labelledby="garantia-heading">
           <p className="label">Antes e depois da compra</p>
           <h2 id="garantia-heading" className="mt-4 text-[24px] text-white md:text-[32px] md:tracking-[-0.6px]">
-            Teste de 2 horas e garantia de 7 dias
+            Teste de 24 horas e garantia de 7 dias
           </h2>
           <div className="mt-6 grid gap-8 md:grid-cols-2">
             <div>
-              <h3 className="text-[18px] text-white">Teste de 2 horas</h3>
+              <h3 className="text-[18px] text-white">Teste de 24 horas</h3>
               <p className="mt-3 text-[14px] leading-[1.5] text-slate">
-                Peça ao suporte um teste de 2 horas antes de pagar — para validar o dispositivo, a app e a sua rede em
+                Peça ao suporte um teste de 24 horas antes de pagar — para validar o dispositivo, a app e a sua rede em
                 casa. É uma janela controlada para decidir com informação, não um período ilimitado «grátis».
               </p>
             </div>
@@ -335,7 +335,7 @@ export default function PrecosPage() {
             {
               href: "/blog/teste-iptv-portugal",
               label: "Teste IPTV Portugal",
-              description: "2 horas e garantia de 7 dias explicados.",
+              description: "24 horas e garantia de 7 dias explicados.",
             },
             {
               href: "/canais",
@@ -371,7 +371,7 @@ export default function PrecosPage() {
             Pronto para escolher o plano?
           </h2>
           <p className="mx-auto mt-4 max-w-xl text-[15px] leading-[1.55] text-slate">
-            Compare os preços (€25, €45, €89 ou €104 nos packs em destaque), peça o teste de 2 horas se quiser validar a
+            Compare os preços (€25, €45, €89 ou €104 nos packs em destaque), peça o teste de 24 horas se quiser validar a
             rede, e conte com a garantia de 7 dias após a compra.
           </p>
           <div className="mt-8 flex flex-wrap items-center justify-center gap-3">

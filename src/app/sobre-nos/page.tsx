@@ -8,7 +8,7 @@ import { aboutPageJsonLd, buildMetadata } from "@/lib/seo";
 import { getWhatsAppIntl } from "@/lib/whatsapp";
 
 const pageDescription =
-  "Sobre a PortugalIPTV: quem somos, o que oferecemos e como apoiamos clientes em Portugal — suporte 24/7, catálogo amplo, teste de 2 horas e garantia de 7 dias.";
+  "Sobre a PortugalIPTV: quem somos, o que oferecemos e como apoiamos clientes em Portugal — suporte 24/7, catálogo amplo, teste de 24 horas e garantia de 7 dias.";
 
 export const metadata: Metadata = buildMetadata({
   title: "PortugalIPTV — sobre o serviço IPTV Portugal",
@@ -25,7 +25,7 @@ function supportWhatsAppHref(): string {
   const message = [
     "Olá PortugalIPTV,",
     "",
-    "Gostaria de esclarecer uma dúvida sobre o serviço / pedir o teste de 2 horas.",
+    "Gostaria de esclarecer uma dúvida sobre o serviço / pedir o teste de 24 horas.",
   ].join("\n");
   return `https://wa.me/${getWhatsAppIntl()}?text=${encodeURIComponent(message)}`;
 }
@@ -305,7 +305,7 @@ export default function SobreNosPage() {
             filmes e séries quando o direto não chega.
           </li>
           <li>
-            <strong className="text-white">Quem quer validar antes de pagar o ano</strong> — começa pelo teste de 2
+            <strong className="text-white">Quem quer validar antes de pagar o ano</strong> — começa pelo teste de 24
             horas e, se fizer sentido, pelo compromisso mais curto antes do anual.
           </li>
         </ul>
@@ -315,7 +315,7 @@ export default function SobreNosPage() {
       <section className="mt-16 max-w-3xl space-y-4 text-[15px] leading-[1.6] text-slate">
         <h2 className="text-[24px] text-white">Teste, garantia e confiança</h2>
         <p>
-          Pode pedir um <strong className="text-white">teste de 2 horas</strong> ao suporte antes de pagar, para
+          Pode pedir um <strong className="text-white">teste de 24 horas</strong> ao suporte antes de pagar, para
           validar a Smart TV, o Fire Stick ou o telemóvel na sua rede. Não é IPTV grátis permanente: serve para reduzir
           risco.
         </p>
@@ -369,7 +369,7 @@ export default function SobreNosPage() {
             problemas de configuração.
           </li>
           <li>
-            <strong className="text-white">Transparência do teste e da garantia</strong> — 2 horas sob pedido; 7 dias
+            <strong className="text-white">Transparência do teste e da garantia</strong> — 24 horas sob pedido; 7 dias
             de garantia nos termos publicados.
           </li>
           <li>
@@ -446,14 +446,14 @@ export default function SobreNosPage() {
       <section className="mt-16 border border-line bg-surface p-8 md:p-10">
         <h2 className="text-[24px] text-white">Pronto para dar o próximo passo?</h2>
         <p className="mt-3 max-w-2xl text-[15px] text-slate">
-          Compare os planos ou peça o teste de 2 horas ao suporte para validar a sua rede e o dispositivo principal.
+          Compare os planos ou peça o teste de 24 horas ao suporte para validar a sua rede e o dispositivo principal.
         </p>
         <div className="mt-6 flex flex-wrap gap-3">
           <Link href="/precos" className="btn btn-solid">
             Ver planos
           </Link>
           <a href={wa} target="_blank" rel="noopener noreferrer" className="btn btn-ghost">
-            Pedir teste de 2 horas
+            Pedir teste de 24 horas
           </a>
           <Link href="/canais" className="btn btn-ghost">
             Ver canais

@@ -53,7 +53,7 @@ export default function HomeHeadAuthority() {
           <p>
             A PortugalIPTV é um serviço pago com planos públicos, guias de instalação e suporte 24/7 — não um
             repositório de listas M3U grátis. Escolhe a duração e o número de ligações (1, 2 ou 3), confirma o catálogo
-            e, se quiser validar a rede antes de assinar, pede o teste de 2 horas ao suporte.
+            e, se quiser validar a rede antes de assinar, pede o teste de 24 horas ao suporte.
           </p>
           <p>
             Depois do pagamento confirmado, recebe os dados de acesso, instala um player compatível e começa a ver.

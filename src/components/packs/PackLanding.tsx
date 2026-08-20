@@ -92,7 +92,7 @@ export default function PackLanding({ slug }: { slug: PackSlug }) {
             Encomendar este plano
           </Link>
           <a href={wa} target="_blank" rel="noopener noreferrer" className="btn btn-ghost">
-            Pedir teste 2h (WhatsApp)
+            Pedir teste 24h (WhatsApp)
           </a>
           <Link href="/precos" className="btn btn-ghost">
             Ver todos os preços
@@ -200,7 +200,7 @@ export default function PackLanding({ slug }: { slug: PackSlug }) {
             },
             {
               href: "/blog/teste-iptv-portugal",
-              label: "Como funciona o teste de 2h",
+              label: "Como funciona o teste de 24h",
               description: "Pedido ao suporte — não é IPTV grátis ilimitado.",
             },
           ]}

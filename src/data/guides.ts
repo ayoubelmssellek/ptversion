@@ -22,12 +22,12 @@ export const guides: Guide[] = [
     seoDescription:
       "Instalar IPTV Android Portugal: Play Store, Xtream Codes no telemóvel, tablet ou Android TV. Guia passo a passo PortugalIPTV — erros no blog de troubleshooting.",
     intro:
-      "Este é o guia passo a passo de instalação IPTV Android Portugal: telemóvel, tablet, Android TV e Google TV. A PortugalIPTV é o serviço (plano e credenciais); a app é um player de terceiros. Precisa de acesso válido (plano ou teste de 2 horas) e das credenciais enviadas. Para escolher dispositivo e player, use Aplicações (/apps); para outros aparelhos, o hub de instalação. Se o login já falha (Invalid details, sem streams ou buffering), use o artigo de troubleshooting /blog/iptv-android-portugal-como-instalar — este HowTo não duplica esse diagnóstico.",
+      "Este é o guia passo a passo de instalação IPTV Android Portugal: telemóvel, tablet, Android TV e Google TV. A PortugalIPTV é o serviço (plano e credenciais); a app é um player de terceiros. Precisa de acesso válido (plano ou teste de 24 horas) e das credenciais enviadas. Para escolher dispositivo e player, use Aplicações (/apps); para outros aparelhos, o hub de instalação. Se o login já falha (Invalid details, sem streams ou buffering), use o artigo de troubleshooting /blog/iptv-android-portugal-como-instalar — este HowTo não duplica esse diagnóstico.",
     needs: [
       "Dispositivo Android compatível (telemóvel, tablet, Android TV ou Google TV)",
       "Ligação à Internet estável no dispositivo (Wi‑Fi ou dados; na sala, Wi‑Fi forte ou cabo via adaptador ajuda)",
       "Conta Google / Play Store quando a loja estiver disponível no aparelho",
-      "Acesso válido: plano ativo ou teste de 2 horas pedido ao suporte",
+      "Acesso válido: plano ativo ou teste de 24 horas pedido ao suporte",
       "Credenciais PortugalIPTV (método habitual: URL do servidor, utilizador e palavra-passe — Xtream Codes)",
       "Disponibilidade exacta do player na loja pode variar com modelo e região — se a app não aparecer, veja /apps ou peça ajuda ao suporte",
     ],
@@ -113,8 +113,8 @@ export const guides: Guide[] = [
         a: "Confirme URL, utilizador e password sem espaços a mais e que escolheu Xtream Codes. Se continuar a falhar, o artigo /blog/iptv-android-portugal-como-instalar e o suporte 24/7 ajudam.",
       },
       {
-        q: "Existe teste de 2 horas e garantia de 7 dias?",
-        a: "Pode pedir um teste de 2 horas ao suporte antes de pagar, para validar dispositivo e rede. Após a compra, a garantia de 7 dias aplica-se nos termos da Política de Reembolso.",
+        q: "Existe teste de 24 horas e garantia de 7 dias?",
+        a: "Pode pedir um teste de 24 horas ao suporte antes de pagar, para validar dispositivo e rede. Após a compra, a garantia de 7 dias aplica-se nos termos da Política de Reembolso.",
       },
     ],
   },
@@ -127,11 +127,11 @@ export const guides: Guide[] = [
     seoDescription:
       "Instalar IPTV Smart TV Portugal: Samsung, LG ou Android TV, loja oficial, Xtream Codes e verificação Live/VOD. Guia passo a passo PortugalIPTV.",
     intro:
-      "Este é o guia passo a passo de instalação IPTV numa Smart TV (Samsung, LG, Android TV / Google TV). A PortugalIPTV é o serviço (plano e credenciais); a app é um player de terceiros — não é a própria PortugalIPTV. Precisa de acesso válido (plano ou teste de 2 horas) e das credenciais enviadas. Para escolher dispositivo e player, use Aplicações (/apps); para outros aparelhos, o hub de instalação. Login e erros do player: /blog/iptv-smarters-pro-portugal.",
+      "Este é o guia passo a passo de instalação IPTV numa Smart TV (Samsung, LG, Android TV / Google TV). A PortugalIPTV é o serviço (plano e credenciais); a app é um player de terceiros — não é a própria PortugalIPTV. Precisa de acesso válido (plano ou teste de 24 horas) e das credenciais enviadas. Para escolher dispositivo e player, use Aplicações (/apps); para outros aparelhos, o hub de instalação. Login e erros do player: /blog/iptv-smarters-pro-portugal.",
     needs: [
       "Smart TV com loja de aplicações (Samsung, LG, Android TV ou Google TV)",
       "Ligação à Internet estável (Wi‑Fi forte na sala ou cabo Ethernet ajuda)",
-      "Acesso válido: plano ativo ou teste de 2 horas pedido ao suporte",
+      "Acesso válido: plano ativo ou teste de 24 horas pedido ao suporte",
       "Credenciais PortugalIPTV (método habitual: URL do servidor, utilizador e palavra-passe — Xtream Codes)",
       "Comando da TV para navegar na loja e no player",
       "Disponibilidade exacta do player na loja pode variar com modelo e região — se a app não aparecer, veja /apps, Fire Stick ou contacte o suporte",
@@ -221,8 +221,8 @@ export const guides: Guide[] = [
         a: "Só quando o suporte indicar explicitamente e fornecer a lista. Não use listas M3U grátis anónimas. Orientação em /apps.",
       },
       {
-        q: "Existe teste de 2 horas e garantia de 7 dias?",
-        a: "Pode pedir um teste de 2 horas ao suporte antes de pagar, para validar dispositivo e rede. Após a compra, a garantia de 7 dias aplica-se nos termos da Política de Reembolso.",
+        q: "Existe teste de 24 horas e garantia de 7 dias?",
+        a: "Pode pedir um teste de 24 horas ao suporte antes de pagar, para validar dispositivo e rede. Após a compra, a garantia de 7 dias aplica-se nos termos da Política de Reembolso.",
       },
       {
         q: "PortugalIPTV é a mesma coisa que a app na Smart TV?",
@@ -244,7 +244,7 @@ export const guides: Guide[] = [
       "Fire Stick ou dispositivo Fire TV compatível, ligado à TV e à Internet",
       "Conta Amazon no dispositivo (quando necessário para a Appstore)",
       "Ligação à Internet estável (Wi‑Fi forte na sala ou cabo via adaptador ajuda)",
-      "Acesso válido: plano ativo ou teste de 2 horas pedido ao suporte",
+      "Acesso válido: plano ativo ou teste de 24 horas pedido ao suporte",
       "Credenciais PortugalIPTV (método habitual: URL do servidor, utilizador e palavra-passe — Xtream Codes)",
       "Preferência pela Amazon Appstore — a disponibilidade exacta do player pode variar com modelo e região",
     ],
@@ -333,8 +333,8 @@ export const guides: Guide[] = [
         a: "Só quando o suporte indicar explicitamente e fornecer a lista. Não use listas M3U grátis anónimas. Orientação em /apps.",
       },
       {
-        q: "Existe teste de 2 horas e garantia de 7 dias?",
-        a: "Pode pedir um teste de 2 horas ao suporte antes de pagar, para validar dispositivo e rede. Após a compra, a garantia de 7 dias aplica-se nos termos da Política de Reembolso.",
+        q: "Existe teste de 24 horas e garantia de 7 dias?",
+        a: "Pode pedir um teste de 24 horas ao suporte antes de pagar, para validar dispositivo e rede. Após a compra, a garantia de 7 dias aplica-se nos termos da Política de Reembolso.",
       },
       {
         q: "PortugalIPTV é a mesma coisa que a app no Fire Stick?",
@@ -351,12 +351,12 @@ export const guides: Guide[] = [
     seoDescription:
       "Instalar IPTV iPhone Portugal e iPad: App Store, player compatível, Xtream Codes e verificação Live/VOD. Guia passo a passo PortugalIPTV.",
     intro:
-      "Este é o guia passo a passo de instalação IPTV no iPhone e no iPad. A PortugalIPTV é o serviço (plano e credenciais); a app é um player de terceiros — não é a própria PortugalIPTV. Procure um player compatível com Xtream na App Store, por exemplo IPTV Smarters ou outra opção disponível na sua região. Precisa de acesso válido (plano ou teste de 2 horas) e das credenciais enviadas. Para escolher dispositivo e player, use Aplicações (/apps); para outros aparelhos, o hub de instalação (/installation-guides). Login e erros do player: /blog/iptv-smarters-pro-portugal. Hábitos e rede em iOS: /blog/setup-streaming-on-iphone-ipad.",
+      "Este é o guia passo a passo de instalação IPTV no iPhone e no iPad. A PortugalIPTV é o serviço (plano e credenciais); a app é um player de terceiros — não é a própria PortugalIPTV. Procure um player compatível com Xtream na App Store, por exemplo IPTV Smarters ou outra opção disponível na sua região. Precisa de acesso válido (plano ou teste de 24 horas) e das credenciais enviadas. Para escolher dispositivo e player, use Aplicações (/apps); para outros aparelhos, o hub de instalação (/installation-guides). Login e erros do player: /blog/iptv-smarters-pro-portugal. Hábitos e rede em iOS: /blog/setup-streaming-on-iphone-ipad.",
     needs: [
       "iPhone ou iPad com acesso à App Store",
       "Apple ID ativo para instalar aplicações",
       "Ligação à Internet estável (Wi‑Fi preferível; dados móveis funcionam, mas consomem mais em HD)",
-      "Acesso válido: plano ativo ou teste de 2 horas pedido ao suporte",
+      "Acesso válido: plano ativo ou teste de 24 horas pedido ao suporte",
       "Credenciais PortugalIPTV (método habitual: URL do servidor, utilizador e palavra-passe — Xtream Codes)",
       "Disponibilidade exacta do player na App Store pode variar com região e actualizações — se a app não aparecer, veja /apps ou contacte o suporte",
     ],
@@ -455,8 +455,8 @@ export const guides: Guide[] = [
         a: "A disponibilidade varia com região e actualizações. Procure outro player com login Xtream, veja /apps ou contacte o suporte. Este guia não usa jailbreak nem instalações fora da App Store.",
       },
       {
-        q: "Existe teste de 2 horas e garantia de 7 dias?",
-        a: "Pode pedir um teste de 2 horas ao suporte antes de pagar, para validar dispositivo e rede. Após a compra, a garantia de 7 dias aplica-se nos termos da Política de Reembolso. Suporte 24/7 em português.",
+        q: "Existe teste de 24 horas e garantia de 7 dias?",
+        a: "Pode pedir um teste de 24 horas ao suporte antes de pagar, para validar dispositivo e rede. Após a compra, a garantia de 7 dias aplica-se nos termos da Política de Reembolso. Suporte 24/7 em português.",
       },
     ],
   },
@@ -469,19 +469,19 @@ export const guides: Guide[] = [
     seoDescription:
       "Configurar IPTV MAG Portugal: box MAG ou STB, MAC, URL de portal fornecida pelo suporte e verificação Live. Guia passo a passo PortugalIPTV.",
     intro:
-      "Este é o guia passo a passo para configurar IPTV numa box MAG ou STB com portal. A PortugalIPTV é o serviço (plano e credenciais); o firmware e o ecrã da box não são a própria PortugalIPTV. Na MAG o fluxo é por MAC e URL de portal — diferente das apps Android/iOS, onde o método habitual é Xtream Codes. Precisa de acesso válido (plano ou teste de 2 horas). Para orientação de dispositivos e players, use Aplicações (/apps); para outros aparelhos, o hub de instalação (/installation-guides). O suporte confirma ou envia a informação de portal necessária para o seu equipamento.",
+      "Este é o guia passo a passo para configurar IPTV numa box MAG ou STB com portal. A PortugalIPTV é o serviço (plano e credenciais); o firmware e o ecrã da box não são a própria PortugalIPTV. Na MAG o fluxo é por MAC e URL de portal — diferente das apps Android/iOS, onde o método habitual é Xtream Codes. Precisa de acesso válido (plano ou teste de 24 horas). Para orientação de dispositivos e players, use Aplicações (/apps); para outros aparelhos, o hub de instalação (/installation-guides). O suporte confirma ou envia a informação de portal necessária para o seu equipamento.",
     needs: [
       "Box MAG ou STB compatível com configuração por portal",
       "Comando da box e TV ligada por HDMI",
       "Ligação à Internet estável (cabo Ethernet costuma ser mais estável na sala; Wi‑Fi também pode servir)",
-      "Acesso válido: plano ativo ou teste de 2 horas pedido ao suporte",
+      "Acesso válido: plano ativo ou teste de 24 horas pedido ao suporte",
       "Endereço MAC (ou identificador do dispositivo) da box",
       "URL exacta de portal fornecida ou confirmada pelo suporte — não use links de fóruns",
     ],
     steps: [
       {
         title: "Preparar a MAG e a rede",
-        body: "Ligue a box à TV e à Internet. Prefira cabo Ethernet quando puder. Guarde à mão o contacto do suporte e confirme que tem acesso válido (plano ou teste de 2 horas) antes de alterar o portal.",
+        body: "Ligue a box à TV e à Internet. Prefira cabo Ethernet quando puder. Guarde à mão o contacto do suporte e confirme que tem acesso válido (plano ou teste de 24 horas) antes de alterar o portal.",
       },
       {
         title: "Localizar o MAC do dispositivo",
@@ -560,8 +560,8 @@ export const guides: Guide[] = [
         a: "Na MAG o fluxo habitual é portal + MAC. Xtream Codes é o método principal nas apps Android/iOS. M3U só se o suporte indicar e o equipamento o permitir — não use listas M3U grátis anónimas.",
       },
       {
-        q: "Existe teste de 2 horas e garantia de 7 dias?",
-        a: "Pode pedir um teste de 2 horas ao suporte antes de pagar, para validar a box e a rede. Após a compra, a garantia de 7 dias aplica-se nos termos da Política de Reembolso. Suporte 24/7 em português.",
+        q: "Existe teste de 24 horas e garantia de 7 dias?",
+        a: "Pode pedir um teste de 24 horas ao suporte antes de pagar, para validar a box e a rede. Após a compra, a garantia de 7 dias aplica-se nos termos da Política de Reembolso. Suporte 24/7 em português.",
       },
     ],
   },
@@ -574,11 +574,11 @@ export const guides: Guide[] = [
     seoDescription:
       "Instalar IPTV Windows Portugal no PC: player compatível de fonte oficial, Xtream Codes e verificação Live/VOD. Guia passo a passo PortugalIPTV.",
     intro:
-      "Este é o guia passo a passo de instalação IPTV no PC Windows. A PortugalIPTV é o serviço (plano e credenciais); o player é uma aplicação de terceiros — não é a própria PortugalIPTV. Instale um player compatível com Xtream a partir do site oficial do developer ou da Microsoft Store (quando disponível), por exemplo IPTV Smarters ou equivalente indicado pelo suporte. Precisa de acesso válido (plano ou teste de 2 horas) e das credenciais enviadas. Para escolher dispositivo e player, use Aplicações (/apps); para outros aparelhos, o hub de instalação (/installation-guides). Login e erros do player: /blog/iptv-smarters-pro-portugal.",
+      "Este é o guia passo a passo de instalação IPTV no PC Windows. A PortugalIPTV é o serviço (plano e credenciais); o player é uma aplicação de terceiros — não é a própria PortugalIPTV. Instale um player compatível com Xtream a partir do site oficial do developer ou da Microsoft Store (quando disponível), por exemplo IPTV Smarters ou equivalente indicado pelo suporte. Precisa de acesso válido (plano ou teste de 24 horas) e das credenciais enviadas. Para escolher dispositivo e player, use Aplicações (/apps); para outros aparelhos, o hub de instalação (/installation-guides). Login e erros do player: /blog/iptv-smarters-pro-portugal.",
     needs: [
       "PC com Windows compatível e acesso à Internet",
       "Ligação estável (Ethernet no PC de secretária ajuda; Wi‑Fi também pode servir)",
-      "Acesso válido: plano ativo ou teste de 2 horas pedido ao suporte",
+      "Acesso válido: plano ativo ou teste de 24 horas pedido ao suporte",
       "Credenciais PortugalIPTV (método habitual: URL do servidor, utilizador e palavra-passe — Xtream Codes)",
       "Player IPTV com login Xtream, descarregado de fonte oficial ou Microsoft Store quando listado",
       "Disponibilidade exacta do player pode variar — se não encontrar a app, veja /apps ou contacte o suporte",
@@ -671,8 +671,8 @@ export const guides: Guide[] = [
         a: "Sim, se o plano tiver ligações suficientes. Cada ecrã a reproduzir conta (planos 1, 2 ou 3). Compare em /precos.",
       },
       {
-        q: "Existe teste de 2 horas e garantia de 7 dias?",
-        a: "Pode pedir um teste de 2 horas ao suporte antes de pagar, para validar o PC e a rede. Após a compra, a garantia de 7 dias aplica-se nos termos da Política de Reembolso. Suporte 24/7 em português.",
+        q: "Existe teste de 24 horas e garantia de 7 dias?",
+        a: "Pode pedir um teste de 24 horas ao suporte antes de pagar, para validar o PC e a rede. Após a compra, a garantia de 7 dias aplica-se nos termos da Política de Reembolso. Suporte 24/7 em português.",
       },
     ],
   },

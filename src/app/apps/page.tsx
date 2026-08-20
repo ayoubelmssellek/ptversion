@@ -58,7 +58,7 @@ const pageFaqs = [
   },
   {
     q: "Existe teste gratuito?",
-    a: "Pode pedir um teste de 2 horas ao suporte antes de pagar, para validar dispositivo e rede. Após a compra, a garantia de 7 dias aplica-se conforme a Política de Reembolso.",
+    a: "Pode pedir um teste de 24 horas ao suporte antes de pagar, para validar dispositivo e rede. Após a compra, a garantia de 7 dias aplica-se conforme a Política de Reembolso.",
   },
   {
     q: "Quantas ligações posso usar?",
@@ -160,7 +160,7 @@ export default function AppsPage() {
         </Link>
       </div>
       <p className="mt-6 text-[13px] text-muted">
-        Teste de 2 horas sob pedido · garantia 7 dias · suporte 24/7
+        Teste de 24 horas sob pedido · garantia 7 dias · suporte 24/7
       </p>
 
       {/* 2. Serviço vs app vs dispositivo vs credenciais */}
@@ -526,7 +526,7 @@ export default function AppsPage() {
         </h2>
         <ol className="list-decimal space-y-3 pl-5">
           <li>
-            Opcional: peça o <strong className="text-white">teste de 2 horas</strong> ao suporte para validar dispositivo
+            Opcional: peça o <strong className="text-white">teste de 24 horas</strong> ao suporte para validar dispositivo
             e rede.
           </li>
           <li>
@@ -664,7 +664,7 @@ export default function AppsPage() {
       <section className="mt-16 border border-line bg-surface p-8 md:p-10">
         <h2 className="text-[24px] text-white">Pronto para configurar o seu dispositivo?</h2>
         <p className="mt-3 max-w-2xl text-[15px] text-slate">
-          Escolha o plano com as ligações certas, peça o teste de 2 horas se quiser validar a rede, e siga o guia do seu
+          Escolha o plano com as ligações certas, peça o teste de 24 horas se quiser validar a rede, e siga o guia do seu
           aparelho. Conta com garantia de 7 dias após a compra e suporte 24/7.
         </p>
         <div className="mt-6 flex flex-wrap gap-3">

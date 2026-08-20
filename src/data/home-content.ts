@@ -18,11 +18,11 @@ export const homeFaqs = [
   },
   {
     q: "Existe período de teste ou garantia?",
-    a: "Pode pedir um teste de 2 horas ao suporte antes de pagar, para validar dispositivos e rede. Após a compra, aplica-se a garantia de 7 dias nos termos da Política de Reembolso.",
+    a: "Pode pedir um teste de 24 horas ao suporte antes de pagar, para validar dispositivos e rede. Após a compra, aplica-se a garantia de 7 dias nos termos da Política de Reembolso.",
   },
   {
     q: "Como perceber se o serviço serve a minha casa?",
-    a: "Veja quantos ecrãs precisa em simultâneo (1, 2 ou 3 ligações), se quer desporto e canais PT no dia-a-dia, e se a sua rede aguenta HD/4K. Compare planos e, se quiser, peça o teste de 2 horas.",
+    a: "Veja quantos ecrãs precisa em simultâneo (1, 2 ou 3 ligações), se quer desporto e canais PT no dia-a-dia, e se a sua rede aguenta HD/4K. Compare planos e, se quiser, peça o teste de 24 horas.",
   },
   {
     q: "O que diferencia a PortugalIPTV?",
@@ -93,7 +93,7 @@ export const homeIncludedFeatures = [
   },
   {
     title: "Garantia de 7 dias",
-    body: "Após a compra, nos termos da Política de Reembolso — e teste de 2 horas sob pedido antes de pagar.",
+    body: "Após a compra, nos termos da Política de Reembolso — e teste de 24 horas sob pedido antes de pagar.",
   },
   {
     title: "Suporte 24/7",

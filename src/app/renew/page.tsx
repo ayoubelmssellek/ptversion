@@ -92,7 +92,7 @@ export default function RenewPage() {
           {
             href: "/refund-policy",
             label: "Política de reembolso",
-            description: "Teste 2h e garantia 7 dias.",
+            description: "Teste 24h e garantia 7 dias.",
           },
           {
             href: "/sobre-nos",

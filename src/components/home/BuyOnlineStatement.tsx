@@ -25,7 +25,7 @@ const pillars = [
 
 const trustPoints = [
   "Ativação após pagamento",
-  "Teste 2 horas sob pedido",
+  "Teste 24 horas sob pedido",
   "Garantia 7 dias",
   "Suporte 24/7",
 ];
@@ -56,7 +56,7 @@ export default function BuyOnlineStatement() {
               Um serviço claro para várias casas
             </h2>
             <p className="mt-6 max-w-xl text-[16px] leading-[1.5] text-slate md:text-[17px]">
-              Desporto em direto, canais PT e VOD no mesmo plano. Compare preços em Preços, peça o teste de 2 horas ao
+              Desporto em direto, canais PT e VOD no mesmo plano. Compare preços em Preços, peça o teste de 24 horas ao
               suporte se quiser validar a rede, e ative quando estiver pronto.
             </p>
             <div className="mt-8 flex flex-wrap gap-3">

@@ -153,7 +153,7 @@ export default function Footer() {
           <p>
             © {year} {site.name}
           </p>
-          <p>Ativação após pagamento · garantia 7 dias · teste 2 horas sob pedido</p>
+          <p>Ativação após pagamento · garantia 7 dias · teste 24 horas sob pedido</p>
         </div>
       </div>
     </footer>

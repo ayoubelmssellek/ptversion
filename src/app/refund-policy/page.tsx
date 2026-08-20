@@ -23,7 +23,7 @@ export default function RefundPolicyPage() {
         <p className="label">Legal</p>
         <h1 className="mt-4 text-[40px] tracking-[-1.2px] text-white md:text-[48px]">Política de Reembolso</h1>
         <p className="mt-6 text-[15px] leading-[1.6] text-slate">
-          A {site.name} recomenda um <strong className="text-white">teste gratuito de 2 horas</strong> (sob pedido ao
+          A {site.name} recomenda um <strong className="text-white">teste gratuito de 24 horas</strong> (sob pedido ao
           suporte) para avaliar compatibilidade antes de pagar. Após a compra, aplica-se uma{" "}
           <strong className="text-white">garantia de satisfação de 7 dias</strong> nos termos abaixo. Isto não é IPTV
           grátis ilimitado — o teste e a garantia existem para reduzir risco na primeira experiência.
@@ -34,7 +34,7 @@ export default function RefundPolicyPage() {
         <section>
           <h2 className="text-[20px] tracking-[-0.3px] text-white md:text-[22px]">Política de Reembolso</h2>
           <p className="mt-4 text-[15px] leading-[1.6] text-slate">
-            Pedidos de reembolso no âmbito da garantia de 7 dias são analisados caso a caso. Utilizar o teste de 2 horas
+            Pedidos de reembolso no âmbito da garantia de 7 dias são analisados caso a caso. Utilizar o teste de 24 horas
             antes de pagar continua a ser a melhor forma de validar dispositivos e rede. Após aprovação, o valor é
             devolvido ao método de pagamento original.
           </p>

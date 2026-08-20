@@ -27,7 +27,7 @@ function withRefundPolicyLink(answer: string) {
 export const metadata: Metadata = buildMetadata({
   title: "Perguntas frequentes IPTV Portugal — FAQ | PortugalIPTV",
   description:
-    "FAQ IPTV Portugal: instalação, dispositivos, planos (€25–€104), teste de 2 horas, garantia de 7 dias e suporte 24/7. Respostas da PortugalIPTV.",
+    "FAQ IPTV Portugal: instalação, dispositivos, planos (€25–€104), teste de 24 horas, garantia de 7 dias e suporte 24/7. Respostas da PortugalIPTV.",
   path: "/faq",
 });
 
@@ -82,10 +82,10 @@ const planos = [
   },
   {
     q: "Existe teste?",
-    a: "Sim. Pode pedir um teste de 2 horas ao suporte antes de pagar, para validar dispositivo e rede. Não é IPTV grátis ilimitado.",
+    a: "Sim. Pode pedir um teste de 24 horas ao suporte antes de pagar, para validar dispositivo e rede. Não é IPTV grátis ilimitado.",
   },
   {
-    q: "O teste de 2 horas é automático?",
+    q: "O teste de 24 horas é automático?",
     a: "Não — pede ao suporte (WhatsApp ou email). Serve para validar dispositivo e rede antes de pagar.",
   },
   {
@@ -204,7 +204,7 @@ export default function FaqPage() {
         Perguntas frequentes — IPTV Portugal
       </h1>
       <p className="mt-4 max-w-2xl text-[16px] leading-[1.55] text-slate">
-        Respostas curtas sobre o serviço PortugalIPTV: planos, teste de 2 horas, dispositivos, instalação e suporte.
+        Respostas curtas sobre o serviço PortugalIPTV: planos, teste de 24 horas, dispositivos, instalação e suporte.
         Para o catálogo use Canais; para comprar, Preços; para players e tutoriais, Aplicações e Guias de instalação.
       </p>
 

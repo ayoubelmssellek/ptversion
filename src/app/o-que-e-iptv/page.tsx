@@ -56,7 +56,7 @@ const pageFaqs = [
   },
   {
     q: "O teste grátis dura quanto tempo?",
-    a: "Pode pedir um teste de 2 horas ao suporte antes de pagar, para validar dispositivo e rede. Não é um período ilimitado «grátis».",
+    a: "Pode pedir um teste de 24 horas ao suporte antes de pagar, para validar dispositivo e rede. Não é um período ilimitado «grátis».",
   },
   {
     q: "Existe garantia?",
@@ -135,7 +135,7 @@ export default function OQueEIptvPage() {
         </Link>
       </div>
       <p className="mt-6 text-[13px] text-muted">
-        Teste de 2 horas sob pedido · suporte 24/7 · garantia 7 dias após compra
+        Teste de 24 horas sob pedido · suporte 24/7 · garantia 7 dias após compra
       </p>
 
       {/* 2. O que é IPTV */}
@@ -434,7 +434,7 @@ export default function OQueEIptvPage() {
           <Link href="/precos" className="text-white underline-offset-4 hover:underline">
             Preços
           </Link>
-          . Pode pedir o <strong className="text-white">teste de 2 horas</strong> ao suporte antes de pagar; após a
+          . Pode pedir o <strong className="text-white">teste de 24 horas</strong> ao suporte antes de pagar; após a
           compra, a <strong className="text-white">garantia de 7 dias</strong> aplica-se conforme a{" "}
           <Link href="/refund-policy" className="text-white underline-offset-4 hover:underline">
             Política de Reembolso
@@ -536,7 +536,7 @@ export default function OQueEIptvPage() {
         </h2>
         <p className="mt-4 max-w-2xl text-[15px] leading-[1.55] text-slate">
           Já percebeu o essencial sobre IPTV. Explore o catálogo, prepare o dispositivo e escolha o plano com 1, 2 ou 3
-          ligações. Pode pedir o teste de 2 horas ao suporte antes de pagar; após a compra, conta com a garantia de 7
+          ligações. Pode pedir o teste de 24 horas ao suporte antes de pagar; após a compra, conta com a garantia de 7
           dias.
         </p>
         <div className="mt-8 flex flex-wrap gap-3">
@@ -551,7 +551,7 @@ export default function OQueEIptvPage() {
           </Link>
         </div>
         <p className="mt-6 text-[13px] text-muted">
-          Teste 2 horas sob pedido · garantia 7 dias · suporte 24/7
+          Teste 24 horas sob pedido · garantia 7 dias · suporte 24/7
         </p>
       </section>
     </div>

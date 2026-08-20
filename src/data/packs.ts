@@ -70,7 +70,7 @@ export const packs: Record<PackSlug, PackDefinition> = {
       "Ligações: 1 stream em simultâneo",
       "Mesmo catálogo e funções do serviço (ver lista abaixo)",
       "Pagamento único do período — sem renovação automática surpresa",
-      "Teste de 2 horas sob pedido ao suporte antes de pagar",
+      "Teste de 24 horas sob pedido ao suporte antes de pagar",
       "Garantia de 7 dias conforme a Política de Reembolso",
     ],
     faqs: [
@@ -122,7 +122,7 @@ export const packs: Record<PackSlug, PackDefinition> = {
       "Melhor valor anual para uso individual (1 ecrã)",
       "Mesmo conjunto de funções do serviço (lista abaixo)",
       "Pagamento único — renove quando quiser em /renew",
-      "Teste 2h sob pedido · garantia 7 dias",
+      "Teste 24h sob pedido · garantia 7 dias",
     ],
     faqs: [
       {
@@ -173,7 +173,7 @@ export const packs: Record<PackSlug, PackDefinition> = {
       "Encaixe típico: sala + quarto / TV + tablet",
       "Mesmas funções do serviço que os outros packs pagos",
       "Pagamento único do ano",
-      "Teste 2h sob pedido · garantia 7 dias",
+      "Teste 24h sob pedido · garantia 7 dias",
     ],
     faqs: [
       {
@@ -224,7 +224,7 @@ export const packs: Record<PackSlug, PackDefinition> = {
       "Encaixe típico: várias salas / agregados maiores",
       "Mesmas funções do serviço (lista abaixo)",
       "Pagamento único do ano",
-      "Teste 2h sob pedido · garantia 7 dias",
+      "Teste 24h sob pedido · garantia 7 dias",
     ],
     faqs: [
       {
