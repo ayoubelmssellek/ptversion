@@ -13,5 +13,5 @@ export const metadata: Metadata = buildMetadata({
 });
 
 export default function PagamentoUsd3MesesPage() {
-  return <PagamentoUsdLanding plan={plan} />;
+  return <PagamentoUsdLanding slug="3-meses" />;
 }

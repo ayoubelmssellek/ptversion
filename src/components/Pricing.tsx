@@ -5,7 +5,7 @@ import { useState } from "react";
 import { planFeatures, plans } from "@/data/content";
 import { getFamilyPlanCompare, getFamilyPlanPrice } from "@/lib/plan-pricing";
 
-type Plan = (typeof plans.one)[number] | (typeof plans.two)[number];
+export type PricingPlan = (typeof plans.one)[number] | (typeof plans.two)[number];
 
 function checkoutHref(planId: string, connections: number) {
   return `/checkout?plan=${encodeURIComponent(planId)}&connections=${connections}`;
@@ -89,14 +89,21 @@ export default function Pricing({ features = planFeatures }: PricingProps) {
   );
 }
 
-function PlanCard({
+/** Same pricing card used on `/precos` — optional primary price symbol for USD payment routes. */
+export function PlanCard({
   plan,
   connections,
   features,
+  priceSymbol = "€",
+  showCompare = true,
 }: {
-  plan: Plan;
+  plan: PricingPlan;
   connections: number;
   features: string[];
+  /** Primary price symbol only. Defaults to €; USD routes pass `$`. */
+  priceSymbol?: "€" | "$";
+  /** Crossed-out offer price. Defaults on for EUR pages; USD routes pass `false`. */
+  showCompare?: boolean;
 }) {
   const featured = Boolean(plan.highlight || plan.popular);
 
@@ -118,8 +125,13 @@ function PlanCard({
         Para {connections} ligaç{connections > 1 ? "ões" : "ão"}
       </p>
       <div className="mt-6 flex items-baseline gap-2">
-        <span className="text-[40px] tracking-[-1px] text-white">€{plan.price}</span>
-        <span className="text-[14px] text-muted line-through">€{plan.compare}</span>
+        <span className="text-[40px] tracking-[-1px] text-white">
+          {priceSymbol}
+          {plan.price}
+        </span>
+        {showCompare ? (
+          <span className="text-[14px] text-muted line-through">€{plan.compare}</span>
+        ) : null}
       </div>
       <p className="mt-1 text-[12px] text-muted">IPTV preço · pagamento único</p>
       <ul className="mt-6 flex-1 space-y-2.5">
