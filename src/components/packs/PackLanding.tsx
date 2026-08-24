@@ -11,7 +11,6 @@ import {
   type PackSlug,
 } from "@/data/packs";
 import { site } from "@/data/content";
-import { formatUsdAtCheckout } from "@/data/plans";
 import { faqJsonLd, packProductJsonLd } from "@/lib/seo";
 import { getWhatsAppIntl } from "@/lib/whatsapp";
 
@@ -34,11 +33,10 @@ function withRefundPolicyLink(text: string) {
 export default function PackLanding({ slug }: { slug: PackSlug }) {
   const pack = getPack(slug);
   const price = pack.getPrice();
-  const usdPrice = pack.getUsdPrice();
   const compare = pack.getCompare();
   const checkout = checkoutHrefForPack(pack);
   const wa = `https://wa.me/${getWhatsAppIntl()}?text=${encodeURIComponent(
-    `Olá — quero o ${pack.name} (€${price}, ${formatUsdAtCheckout(usdPrice)}, ${pack.connections} ${
+    `Olá — quero o ${pack.name} (€${price}, ${pack.connections} ${
       pack.connections > 1 ? "ligações" : "ligação"
     }).`,
   )}`;
@@ -82,7 +80,6 @@ export default function PackLanding({ slug }: { slug: PackSlug }) {
           ) : null}
           <span className="text-[14px] text-muted">{pack.pricePeriodLabel}</span>
         </div>
-        <p className="mt-1 text-[14px] text-slate">{formatUsdAtCheckout(usdPrice)}</p>
         <p className="mt-2 text-[14px] text-slate">
           ≈ €{pack.monthlyApprox()}/mês · {pack.connections} ligaç
           {pack.connections > 1 ? "ões" : "ão"} · pagamento único
@@ -159,8 +156,7 @@ export default function PackLanding({ slug }: { slug: PackSlug }) {
                   <span className="text-[16px] text-white">{sib.name}</span>
                   <span className="mt-2 block text-[14px] text-muted">
                     €{sib.getPrice()}
-                    {sib.pricePeriodLabel} · {formatUsdAtCheckout(sib.getUsdPrice())} ·{" "}
-                    {sib.connections} ligaç
+                    {sib.pricePeriodLabel} · {sib.connections} ligaç
                     {sib.connections > 1 ? "ões" : "ão"}
                   </span>
                 </Link>
@@ -215,8 +211,7 @@ export default function PackLanding({ slug }: { slug: PackSlug }) {
             <h2 className="text-[24px] text-white md:text-[28px]">Pronto para o {pack.name}?</h2>
             <p className="mt-2 max-w-xl text-[14px] text-slate">
               €{price}
-              {pack.pricePeriodLabel} · {formatUsdAtCheckout(usdPrice)} · contacte {site.email} se
-              precisar de ajuda no checkout.
+              {pack.pricePeriodLabel} · contacte {site.email} se precisar de ajuda no checkout.
             </p>
           </div>
           <Link href={checkout} className="btn btn-solid shrink-0" aria-label={`Encomendar ${pack.name}`}>

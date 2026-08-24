@@ -1,13 +1,10 @@
-import { getPriceForPlan, getUsdPriceForPlan } from "@/lib/plan-pricing";
+import { getPriceForPlan } from "@/lib/plan-pricing";
 
 export type ResolvedPlan = {
   id: string;
   label: string;
   productName: string;
-  /** Official EUR price (source of truth). */
   price: number;
-  /** Fixed USD amount for USD/Contra checkout; null for legacy SKUs without mapping. */
-  usdPrice: number | null;
   connections: number;
 };
 
@@ -20,7 +17,6 @@ export function resolvePlan(planId?: string | null, connectionsParam?: string | 
       label: "1 Ano",
       productName: "Plano PortugalIPTV 1 Ano · 3 Ligações",
       price: getPriceForPlan("3conn", 3),
-      usdPrice: getUsdPriceForPlan("3conn", 3),
       connections: 3,
     };
   }
@@ -47,23 +43,12 @@ export function resolvePlan(planId?: string | null, connectionsParam?: string | 
     label,
     productName: `Plano PortugalIPTV ${label}`,
     price: getPriceForPlan(id, conn),
-    usdPrice: getUsdPriceForPlan(id, conn),
     connections: conn,
   };
 }
 
 export function formatMoney(amount: number) {
   return `€${Math.round(amount)}`;
-}
-
-/** Fixed USD checkout amount, e.g. `$50`. */
-export function formatUsd(amount: number) {
-  return `$${Math.round(amount)}`;
-}
-
-/** Secondary line shown under EUR: ≈ $50 USD at checkout */
-export function formatUsdAtCheckout(amount: number) {
-  return `≈ ${formatUsd(amount)} USD at checkout`;
 }
 
 export const checkoutBenefits = [

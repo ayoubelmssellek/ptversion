@@ -8,7 +8,10 @@ import WhatsAppFloat from "@/components/WhatsAppFloat";
 
 export default function AppChrome({ children }: { children: React.ReactNode }) {
   const pathname = usePathname();
-  const isCheckoutFlow = pathname.startsWith("/checkout") || pathname.startsWith("/thank-you");
+  const isCheckoutFlow =
+    pathname.startsWith("/checkout") ||
+    pathname.startsWith("/thank-you") ||
+    pathname.startsWith("/pagamento-usd");
 
   if (isCheckoutFlow) {
     return (

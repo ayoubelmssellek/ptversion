@@ -33,7 +33,6 @@ export async function POST(request: Request) {
       planLabel: plan.label,
       productName: plan.productName,
       price: plan.price,
-      usdPrice: plan.usdPrice,
       connections: plan.connections,
       email,
       name,

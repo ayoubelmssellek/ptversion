@@ -108,7 +108,7 @@ export const keywordPageMap: SeoPageMapping[] = [
 ];
 
 /** Paths that must stay out of sitemap / indexing. */
-export const neverIndexPaths = ["/checkout", "/thank-you", "/api"] as const;
+export const neverIndexPaths = ["/checkout", "/thank-you", "/pagamento-usd", "/api"] as const;
 
 /** Seasonal content owners (human refresh cadence). */
 export const seasonalRefreshOwners = [

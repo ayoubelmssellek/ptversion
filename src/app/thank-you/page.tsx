@@ -5,7 +5,7 @@ import { useSearchParams } from "next/navigation";
 import { Suspense, useMemo } from "react";
 import CheckoutHeader from "@/components/CheckoutHeader";
 import { site } from "@/data/content";
-import { formatMoney, formatUsdAtCheckout, resolvePlan } from "@/data/plans";
+import { formatMoney, resolvePlan } from "@/data/plans";
 import { getWhatsAppIntl } from "@/lib/whatsapp";
 
 function ThankYouContent() {
@@ -35,7 +35,6 @@ function ThankYouContent() {
     `• Plano: ${plan.productName}`,
     `• Ligações: ${plan.connections}`,
     `• Preço: ${formatMoney(plan.price)}`,
-    plan.usdPrice != null ? `• Checkout USD: ${formatUsdAtCheckout(plan.usdPrice)}` : null,
     name ? `• Nome: ${name}` : null,
     email ? `• Email: ${email}` : null,
     customerWhatsapp ? `• WhatsApp: ${customerWhatsapp}` : null,
@@ -44,17 +43,6 @@ function ThankYouContent() {
   ]
     .filter(Boolean)
     .join("\n");
-
-  const priceCell = (
-    <span className="text-right">
-      <span className="block">{formatMoney(plan.price)}</span>
-      {plan.usdPrice != null ? (
-        <span className="mt-0.5 block text-[12px] font-normal text-[#111]/55">
-          {formatUsdAtCheckout(plan.usdPrice)}
-        </span>
-      ) : null}
-    </span>
-  );
 
   return (
     <div className="min-h-screen bg-black">
@@ -134,15 +122,15 @@ function ThankYouContent() {
                 {plan.productName} × 1
                 <span className="mt-1 block text-[12px] text-[#111]/50">{connectionLabel}</span>
               </span>
-              {priceCell}
+              <span>{formatMoney(plan.price)}</span>
             </div>
             <div className="flex items-center justify-between gap-4 border-b border-black/10 px-4 py-3 text-[14px] text-[#111]">
               <span>Subtotal:</span>
-              {priceCell}
+              <span>{formatMoney(plan.price)}</span>
             </div>
             <div className="flex items-center justify-between gap-4 px-4 py-3 text-[14px] font-semibold text-[#111]">
               <span>Total:</span>
-              {priceCell}
+              <span>{formatMoney(plan.price)}</span>
             </div>
           </div>
         </div>

@@ -24,7 +24,7 @@ const CONTENT_UPDATED = "2026-08-10";
 
 /**
  * Explicit allowlist of indexable routes.
- * Excluded by design: /checkout, /thank-you, /api/*, 404, filtered/query URLs.
+ * Excluded by design: /checkout, /thank-you, /pagamento-usd/*, /api/*, 404, filtered/query URLs.
  */
 const STATIC_INDEXABLE: Omit<SitemapEntry, "lastModified">[] = [
   // Money / conversion
@@ -51,7 +51,7 @@ const STATIC_INDEXABLE: Omit<SitemapEntry, "lastModified">[] = [
   { path: "/dmca-policy", changeFrequency: "yearly", priority: 0.3 },
 ];
 
-const EXCLUDED_PREFIXES = ["/checkout", "/thank-you", "/api"];
+const EXCLUDED_PREFIXES = ["/checkout", "/thank-you", "/pagamento-usd", "/api"];
 
 function isExcluded(path: string): boolean {
   if (!path) return false;

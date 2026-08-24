@@ -5,12 +5,11 @@ import { getWhatsAppIntl } from "@/lib/whatsapp";
 
 function footerPackLabel(pack: (typeof packList)[number]): string {
   const price = pack.getPrice();
-  const usd = pack.getUsdPrice();
   const period =
     pack.slug === "trimestral"
       ? "/3 meses"
       : "/ano";
-  return `${pack.name} · €${price}${period} · ≈ $${usd} USD`;
+  return `${pack.name} · €${price}${period}`;
 }
 
 export default function Footer() {
