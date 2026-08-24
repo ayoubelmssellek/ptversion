@@ -281,6 +281,7 @@ export default function PrecosPage() {
           <ul className="mt-8 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
             {packList.map((pack) => {
               const price = pack.getPrice();
+              const usdPrice = pack.getUsdPrice();
               return (
                 <li key={pack.path}>
                   <Link
@@ -296,6 +297,7 @@ export default function PrecosPage() {
                       €{price}
                       <span className="ml-1 text-[13px] font-normal text-slate">{pack.pricePeriodLabel}</span>
                     </span>
+                    <span className="mt-1 block text-[13px] text-slate">≈ ${usdPrice} USD at checkout</span>
                   </Link>
                 </li>
               );

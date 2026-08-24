@@ -10,9 +10,10 @@ export function getWhatsAppIntl(): string {
 export function buildPlanWhatsAppUrl(options: {
   planLabel: string;
   price: number;
+  usdPrice?: number | null;
   connections: number;
 }): string {
-  const { planLabel, price, connections } = options;
+  const { planLabel, price, usdPrice, connections } = options;
   const connectionLabel =
     connections === 1 ? "1 ligação" : `${connections} ligações`;
   const message = [
@@ -22,9 +23,12 @@ export function buildPlanWhatsAppUrl(options: {
     `• Plano: ${planLabel}`,
     `• Ligações: ${connectionLabel}`,
     `• Preço: €${price}`,
+    usdPrice != null ? `• Checkout USD: ≈ $${Math.round(usdPrice)} USD at checkout` : null,
     ``,
     `Por favor, enviem-me os detalhes de pagamento e ativação.`,
-  ].join("\n");
+  ]
+    .filter(Boolean)
+    .join("\n");
 
   return `https://wa.me/${getWhatsAppIntl()}?text=${encodeURIComponent(message)}`;
 }
@@ -32,6 +36,7 @@ export function buildPlanWhatsAppUrl(options: {
 export function openPlanWhatsApp(options: {
   planLabel: string;
   price: number;
+  usdPrice?: number | null;
   connections: number;
 }): void {
   window.open(buildPlanWhatsAppUrl(options), "_blank", "noopener,noreferrer");

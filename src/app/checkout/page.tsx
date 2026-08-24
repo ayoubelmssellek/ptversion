@@ -5,7 +5,7 @@ import { useRouter, useSearchParams } from "next/navigation";
 import { FormEvent, Suspense, useMemo, useState } from "react";
 import { Check, CreditCard, Crosshair, Lock, ShieldCheck } from "lucide-react";
 import CheckoutHeader from "@/components/CheckoutHeader";
-import { checkoutBenefits, formatMoney, resolvePlan } from "@/data/plans";
+import { checkoutBenefits, formatMoney, formatUsdAtCheckout, resolvePlan } from "@/data/plans";
 
 function CheckoutForm() {
   const router = useRouter();
@@ -68,6 +68,17 @@ function CheckoutForm() {
 
   const connectionLabel =
     plan.connections === 1 ? "1 ligação" : `${plan.connections} ligações`;
+
+  const priceCell = (
+    <span className="text-right">
+      <span className="block">{formatMoney(plan.price)}</span>
+      {plan.usdPrice != null ? (
+        <span className="mt-0.5 block text-[12px] font-normal text-[#111]/55">
+          {formatUsdAtCheckout(plan.usdPrice)}
+        </span>
+      ) : null}
+    </span>
+  );
 
   return (
     <div className="min-h-screen bg-black">
@@ -136,15 +147,15 @@ function CheckoutForm() {
                   {plan.productName} x 1
                   <span className="mt-1 block text-[12px] text-[#111]/70">{connectionLabel}</span>
                 </span>
-                <span>{formatMoney(plan.price)}</span>
+                {priceCell}
               </div>
               <div className="grid grid-cols-[1fr_auto] gap-4 border-b border-black/10 px-5 py-3 text-[14px] text-[#111]">
                 <span>Subtotal</span>
-                <span>{formatMoney(plan.price)}</span>
+                {priceCell}
               </div>
               <div className="grid grid-cols-[1fr_auto] gap-4 px-5 py-4 text-[16px] font-semibold text-[#111]">
                 <span>Total</span>
-                <span>{formatMoney(plan.price)}</span>
+                {priceCell}
               </div>
             </div>
           </section>
@@ -171,8 +182,11 @@ function CheckoutForm() {
                 </span>
               </label>
               <p className="mt-4 text-[14px] leading-[1.45] text-[#111]/70">
-                Pague com segurança com qualquer cartão de crédito ou débito, Apple Pay ou Google Pay. Os dados da
-                conta são enviados por WhatsApp ou email após o pagamento.
+                Pague com segurança com qualquer cartão de crédito ou débito, Apple Pay ou Google Pay. O
+                pagamento no checkout é processado em USD
+                {plan.usdPrice != null ? ` (${formatUsdAtCheckout(plan.usdPrice)})` : ""}; o preço
+                oficial do plano é {formatMoney(plan.price)}. Os dados da conta são enviados por WhatsApp
+                ou email após o pagamento.
               </p>
             </div>
           </section>
@@ -185,7 +199,11 @@ function CheckoutForm() {
 
           <button type="submit" disabled={submitting} className="btn btn-solid w-full py-4 disabled:opacity-60">
             <Lock size={14} />
-            {submitting ? "A processar encomenda…" : `Finalizar encomenda ${formatMoney(plan.price)}`}
+            {submitting
+              ? "A processar encomenda…"
+              : `Finalizar encomenda ${formatMoney(plan.price)}${
+                  plan.usdPrice != null ? ` · ${formatUsdAtCheckout(plan.usdPrice)}` : ""
+                }`}
           </button>
           <p className="text-center text-[13px] text-muted">
             Pagamento seguro.{" "}

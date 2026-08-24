@@ -1,6 +1,7 @@
 import {
   getFamilyPlanCompare,
   getFamilyPlanPrice,
+  getFamilyPlanUsdPrice,
   getPlans,
 } from "@/lib/plan-pricing";
 import { planFeatures } from "@/data/content";
@@ -27,6 +28,8 @@ export type PackDefinition = {
   valuePoints: string[];
   faqs: { q: string; a: string }[];
   getPrice: () => number;
+  /** Fixed USD amount for USD/Contra checkout display. */
+  getUsdPrice: () => number;
   getCompare: () => number | null;
   monthlyApprox: () => string;
 };
@@ -92,6 +95,7 @@ export const packs: Record<PackSlug, PackDefinition> = {
       },
     ],
     getPrice: () => onePlan("3m").price,
+    getUsdPrice: () => onePlan("3m").usdPrice,
     getCompare: () => onePlan("3m").compare,
     monthlyApprox: () => {
       const p = onePlan("3m").price;
@@ -143,6 +147,7 @@ export const packs: Record<PackSlug, PackDefinition> = {
       },
     ],
     getPrice: () => onePlan("1y").price,
+    getUsdPrice: () => onePlan("1y").usdPrice,
     getCompare: () => onePlan("1y").compare,
     monthlyApprox: () => {
       const p = onePlan("1y").price;
@@ -194,6 +199,7 @@ export const packs: Record<PackSlug, PackDefinition> = {
       },
     ],
     getPrice: () => twoPlan("1y2").price,
+    getUsdPrice: () => twoPlan("1y2").usdPrice,
     getCompare: () => twoPlan("1y2").compare,
     monthlyApprox: () => {
       const p = twoPlan("1y2").price;
@@ -245,6 +251,7 @@ export const packs: Record<PackSlug, PackDefinition> = {
       },
     ],
     getPrice: () => getFamilyPlanPrice(),
+    getUsdPrice: () => getFamilyPlanUsdPrice(),
     getCompare: () => getFamilyPlanCompare(),
     monthlyApprox: () => {
       const p = getFamilyPlanPrice();

@@ -3,7 +3,12 @@
 import Link from "next/link";
 import { useState } from "react";
 import { planFeatures, plans } from "@/data/content";
-import { getFamilyPlanCompare, getFamilyPlanPrice } from "@/lib/plan-pricing";
+import { formatUsdAtCheckout } from "@/data/plans";
+import {
+  getFamilyPlanCompare,
+  getFamilyPlanPrice,
+  getFamilyPlanUsdPrice,
+} from "@/lib/plan-pricing";
 
 type Plan = (typeof plans.one)[number] | (typeof plans.two)[number];
 
@@ -20,6 +25,7 @@ export default function Pricing({ features = planFeatures }: PricingProps) {
   const [connections, setConnections] = useState<1 | 2>(1);
   const list = connections === 1 ? plans.one : plans.two;
   const familyPrice = getFamilyPlanPrice();
+  const familyUsd = getFamilyPlanUsdPrice();
   const familyCompare = getFamilyPlanCompare();
 
   return (
@@ -67,6 +73,7 @@ export default function Pricing({ features = planFeatures }: PricingProps) {
             <span className="text-[14px] text-muted line-through">€{familyCompare}</span>
             <span className="text-[12px] text-muted">/ ano</span>
           </div>
+          <p className="mt-1 text-[13px] text-slate">{formatUsdAtCheckout(familyUsd)}</p>
           <p className="mt-1 text-[12px] text-muted">IPTV preço · pagamento único</p>
           <ul className="mt-6 grid gap-2.5 sm:grid-cols-2">
             {features.map((f) => (
@@ -121,6 +128,7 @@ function PlanCard({
         <span className="text-[40px] tracking-[-1px] text-white">€{plan.price}</span>
         <span className="text-[14px] text-muted line-through">€{plan.compare}</span>
       </div>
+      <p className="mt-1 text-[13px] text-slate">{formatUsdAtCheckout(plan.usdPrice)}</p>
       <p className="mt-1 text-[12px] text-muted">IPTV preço · pagamento único</p>
       <ul className="mt-6 flex-1 space-y-2.5">
         {features.map((f) => (

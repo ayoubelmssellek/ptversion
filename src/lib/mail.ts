@@ -7,6 +7,8 @@ export type OrderPayload = {
   planLabel: string;
   productName: string;
   price: number;
+  /** Fixed USD checkout amount; omit/null for legacy SKUs without mapping. */
+  usdPrice?: number | null;
   connections: number;
   email: string;
   name: string;
@@ -14,9 +16,17 @@ export type OrderPayload = {
   country?: string;
 };
 
+function priceLines(order: OrderPayload) {
+  const eur = money(order.price);
+  if (order.usdPrice == null) return { eur, usdLine: null as string | null, combined: eur };
+  const usdLine = `≈ $${Math.round(order.usdPrice)} USD at checkout`;
+  return { eur, usdLine, combined: `${eur} (${usdLine})` };
+}
+
 function buildOrderWhatsAppUrl(order: OrderPayload) {
   const connectionLabel =
     order.connections === 1 ? "1 ligação" : `${order.connections} ligações`;
+  const { eur, usdLine } = priceLines(order);
   const message = [
     `Olá PortugalIPTV 👋`,
     ``,
@@ -24,7 +34,8 @@ function buildOrderWhatsAppUrl(order: OrderPayload) {
     `• Order: #${order.orderId}`,
     `• Plano: ${order.productName}`,
     `• Ligações: ${connectionLabel}`,
-    `• Preço: ${money(order.price)}`,
+    `• Preço: ${eur}`,
+    usdLine ? `• Checkout USD: ${usdLine}` : null,
     order.name ? `• Nome: ${order.name}` : null,
     order.email ? `• Email: ${order.email}` : null,
     ``,
@@ -72,6 +83,7 @@ function money(amount: number) {
 function customerHtml(order: OrderPayload) {
   const whatsappUrl = buildOrderWhatsAppUrl(order);
   const greetingName = escapeHtml(order.name || "cliente");
+  const { combined } = priceLines(order);
 
   return `
   <div style="font-family:Arial,sans-serif;line-height:1.5;color:#111;max-width:560px">
@@ -81,7 +93,7 @@ function customerHtml(order: OrderPayload) {
     <table style="width:100%;border-collapse:collapse;margin:16px 0">
       <tr><td style="padding:6px 0">Plano</td><td style="padding:6px 0;text-align:right"><strong>${escapeHtml(order.productName)}</strong></td></tr>
       <tr><td style="padding:6px 0">Ligações</td><td style="padding:6px 0;text-align:right">${order.connections}</td></tr>
-      <tr><td style="padding:6px 0">Total</td><td style="padding:6px 0;text-align:right"><strong>${money(order.price)}</strong></td></tr>
+      <tr><td style="padding:6px 0">Total</td><td style="padding:6px 0;text-align:right"><strong>${escapeHtml(combined)}</strong></td></tr>
     </table>
     <p><strong>Próximos passos</strong></p>
     <ol>
@@ -104,6 +116,7 @@ function customerHtml(order: OrderPayload) {
 }
 
 function adminHtml(order: OrderPayload) {
+  const { combined } = priceLines(order);
   return `
   <div style="font-family:Arial,sans-serif;line-height:1.5;color:#111;max-width:560px">
     <h1 style="font-size:22px;margin:0 0 12px">New order #${escapeHtml(order.orderId)}</h1>
@@ -115,9 +128,9 @@ function adminHtml(order: OrderPayload) {
       <tr><td style="padding:6px 0">Plan</td><td style="padding:6px 0;text-align:right">${escapeHtml(order.productName)}</td></tr>
       <tr><td style="padding:6px 0">Plan ID</td><td style="padding:6px 0;text-align:right">${escapeHtml(order.planId)}</td></tr>
       <tr><td style="padding:6px 0">Connections</td><td style="padding:6px 0;text-align:right">${order.connections}</td></tr>
-      <tr><td style="padding:6px 0">Total</td><td style="padding:6px 0;text-align:right"><strong>${money(order.price)}</strong></td></tr>
+      <tr><td style="padding:6px 0">Total</td><td style="padding:6px 0;text-align:right"><strong>${escapeHtml(combined)}</strong></td></tr>
     </table>
-    <p>Send the customer a payment link by WhatsApp or email.</p>
+    <p>Send the customer a payment link by WhatsApp or email. Match the USD checkout amount exactly when using USD/Contra.</p>
   </div>`;
 }
 
@@ -140,6 +153,7 @@ export async function sendOrderEmails(order: OrderPayload) {
   const notifyTo = requiredEnv("ORDER_NOTIFY_EMAIL");
 
   const whatsappUrl = buildOrderWhatsAppUrl(order);
+  const { combined } = priceLines(order);
 
   await transporter.sendMail({
     from,
@@ -150,7 +164,7 @@ export async function sendOrderEmails(order: OrderPayload) {
       `Obrigado pela sua encomenda #${order.orderId}.`,
       `Plano: ${order.productName}`,
       `Ligações: ${order.connections}`,
-      `Total: ${money(order.price)}`,
+      `Total: ${combined}`,
       ``,
       `Próximos passos:`,
       `1) Se tiver WhatsApp, contacte-nos pela página de agradecimento ou abra este link para o link de pagamento mais rápido:`,
@@ -166,7 +180,7 @@ export async function sendOrderEmails(order: OrderPayload) {
     from,
     to: notifyTo,
     replyTo: order.email,
-    subject: `[Order] #${order.orderId} — ${order.productName} — ${money(order.price)}`,
+    subject: `[Order] #${order.orderId} — ${order.productName} — ${combined}`,
     html: adminHtml(order),
     text: [
       `New order #${order.orderId}`,
@@ -176,7 +190,7 @@ export async function sendOrderEmails(order: OrderPayload) {
       `Country: ${order.country || "—"}`,
       `Plan: ${order.productName}`,
       `Connections: ${order.connections}`,
-      `Total: ${money(order.price)}`,
+      `Total: ${combined}`,
     ].join("\n"),
   });
 

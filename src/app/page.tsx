@@ -324,6 +324,7 @@ export default function HomePage() {
         <ul className="mt-10 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
           {packList.map((pack) => {
             const price = pack.getPrice();
+            const usdPrice = pack.getUsdPrice();
             return (
               <li key={pack.path}>
                 <Link
@@ -339,6 +340,7 @@ export default function HomePage() {
                     €{price}
                     <span className="ml-1 text-[13px] font-normal text-slate">{pack.pricePeriodLabel}</span>
                   </p>
+                  <p className="mt-1 text-[13px] text-slate">≈ ${usdPrice} USD at checkout</p>
                 </Link>
               </li>
             );
