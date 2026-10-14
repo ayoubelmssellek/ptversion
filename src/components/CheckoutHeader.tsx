@@ -3,12 +3,9 @@ import Link from "next/link";
 export default function CheckoutHeader({ step }: { step: 1 | 2 }) {
   return (
     <header className="border-b border-line bg-black">
-      <div className="mx-auto flex w-full max-w-6xl items-center justify-between gap-4 px-4 py-5 sm:px-6">
-        <Link href="/" className="text-[16px] font-semibold text-white">
+      <div className="mx-auto flex w-full max-w-5xl items-center justify-between gap-4 px-4 py-3.5 sm:px-6">
+        <Link href="/" className="text-[15px] font-semibold text-white">
           PortugalIPTV
-          <span className="mt-0.5 block text-[11px] font-normal uppercase tracking-[0.35px] text-slate">
-            Fornecedor premium
-          </span>
         </Link>
 
         <div className="flex items-center gap-3 text-[14px]">
@@ -20,7 +17,7 @@ export default function CheckoutHeader({ step }: { step: 1 | 2 }) {
             >
               1
             </span>
-            <span className="hidden sm:inline">Pagamento</span>
+            <span className="hidden sm:inline">Dados</span>
           </div>
           <span className="h-px w-10 bg-line" />
           <div className={`flex items-center gap-2 ${step === 2 ? "text-white" : "text-slate"}`}>
@@ -31,7 +28,7 @@ export default function CheckoutHeader({ step }: { step: 1 | 2 }) {
             >
               2
             </span>
-            <span className="hidden sm:inline">Pagamento</span>
+            <span className="hidden sm:inline">Pagar</span>
           </div>
         </div>
       </div>

@@ -51,6 +51,7 @@ export function formatMoney(amount: number) {
   return `€${Math.round(amount)}`;
 }
 
+/** Full inclusions for checkout summary (same product promise as pricing cards). */
 export const checkoutBenefits = [
   "Canais em direto (+45.000)",
   "Filmes e séries (VOD) (+200.000 filmes · +40.000 séries)",
@@ -67,3 +68,4 @@ export const checkoutBenefits = [
   "Canais adultos (opcional)",
   "Garantia de 7 dias",
 ];
+
