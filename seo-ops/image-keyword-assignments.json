@@ -567,17 +567,6 @@
       "status": "injected:jpeg"
     },
     {
-      "file": "images/parede-digital-de-ecrãs-de-streaming.webp",
-      "keywords": [
-        "iptv portugal",
-        "smart tv iptv",
-        "comprar iptv portugal",
-        "iptv portugues"
-      ],
-      "alt": "Parede de ecrãs de streaming — canais e IPTV Portugal",
-      "status": "injected:webp"
-    },
-    {
       "file": "images/iptv-portugal-familia-smart-tv-sala.jpeg",
       "keywords": [
         "iptv portugal",
@@ -609,16 +598,6 @@
         "iptv subscription"
       ],
       "alt": "Filmes IPTV Portugal",
-      "status": "injected:jpeg"
-    },
-    {
-      "file": "movies/iptv-barato-portugal-vod.jpg",
-      "keywords": [
-        "iptv barato portugal",
-        "vod iptv portugal",
-        "comprar iptv portugal"
-      ],
-      "alt": "IPTV barato Portugal VOD",
       "status": "injected:jpeg"
     },
     {

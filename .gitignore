@@ -53,18 +53,21 @@ next-env.d.ts
 *.swp
 *.swo
 
-# SEO ops — private GSC exports (keep README)
+# SEO ops — local GSC / Semrush lists only (NOT used by the Next.js build).
+# Still tracked: README.md, indexing-queue.md, image-keyword-*.md/json, audits.
+# Never ignore: /src, /public, /scripts, package.json, next.config.*, sitemap, robots.
 /seo-ops/*.csv
 /seo-ops/*.tsv
 /seo-ops/gsc-*
+/seo-ops/semrush*
 !/seo-ops/README.md
 
-# Local SEO tools & Semrush exports (do not commit)
+# Local SEO dumps at repo root only (leading / = root — does not touch src/)
 /keyword injector/
-/Semrush*.pdf
-/Semrush*.xlsx
+/Semrush*
+/semrush*
 /iptv_*_pt_*.xlsx
-/iptv_broad-match_pt_2026-10-13.xlsx
+/iptv_broad-match_pt_*.xlsx
 
 # Local scratch / OS
 *.local

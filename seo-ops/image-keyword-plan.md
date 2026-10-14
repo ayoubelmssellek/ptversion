@@ -13,12 +13,11 @@ Format: one **3–4 word phrase** per line (PT or how clients search).
 3. Set site **`alt`** (HTML — what Google uses)  
 4. Optionally run injector EXIF / rename for files we process in `keyword injector/`
 
-## Image inventory (~85 files under `src/assets/`)
+## Image inventory (~80 files under `src/assets/`)
 
 ### Priority A — SEO pages (blog covers, hero, brand)
 - `blogs/*` covers (~35)
 - `images/iptv-portugal-familia-smart-tv-sala.jpeg` (homepage hero)
-- `images/parede-digital-...` if used
 - `brand/*` logo
 
 ### Priority B — content blocks

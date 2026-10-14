@@ -2,7 +2,14 @@
 
 import Image from "next/image";
 import Link from "next/link";
-import { useCallback, useId, useMemo, useState, type KeyboardEvent } from "react";
+import {
+  useCallback,
+  useEffect,
+  useId,
+  useMemo,
+  useState,
+  type KeyboardEvent,
+} from "react";
 import type { SeoImage } from "@/data/media";
 
 type ChannelsShowcaseProps = {
@@ -49,6 +56,7 @@ const GUIDE_META: Record<string, GuideMeta> = {
 };
 
 const GUIDE_ORDER = ["RTP1", "SIC", "TVI", "Sport TV", "CNN Portugal", "Benfica TV"];
+const AUTO_MS = 3200;
 
 export default function ChannelsShowcase({ channels }: ChannelsShowcaseProps) {
   const listId = useId();
@@ -58,30 +66,43 @@ export default function ChannelsShowcase({ channels }: ChannelsShowcaseProps) {
     return GUIDE_ORDER.map((name) => byEntity.get(name)).filter((channel): channel is SeoImage => Boolean(channel));
   }, [channels]);
 
-  const defaultIndex = Math.max(
-    0,
-    guideChannels.findIndex((channel) => channel.entity === "Sport TV"),
-  );
-
-  const [activeIndex, setActiveIndex] = useState(defaultIndex);
+  // Start at 01 and auto-cycle through 06
+  const [activeIndex, setActiveIndex] = useState(0);
+  const [paused, setPaused] = useState(false);
   const active = guideChannels[activeIndex] ?? guideChannels[0];
   const meta = active ? GUIDE_META[active.entity] : undefined;
+  const count = guideChannels.length;
 
   const selectChannel = useCallback((index: number) => {
     setActiveIndex(index);
   }, []);
 
+  useEffect(() => {
+    if (count < 2 || paused) return;
+
+    const reduceMotion =
+      typeof window !== "undefined" &&
+      window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    if (reduceMotion) return;
+
+    const id = window.setInterval(() => {
+      setActiveIndex((current) => (current + 1) % count);
+    }, AUTO_MS);
+
+    return () => window.clearInterval(id);
+  }, [count, paused]);
+
   const onListKeyDown = useCallback(
     (event: KeyboardEvent<HTMLDivElement>) => {
-      if (!guideChannels.length) return;
+      if (!count) return;
 
       if (event.key === "ArrowDown" || event.key === "ArrowRight") {
         event.preventDefault();
-        setActiveIndex((current) => (current + 1) % guideChannels.length);
+        setActiveIndex((current) => (current + 1) % count);
       }
       if (event.key === "ArrowUp" || event.key === "ArrowLeft") {
         event.preventDefault();
-        setActiveIndex((current) => (current - 1 + guideChannels.length) % guideChannels.length);
+        setActiveIndex((current) => (current - 1 + count) % count);
       }
       if (event.key === "Home") {
         event.preventDefault();
@@ -89,10 +110,10 @@ export default function ChannelsShowcase({ channels }: ChannelsShowcaseProps) {
       }
       if (event.key === "End") {
         event.preventDefault();
-        setActiveIndex(guideChannels.length - 1);
+        setActiveIndex(count - 1);
       }
     },
-    [guideChannels.length],
+    [count],
   );
 
   if (!active) return null;
@@ -124,7 +145,17 @@ export default function ChannelsShowcase({ channels }: ChannelsShowcaseProps) {
           </div>
         </div>
 
-        <div className="grid lg:grid-cols-[minmax(200px,260px)_minmax(0,1fr)]">
+        <div
+          className="grid lg:grid-cols-[minmax(200px,260px)_minmax(0,1fr)]"
+          onMouseEnter={() => setPaused(true)}
+          onMouseLeave={() => setPaused(false)}
+          onFocusCapture={() => setPaused(true)}
+          onBlurCapture={(event) => {
+            if (!event.currentTarget.contains(event.relatedTarget as Node | null)) {
+              setPaused(false);
+            }
+          }}
+        >
           <div
             role="listbox"
             id={listId}
@@ -186,12 +217,12 @@ export default function ChannelsShowcase({ channels }: ChannelsShowcaseProps) {
                 alt={active.alt}
                 title={active.title}
                 fill
-                className="object-contain"
+                className="object-contain animate-rise"
                 sizes="144px"
-                priority={active.entity === "Sport TV"}
+                priority={activeIndex === 0}
               />
             </div>
-            <div className="min-w-0 flex-1">
+            <div key={active.entity} className="min-w-0 flex-1 animate-rise">
               <div className="flex flex-wrap items-center gap-2">
                 <h3 className="text-[22px] tracking-[-0.4px] text-white md:text-[26px]">{active.entity}</h3>
                 <span className="text-[11px] uppercase tracking-[0.06em] text-muted">
