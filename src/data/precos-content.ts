@@ -9,7 +9,7 @@ export const precosPlanFeatures = [
   "Qualidade até 4K / FHD / HD (conforme rede e catálogo)",
   "Guia TV (EPG)",
   "Smart TV, app, Fire Stick e box",
-  "Uptime 99,9% (compromisso de disponibilidade)",
+  "Disponibilidade 99,9% (compromisso de serviço)",
   "Xtream Codes (M3U / MAG quando indicado)",
   "Credenciais após confirmação do pagamento",
   "Suporte 24/7 (email e WhatsApp)",
@@ -27,7 +27,7 @@ export const precosIncludedFeatures = [
     body: "Biblioteca VOD sob pedido, além dos canais em direto, atualizada com o catálogo do serviço.",
   },
   {
-    title: "Uptime 99,9%",
+    title: "Disponibilidade 99,9%",
     body: "Compromisso de disponibilidade do serviço. A fluidez no ecrã depende também da sua rede em casa.",
   },
   {

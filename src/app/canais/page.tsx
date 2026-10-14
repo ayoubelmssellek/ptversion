@@ -80,7 +80,7 @@ export default function ChannelsPage() {
               o que é IPTV
             </Link>
             ; para escolher o leitor, veja as{" "}
-            <Link href="/apps" className="text-white underline decoration-white/30 underline-offset-2 hover:decoration-white">
+            <Link href="/aplicacoes" className="text-white underline decoration-white/30 underline-offset-2 hover:decoration-white">
               aplicações compatíveis
             </Link>
             .
@@ -179,10 +179,10 @@ export default function ChannelsPage() {
           </p>
         </div>
         <div className="mt-8 flex flex-wrap gap-3">
-          <Link href="/apps" className="btn btn-solid" aria-label="Ver aplicações compatíveis">
+          <Link href="/aplicacoes" className="btn btn-solid" aria-label="Ver aplicações compatíveis">
             Ver aplicações
           </Link>
-          <Link href="/installation-guides" className="btn btn-ghost" aria-label="Ver guias de instalação">
+          <Link href="/guias-instalacao" className="btn btn-ghost" aria-label="Ver guias de instalação">
             Guias de instalação
           </Link>
         </div>
@@ -211,7 +211,7 @@ export default function ChannelsPage() {
               description: "1, 2 ou 3 ligações — escolha o plano certo.",
             },
             {
-              href: "/apps",
+              href: "/aplicacoes",
               label: "Aplicações compatíveis",
               description: "Smart TV, Fire Stick, Android, iOS, MAG e PC.",
             },
@@ -221,12 +221,12 @@ export default function ChannelsPage() {
               description: "Como funciona o serviço e o player.",
             },
             {
-              href: "/installation-guides",
+              href: "/guias-instalacao",
               label: "Guias de instalação",
               description: "Configurar o player no seu dispositivo.",
             },
             {
-              href: "/faq",
+              href: "/perguntas-frequentes",
               label: "FAQ geral",
               description: "Instalação, buffering e suporte.",
             },

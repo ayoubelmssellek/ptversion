@@ -1,7 +1,7 @@
 import Link from "next/link";
 import Reveal from "@/components/channels/Reveal";
 
-const trustBadges = ["Teste 24 horas sob pedido", "Garantia 7 dias", "Suporte 24/7", "Checkout seguro"];
+const trustBadges = ["Teste 24 horas sob pedido", "Garantia 7 dias", "Suporte 24/7", "Pagamento seguro"];
 
 export default function ChannelsFinalCta() {
   return (
@@ -30,7 +30,7 @@ export default function ChannelsFinalCta() {
               <Link href="/precos" className="btn btn-solid" aria-label="Ver planos IPTV Portugal">
                 Ver planos
               </Link>
-              <Link href="/apps" className="btn btn-ghost" aria-label="Ver aplicações compatíveis">
+              <Link href="/aplicacoes" className="btn btn-ghost" aria-label="Ver aplicações compatíveis">
                 Ver aplicações
               </Link>
             </div>

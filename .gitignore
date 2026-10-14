@@ -59,6 +59,13 @@ next-env.d.ts
 /seo-ops/gsc-*
 !/seo-ops/README.md
 
+# Local SEO tools & Semrush exports (do not commit)
+/keyword injector/
+/Semrush*.pdf
+/Semrush*.xlsx
+/iptv_*_pt_*.xlsx
+/iptv_broad-match_pt_2026-10-13.xlsx
+
 # Local scratch / OS
 *.local
 .DS_Store

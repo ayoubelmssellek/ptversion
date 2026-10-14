@@ -24,6 +24,8 @@ export type PackDefinition = {
   pricePeriodLabel: string;
   intro: string;
   forWhom: string;
+  /** Extra H2 sections for SEO depth (title + body). */
+  depthSections?: { title: string; body: string }[];
   valuePoints: string[];
   faqs: { q: string; a: string }[];
   getPrice: () => number;
@@ -54,17 +56,27 @@ export const packs: Record<PackSlug, PackDefinition> = {
     connections: 1,
     name: "Pack Trimestral",
     shortName: "Trimestral",
-    seoTitle: "Pack Trimestral IPTV — 3 meses · 1 ligação",
+    seoTitle: "Pack Trimestral IPTV — 3 meses Portugal",
     seoDescription:
-      "Pack Trimestral PortugalIPTV: 3 meses, 1 ligação, pagamento único. Ideal para experimentar sem compromisso anual. Ativação e suporte em português.",
-    h1: "Pack Trimestral — 3 meses · 1 ligação",
-    eyebrow: "Compromisso curto · 1 ecrã",
+      "Pack Trimestral IPTV Portugal: 3 meses, 1 ligação, pagamento único. Experimente canais PT e desporto sem compromisso anual. Teste 24h e suporte em português.",
+    h1: "Pack Trimestral IPTV — 3 meses · 1 ligação",
+    eyebrow: "Pack Trimestral IPTV · compromisso curto",
     durationLabel: "3 meses",
     pricePeriodLabel: "/ 3 meses",
     intro:
-      "O Pack Trimestral é a opção de compromisso curto da PortugalIPTV: três meses de serviço com uma ligação em simultâneo. Serve para validar a rede, o player e o catálogo antes de avançar para um plano anual — sem inventar “promoções” nem preços de terceiros.",
+      "O Pack Trimestral IPTV da PortugalIPTV é a opção de compromisso curto: três meses de serviço com uma ligação em simultâneo. Serve para validar a rede, o player e o catálogo em Portugal antes de um plano anual — pagamento único, sem renovação automática surpresa.",
     forWhom:
       "Para quem quer um único ecrã principal (Smart TV ou Fire Stick na sala) e prefere pagar um trimestre em vez de um ano completo. Se mais tarde precisar de sala + quarto, compare o Pack Premium (2 ligações) ou a grelha completa em Preços.",
+    depthSections: [
+      {
+        title: "Porquê escolher o Pack Trimestral IPTV",
+        body: "É o encaixe certo quando ainda não quer um ano fechado: tempo suficiente para noites de desporto e rotina diária, com o mesmo catálogo dos outros planos pagos. Ideal depois do teste de 24 horas — ou em vez de um mensal se já sabe que vai usar o serviço durante a época.",
+      },
+      {
+        title: "Como encomendar e ativar",
+        body: "Compare o preço nesta página, peça o teste 24h no WhatsApp se ainda não validou a rede, ou avance para o checkout. Após o pagamento recebe as credenciais Xtream e segue o guia do seu dispositivo. Dúvidas gerais: FAQ IPTV Portugal; renovação futura em /renovar ou novo checkout.",
+      },
+    ],
     valuePoints: [
       "Duração: 3 meses — menor compromisso do que o anual",
       "Ligações: 1 stream em simultâneo",
@@ -74,6 +86,10 @@ export const packs: Record<PackSlug, PackDefinition> = {
       "Garantia de 7 dias conforme a Política de Reembolso",
     ],
     faqs: [
+      {
+        q: "O que é o Pack Trimestral IPTV?",
+        a: "É o plano PortugalIPTV de 3 meses com 1 ligação: canais em direto, desporto e VOD no mesmo serviço dos outros packs, com pagamento único do trimestre.",
+      },
       {
         q: "O que acontece no fim dos 3 meses?",
         a: "O acesso termina no fim do período pago. Pode renovar ou escolher outro plano (por exemplo o Pack Básico anual) quando quiser — não há cobrança automática escondida.",
@@ -89,6 +105,10 @@ export const packs: Record<PackSlug, PackDefinition> = {
       {
         q: "O conteúdo é diferente do pack anual?",
         a: "Não. A diferença deste pack é duração e número de ligações (aqui: 3 meses · 1 ligação). As funções do serviço são as da lista de inclusões, comum aos planos pagos.",
+      },
+      {
+        q: "Posso pedir teste antes do Pack Trimestral?",
+        a: "Sim. Peça o teste de 24 horas ao suporte (WhatsApp). Detalhe no artigo Teste IPTV Portugal — não é IPTV grátis ilimitado.",
       },
     ],
     getPrice: () => onePlan("3m").price,
@@ -121,7 +141,7 @@ export const packs: Record<PackSlug, PackDefinition> = {
       "Ligações: 1 stream em simultâneo",
       "Melhor valor anual para uso individual (1 ecrã)",
       "Mesmo conjunto de funções do serviço (lista abaixo)",
-      "Pagamento único — renove quando quiser em /renew",
+      "Pagamento único — renove quando quiser em /renovar",
       "Teste 24h sob pedido · garantia 7 dias",
     ],
     faqs: [
@@ -158,15 +178,25 @@ export const packs: Record<PackSlug, PackDefinition> = {
     shortName: "Premium",
     seoTitle: "Pack Premium IPTV — 1 ano · 2 ligações",
     seoDescription:
-      "Pack Premium PortugalIPTV: 1 ano com 2 ligações em simultâneo. Sala + quarto ou TV + tablet. Pagamento único e suporte em português.",
-    h1: "Pack Premium — 1 ano · 2 ligações",
-    eyebrow: "Anual · 2 ecrãs em simultâneo",
+      "Pack Premium IPTV Portugal: 1 ano com 2 ligações em simultâneo. Sala + quarto ou TV + tablet, pagamento único, teste 24h e suporte em português.",
+    h1: "Pack Premium IPTV — 1 ano · 2 ligações",
+    eyebrow: "Pack Premium IPTV · 2 ecrãs em simultâneo",
     durationLabel: "1 ano",
     pricePeriodLabel: "/ ano",
     intro:
-      "O Pack Premium cobre casas com dois hábitos de visionamento ao mesmo tempo — por exemplo sala e quarto, ou TV e tablet. São duas ligações simultâneas durante um ano. A qualidade até 4K depende do catálogo e da sua rede em qualquer plano; não vendemos um “tier só 4K” separado deste pack.",
+      "O Pack Premium IPTV da PortugalIPTV cobre casas com dois hábitos de visionamento ao mesmo tempo — sala e quarto, ou TV e tablet. São duas ligações simultâneas durante um ano, com o mesmo catálogo dos outros planos. A qualidade até 4K depende do conteúdo e da sua rede; não vendemos um “tier só 4K” separado.",
     forWhom:
       "Para casal ou dois ecrãs habituais que não querem que um stream “desligue” o outro. Se precisa de três streams (várias salas), veja o Pack Família. Se só usa um ecrã, o Pack Básico chega e custa menos.",
+    depthSections: [
+      {
+        title: "Porquê o Pack Premium IPTV (e não só “mais caro”)",
+        body: "A palavra Premium aqui significa duas ligações — não um catálogo secreto. Em Portugal, a frustração típica é o clássico na sala a cortar quando alguém abre o tablet. Este pack resolve esse pico de uso durante 12 meses, com pagamento único e suporte em português.",
+      },
+      {
+        title: "Como encomendar o Pack Premium",
+        body: "Confirme o preço nesta página, peça o teste de 24 horas se ainda não validou a casa, ou vá ao checkout. Depois da ativação, use os guias de instalação. Compare alternativas em Preços ou no Pack Família (3 ligações).",
+      },
+    ],
     valuePoints: [
       "Duração: 12 meses",
       "Ligações: 2 streams em simultâneo",
@@ -176,6 +206,10 @@ export const packs: Record<PackSlug, PackDefinition> = {
       "Teste 24h sob pedido · garantia 7 dias",
     ],
     faqs: [
+      {
+        q: "O que é o Pack Premium IPTV?",
+        a: "É o plano anual PortugalIPTV com 2 ligações em simultâneo: ideal para dois ecrãs ativos ao mesmo tempo, com o mesmo serviço (canais, desporto, VOD) dos outros packs.",
+      },
       {
         q: "O que conta como uma ligação?",
         a: "Cada reprodução ativa (canal em direto ou VOD) num dispositivo conta para o limite. Dois ecrãs a ver ao mesmo tempo = duas ligações.",
@@ -191,6 +225,10 @@ export const packs: Record<PackSlug, PackDefinition> = {
       {
         q: "Posso começar no Básico e mudar depois?",
         a: "Pode escolher outro plano no checkout quando precisar de mais ligações. Compare também a grelha completa em Preços (mensal, 6 meses, etc.).",
+      },
+      {
+        q: "Posso testar antes de comprar o Pack Premium?",
+        a: "Sim — teste de 24 horas sob pedido ao suporte. Guia completo no artigo Teste IPTV Portugal.",
       },
     ],
     getPrice: () => twoPlan("1y2").price,

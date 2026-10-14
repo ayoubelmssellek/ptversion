@@ -19,50 +19,39 @@ const GUIDE_META: Record<string, GuideMeta> = {
   RTP1: {
     number: "01",
     category: "Generalista",
-    blurb: "O canal público de referência — notícias, séries e entretenimento no seu IPTV português.",
-  },
-  RTP2: {
-    number: "02",
-    category: "Cultura",
-    blurb: "Documentários, cinema e cultura portuguesa em streaming IPTV estável.",
+    blurb: "Notícias e entretenimento PT no seu IPTV Portugal.",
   },
   SIC: {
-    number: "03",
+    number: "02",
     category: "Generalista",
-    blurb: "SIC no catálogo Canais IPTV — novelas, informação e o que as famílias em Portugal veem.",
+    blurb: "SIC no catálogo — novelas, informação e o dia-a-dia.",
   },
   TVI: {
-    number: "04",
+    number: "03",
     category: "Generalista",
-    blurb: "TVI em direto no IPTV português: entretenimento, reality e informação nacional.",
-  },
-  "CM TV": {
-    number: "05",
-    category: "Notícias",
-    blurb: "Informação 24h portuguesa — acompanhe o país no seu serviço IPTV.",
-  },
-  "CNN Portugal": {
-    number: "06",
-    category: "Notícias",
-    blurb: "CNN Portugal para análise e breaking news no mesmo IPTV PT.",
+    blurb: "TVI em direto: entretenimento e informação nacional.",
   },
   "Sport TV": {
-    number: "07",
+    number: "04",
     category: "Desporto",
-    blurb: "Sport TV IPTV para Liga Portugal, Champions e o desporto que importa em Portugal.",
+    blurb: "Sport TV IPTV para Liga Portugal e noites europeias.",
+  },
+  "CNN Portugal": {
+    number: "05",
+    category: "Notícias",
+    blurb: "CNN Portugal para análise e breaking news.",
   },
   "Benfica TV": {
-    number: "08",
+    number: "06",
     category: "Desporto",
-    blurb: "O canal oficial dos encarnados — disponível no seu catálogo IPTV português.",
+    blurb: "Canal do clube no catálogo IPTV português.",
   },
 };
 
-const GUIDE_ORDER = ["RTP1", "SIC", "TVI", "Sport TV", "CM TV", "CNN Portugal", "Benfica TV", "RTP2"];
+const GUIDE_ORDER = ["RTP1", "SIC", "TVI", "Sport TV", "CNN Portugal", "Benfica TV"];
 
 export default function ChannelsShowcase({ channels }: ChannelsShowcaseProps) {
   const listId = useId();
-  const panelId = useId();
 
   const guideChannels = useMemo(() => {
     const byEntity = new Map(channels.map((channel) => [channel.entity, channel]));
@@ -109,39 +98,33 @@ export default function ChannelsShowcase({ channels }: ChannelsShowcaseProps) {
   if (!active) return null;
 
   return (
-    <section className="border-y border-line bg-[#070707] py-16 md:py-24" aria-labelledby="channels-showcase-heading">
+    <section className="border-y border-line bg-[#070707] py-10 md:py-14" aria-labelledby="channels-showcase-heading">
       <div className="section-shell">
-        {/* App chrome header — product UI, not marketing hero */}
-        <div className="flex flex-col gap-6 border-b border-line pb-8 md:flex-row md:items-end md:justify-between">
+        <div className="flex flex-col gap-4 border-b border-line pb-5 md:flex-row md:items-end md:justify-between">
           <div className="max-w-2xl">
-            <div className="flex items-center gap-3">
-              <span className="inline-flex h-2 w-2 rounded-full bg-white" aria-hidden="true" />
-              <p className="label !normal-case tracking-[0.02em] text-mid">Catálogo · Guia em direto</p>
-            </div>
+            <p className="label">Canais IPTV Portugal</p>
             <h2
               id="channels-showcase-heading"
-              className="mt-4 text-[36px] tracking-[-1px] text-white md:text-[44px]"
+              className="mt-3 text-[28px] tracking-[-0.7px] text-white md:text-[36px]"
             >
               Canais IPTV e Sport TV
             </h2>
-            <p className="mt-4 text-[15px] leading-[1.55] text-slate md:text-[16px]">
-              Canais portugueses no centro do dia-a-dia — RTP, SIC, TVI, notícias e Sport TV — com opções internacionais
-              no mesmo catálogo. Explore a lista completa em Canais.
+            <p className="mt-2 max-w-xl text-[14px] leading-[1.45] text-slate md:text-[15px]">
+              RTP, SIC, TVI e Sport TV no mesmo catálogo — veja exemplos e abra a lista completa em Canais.
             </p>
           </div>
 
-          <div className="flex shrink-0 flex-wrap gap-3">
-            <Link href="/precos" className="btn btn-solid" aria-label="Comprar IPTV Online">
-              Comprar Agora
-            </Link>
+          <div className="flex shrink-0 flex-wrap gap-2">
             <Link href="/canais" className="btn btn-ghost" aria-label="Ver lista de canais IPTV Portugal">
               Lista de canais
+            </Link>
+            <Link href="/precos" className="btn btn-solid" aria-label="Ver preços IPTV Portugal">
+              Ver preços
             </Link>
           </div>
         </div>
 
-        {/* Interactive EPG surface */}
-        <div className="mt-0 grid lg:grid-cols-[minmax(240px,320px)_minmax(0,1fr)]">
+        <div className="grid lg:grid-cols-[minmax(200px,260px)_minmax(0,1fr)]">
           <div
             role="listbox"
             id={listId}
@@ -162,102 +145,65 @@ export default function ChannelsShowcase({ channels }: ChannelsShowcaseProps) {
                   id={`${listId}-option-${index}`}
                   aria-selected={isActive}
                   onClick={() => selectChannel(index)}
-                  className={`group flex w-full items-center gap-4 border-b border-line px-4 py-4 text-left transition-colors duration-200 md:px-5 ${
+                  className={`group flex w-full items-center gap-3 border-b border-line px-3 py-2.5 text-left transition-colors duration-200 md:px-4 ${
                     isActive
-                      ? "bg-white text-black"
-                      : "bg-transparent text-slate hover:bg-white/[0.04] hover:text-white"
+                      ? "bg-pt-red text-white"
+                      : "bg-transparent text-slate hover:bg-pt-green/10 hover:text-white"
                   }`}
                 >
                   <span
-                    className={`font-mono text-[12px] tracking-wider ${isActive ? "text-black/50" : "text-muted"}`}
+                    className={`font-mono text-[11px] tracking-wider ${isActive ? "text-white/60" : "text-muted"}`}
                   >
                     {channelMeta?.number ?? String(index + 1).padStart(2, "0")}
                   </span>
-                  <span className="relative h-7 w-12 shrink-0">
+                  <span className="relative h-6 w-10 shrink-0">
                     <Image
                       src={channel.src}
                       alt=""
                       title={channel.title}
                       fill
                       className="object-contain"
-                      sizes="48px"
+                      sizes="40px"
                       aria-hidden="true"
                     />
                   </span>
-                  <span className="min-w-0 flex-1">
-                    <span className={`block truncate text-[14px] font-medium ${isActive ? "text-black" : "text-inherit"}`}>
-                      {channel.entity}
-                    </span>
-                    <span className={`block text-[11px] ${isActive ? "text-black/55" : "text-muted"}`}>
-                      {channelMeta?.category ?? "Canal"}
-                    </span>
-                  </span>
+                  <span className="min-w-0 flex-1 truncate text-[13px] font-medium">{channel.entity}</span>
                 </button>
               );
             })}
           </div>
 
           <div
-            id={panelId}
             role="region"
             aria-live="polite"
             aria-labelledby={`${listId}-option-${activeIndex}`}
-            className="relative flex min-h-[320px] flex-col justify-between overflow-hidden bg-[#0c0c0c] p-8 md:min-h-[420px] md:p-12"
+            className="flex items-center gap-5 bg-deep px-5 py-5 md:gap-8 md:px-8 md:py-6"
           >
-            {/* Soft stage light — product, not purple glow */}
-            <div
-              className="pointer-events-none absolute inset-0"
-              aria-hidden="true"
-              style={{
-                background:
-                  "radial-gradient(ellipse 80% 60% at 70% 40%, rgba(255,255,255,0.06), transparent 60%)",
-              }}
-            />
-
-            <div className="relative flex items-start justify-between gap-4">
-              <div>
-                <p className="text-[11px] font-medium uppercase tracking-[0.2em] text-mid">A sintonizar</p>
-                <p className="mt-2 font-mono text-[13px] text-muted">
-                  CH {meta?.number ?? "—"} · {meta?.category ?? "Canal"}
-                </p>
-              </div>
-              <span className="inline-flex items-center gap-2 rounded border border-line bg-surface px-3 py-1.5 text-[11px] uppercase tracking-[0.08em] text-slate">
-                <span className="relative flex h-1.5 w-1.5">
-                  <span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-white opacity-40" />
-                  <span className="relative inline-flex h-1.5 w-1.5 rounded-full bg-white" />
+            <div className="relative h-16 w-28 shrink-0 md:h-20 md:w-36">
+              <Image
+                key={active.entity}
+                src={active.src}
+                alt={active.alt}
+                title={active.title}
+                fill
+                className="object-contain"
+                sizes="144px"
+                priority={active.entity === "Sport TV"}
+              />
+            </div>
+            <div className="min-w-0 flex-1">
+              <div className="flex flex-wrap items-center gap-2">
+                <h3 className="text-[22px] tracking-[-0.4px] text-white md:text-[26px]">{active.entity}</h3>
+                <span className="text-[11px] uppercase tracking-[0.06em] text-muted">
+                  {meta?.category ?? "Canal"} · ao ar
                 </span>
-                Ao ar
-              </span>
-            </div>
-
-            <div className="relative my-10 flex flex-1 flex-col items-start justify-center gap-8 md:flex-row md:items-center md:gap-14">
-              <div className="relative h-28 w-44 shrink-0 md:h-36 md:w-56">
-                <Image
-                  key={active.entity}
-                  src={active.src}
-                  alt={active.alt}
-                  title={active.title}
-                  fill
-                  className="object-contain transition-opacity duration-300"
-                  sizes="224px"
-                  priority={active.entity === "Sport TV"}
-                />
               </div>
-              <div className="max-w-md">
-                <h3 className="text-[32px] tracking-[-0.8px] text-white md:text-[40px]">{active.entity}</h3>
-                <p className="mt-4 text-[15px] leading-[1.5] text-slate">{meta?.blurb}</p>
-              </div>
-            </div>
-
-            <div className="relative flex flex-wrap items-center justify-between gap-3 border-t border-line pt-6">
-              <p className="text-[12px] text-muted">
-                Use ↑ ↓ para mudar de canal · {activeIndex + 1} / {guideChannels.length}
-              </p>
+              <p className="mt-2 text-[14px] leading-[1.45] text-slate">{meta?.blurb}</p>
               <Link
                 href="/canais"
-                className="text-[13px] text-white underline-offset-4 hover:underline focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white"
+                className="mt-3 inline-block text-[13px] text-white underline-offset-4 hover:underline"
               >
-                Abrir catálogo completo →
+                Catálogo completo →
               </Link>
             </div>
           </div>

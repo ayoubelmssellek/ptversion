@@ -11,7 +11,7 @@ export default function Breadcrumbs({ items }: { items: BreadcrumbItem[] }) {
   return (
     <>
       <JsonLd data={breadcrumbJsonLd(items)} />
-      <nav aria-label="Breadcrumb" className="mb-6">
+      <nav aria-label="Navegação estrutural" className="mb-6">
         <ol className="flex flex-wrap items-center gap-2 text-[13px] text-muted">
           {items.map((item, index) => {
             const isLast = index === items.length - 1;

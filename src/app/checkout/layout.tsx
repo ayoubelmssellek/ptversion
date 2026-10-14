@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 import { buildMetadata } from "@/lib/seo";
 
 export const metadata: Metadata = buildMetadata({
-  title: "Checkout",
+  title: "Pagamento",
   description: "Finalize a sua encomenda PortugalIPTV.",
   path: "/checkout",
   noIndex: true,

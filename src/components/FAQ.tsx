@@ -1,7 +1,40 @@
 "use client";
 
-import { useId, useState } from "react";
+import Link from "next/link";
+import { useId, useState, type ReactNode } from "react";
 import { faqs } from "@/data/content";
+
+const linkClass = "text-white underline-offset-4 hover:underline";
+
+/** Renders FAQ answer text with [label](/path) and [label](https://…) links. */
+function renderAnswer(text: string): ReactNode {
+  const parts: ReactNode[] = [];
+  const re = /\[([^\]]+)\]\((https?:\/\/[^)\s]+|\/[a-zA-Z0-9][a-zA-Z0-9\-\/#]*)\)/g;
+  let last = 0;
+  let match: RegExpExecArray | null;
+  let key = 0;
+  while ((match = re.exec(text)) !== null) {
+    if (match.index > last) parts.push(text.slice(last, match.index));
+    const label = match[1];
+    const href = match[2];
+    if (/^https?:\/\//i.test(href)) {
+      parts.push(
+        <a key={key++} href={href} target="_blank" rel="noopener noreferrer" className={linkClass}>
+          {label}
+        </a>,
+      );
+    } else {
+      parts.push(
+        <Link key={key++} href={href} className={linkClass}>
+          {label}
+        </Link>,
+      );
+    }
+    last = match.index + match[0].length;
+  }
+  if (last < text.length) parts.push(text.slice(last));
+  return parts.length ? parts : text;
+}
 
 /**
  * Accordion FAQ with answers always in the DOM (CSS-hidden when collapsed)
@@ -40,7 +73,9 @@ export default function FAQ({ items = faqs }: { items?: { q: string; a: string }
               aria-labelledby={buttonId}
               className={isOpen ? "block" : "hidden"}
             >
-              <p className="max-w-3xl pb-5 text-[14px] leading-[1.45] text-slate md:text-[16px]">{item.a}</p>
+              <p className="max-w-3xl pb-5 text-[14px] leading-[1.45] text-slate md:text-[16px]">
+                {renderAnswer(item.a)}
+              </p>
             </div>
           </div>
         );

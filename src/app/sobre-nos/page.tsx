@@ -80,11 +80,11 @@ export default function SobreNosPage() {
             Canais
           </Link>
           ; a instalação, em{" "}
-          <Link href="/apps" className="text-white underline-offset-4 hover:underline">
+          <Link href="/aplicacoes" className="text-white underline-offset-4 hover:underline">
             Aplicações
           </Link>{" "}
           e nos{" "}
-          <Link href="/installation-guides" className="text-white underline-offset-4 hover:underline">
+          <Link href="/guias-instalacao" className="text-white underline-offset-4 hover:underline">
             guias por dispositivo
           </Link>
           .
@@ -110,7 +110,7 @@ export default function SobreNosPage() {
             { t: "+45.000", d: "Canais em direto" },
             { t: "+200.000", d: "Filmes em VOD" },
             { t: "+40.000", d: "Séries em VOD" },
-            { t: "99,9%", d: "Uptime" },
+            { t: "99,9%", d: "Disponibilidade" },
             { t: "24/7", d: "Suporte" },
             { t: "1 · 2 · 3", d: "Ligações por plano" },
           ].map((item) => (
@@ -166,7 +166,7 @@ export default function SobreNosPage() {
             dispositivo e a sua ligação à Internet o permitem.
           </li>
           <li>
-            <strong className="text-white">EPG e Catch-up</strong> — guia de programação e funcionalidades de recuperação
+            <strong className="text-white">EPG e Catch-up</strong> — guia de programação e recuperação de programas
             quando fazem parte do serviço e do player.
           </li>
           <li>
@@ -208,11 +208,11 @@ export default function SobreNosPage() {
             Depois do pagamento, recebe credenciais e segue o guia do seu aparelho. A maioria dos problemas surge no
             primeiro login (URL, palavra-passe, tipo de conta no player) — é aí que o suporte e os tutoriais fazem a
             diferença. Comece pelo hub de{" "}
-            <Link href="/apps" className="text-white underline-offset-4 hover:underline">
+            <Link href="/aplicacoes" className="text-white underline-offset-4 hover:underline">
               aplicações
             </Link>{" "}
             ou pelo{" "}
-            <Link href="/installation-guides" className="text-white underline-offset-4 hover:underline">
+            <Link href="/guias-instalacao" className="text-white underline-offset-4 hover:underline">
               índice de instalação
             </Link>
             .
@@ -231,7 +231,7 @@ export default function SobreNosPage() {
           <p className="mt-2">
             Procuramos uma experiência estável para uso diário e picos de audiência (uptime de 99,9%). Mesmo assim, a
             qualidade no seu sofá depende também do Wi‑Fi, do router e do bitrate do canal. Em{" "}
-            <Link href="/faq" className="text-white underline-offset-4 hover:underline">
+            <Link href="/perguntas-frequentes" className="text-white underline-offset-4 hover:underline">
               perguntas frequentes
             </Link>{" "}
             e no blog encontrará checklists quando o ecrã trava.
@@ -322,15 +322,15 @@ export default function SobreNosPage() {
         <p>
           Depois da compra, aplica-se a <strong className="text-white">garantia de satisfação de 7 dias</strong> nos
           termos da{" "}
-          <Link href="/refund-policy" className="text-white underline-offset-4 hover:underline">
+          <Link href="/politica-de-reembolso" className="text-white underline-offset-4 hover:underline">
             Política de Reembolso
           </Link>
           . Leia também os{" "}
-          <Link href="/terms" className="text-white underline-offset-4 hover:underline">
+          <Link href="/termos" className="text-white underline-offset-4 hover:underline">
             Termos de Serviço
           </Link>{" "}
           e a{" "}
-          <Link href="/privacy-policy" className="text-white underline-offset-4 hover:underline">
+          <Link href="/politica-de-privacidade" className="text-white underline-offset-4 hover:underline">
             Política de Privacidade
           </Link>
           .
@@ -420,12 +420,12 @@ export default function SobreNosPage() {
             description: "Catálogo PT, Sport TV e categorias.",
           },
           {
-            href: "/apps",
+            href: "/aplicacoes",
             label: "Aplicações e dispositivos",
             description: "Players e visão geral de instalação.",
           },
           {
-            href: "/faq",
+            href: "/perguntas-frequentes",
             label: "Perguntas frequentes",
             description: "Instalação, pagamento, teste e suporte.",
           },
@@ -435,7 +435,7 @@ export default function SobreNosPage() {
             description: "Como funciona a tecnologia e os requisitos.",
           },
           {
-            href: "/renew",
+            href: "/renovar",
             label: "Renovar assinatura",
             description: "Já é cliente? Prolongue o acesso.",
           },

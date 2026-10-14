@@ -23,7 +23,7 @@ function slugsFrom(file, arrayName) {
   return out;
 }
 
-const NEVER = ["/checkout", "/thank-you", "/api"];
+const NEVER = ["/checkout", "/obrigado", "/pagamento-usd", "/api"];
 const STATIC = [
   "/",
   "/precos",
@@ -32,20 +32,25 @@ const STATIC = [
   "/pack-premium",
   "/pack-familia",
   "/canais",
-  "/apps",
+  "/aplicacoes",
   "/o-que-e-iptv",
-  "/faq",
+  "/perguntas-frequentes",
+  "/iptv-portugal-whatsapp",
+  "/revendedores",
+  "/conversor-m3u-xtream",
+  "/verificador-conta-iptv",
+  "/atualizar-lista-m3u",
   "/sobre-nos",
-  "/renew",
-  "/installation-guides",
+  "/renovar",
+  "/guias-instalacao",
   "/blog",
-  "/privacy-policy",
-  "/terms",
-  "/refund-policy",
-  "/dmca-policy",
+  "/politica-de-privacidade",
+  "/termos",
+  "/politica-de-reembolso",
+  "/politica-dmca",
 ];
 
-const guides = slugsFrom("src/data/guides.ts", "guides").map((s) => `/installation-guides/${s}`);
+const guides = slugsFrom("src/data/guides.ts", "guides").map((s) => `/guias-instalacao/${s}`);
 const posts = slugsFrom("src/data/blog.ts", "posts").map((s) => `/blog/${s}`);
 
 const all = [...STATIC, ...guides, ...posts];

@@ -1,4 +1,3 @@
-import Image from "next/image";
 import Link from "next/link";
 import type { Metadata } from "next";
 import Breadcrumbs from "@/components/Breadcrumbs";
@@ -16,7 +15,6 @@ import {
 } from "@/data/precos-content";
 import { getFamilyPlanPrice } from "@/lib/plan-pricing";
 import { buildMetadata, faqJsonLd, productOffersJsonLd, serviceJsonLd } from "@/lib/seo";
-import subscriptionsHero from "@/assets/images/parede-digital-de-ecrãs-de-streaming.webp";
 
 export const metadata: Metadata = buildMetadata({
   title: "Comprar IPTV Portugal — planos e preços",
@@ -48,41 +46,27 @@ export default function PrecosPage() {
       />
 
       {/* 1. Hero */}
-      <section className="relative isolate min-h-[70svh] overflow-hidden md:min-h-[80svh]">
-        <Image
-          src={subscriptionsHero}
-          alt="Parede digital de ecrãs de streaming — canais, filmes e broadcasts"
-          title="Parede digital de ecrãs de streaming"
-          fill
-          priority
-          quality={65}
-          className="object-cover"
-          sizes="100vw"
-        />
-        <div className="absolute inset-0 bg-gradient-to-t from-black via-black/60 to-black/35" />
-
-        <div className="section-shell relative flex min-h-[70svh] flex-col justify-end pb-14 pt-24 md:min-h-[80svh] md:pb-20 md:pt-28">
-          <Breadcrumbs items={breadcrumbItems} />
-          <p className="animate-rise mt-6 label text-white/70">Assinatura · preços · ligações</p>
-          <h1 className="animate-rise-delay-1 mt-4 max-w-3xl text-[40px] tracking-[-1.2px] text-white md:text-[48px] lg:text-[56px]">
-            Comprar IPTV Portugal
-          </h1>
-          <p className="animate-rise-delay-2 mt-5 max-w-2xl text-[16px] leading-[1.5] text-slate md:text-[18px]">
-            Compare planos por duração e número de ligações (1, 2 ou 3). Packs em destaque a €25, €45, €89 e €104 —
-            pagamento único, ativação após confirmação do pagamento e suporte 24/7 em português.
-          </p>
-          <div className="animate-rise-delay-2 mt-8 flex flex-wrap gap-3">
-            <a href="#planos" className="btn btn-solid" aria-label="Ver planos IPTV Portugal">
-              Ver planos e preços
-            </a>
-            <Link href="/canais" className="btn btn-ghost" aria-label="Ver canais IPTV Portugal">
-              Ver canais PT
-            </Link>
-          </div>
-          <p className="mt-6 text-[13px] text-muted">
-            Teste 24 horas sob pedido · garantia 7 dias · uptime 99,9% (compromisso de disponibilidade)
-          </p>
+      <section className="section-shell pb-10 pt-24 md:pb-12 md:pt-28">
+        <Breadcrumbs items={breadcrumbItems} />
+        <p className="animate-rise mt-6 label text-white/70">Assinatura · preços · ligações</p>
+        <h1 className="animate-rise-delay-1 mt-4 max-w-3xl text-[40px] tracking-[-1.2px] text-white md:text-[48px] lg:text-[56px]">
+          Comprar IPTV Portugal
+        </h1>
+        <p className="animate-rise-delay-2 mt-5 max-w-2xl text-[16px] leading-[1.5] text-slate md:text-[18px]">
+          Compare planos por duração e número de ligações (1, 2 ou 3). Packs em destaque a €25, €45, €89 e €104 —
+          pagamento único, ativação após confirmação do pagamento e suporte 24/7 em português.
+        </p>
+        <div className="animate-rise-delay-2 mt-8 flex flex-wrap gap-3">
+          <a href="#planos" className="btn btn-solid" aria-label="Ver planos IPTV Portugal">
+            Ver planos e preços
+          </a>
+          <Link href="/canais" className="btn btn-ghost" aria-label="Ver canais IPTV Portugal">
+            Ver canais PT
+          </Link>
         </div>
+        <p className="mt-6 text-[13px] text-muted">
+          Teste 24 horas sob pedido · garantia 7 dias · uptime 99,9% (compromisso de disponibilidade)
+        </p>
       </section>
 
       <div className="section-shell py-16 md:py-24">
@@ -157,13 +141,13 @@ export default function PrecosPage() {
             <Link href="/blog/teste-iptv-portugal" className="text-slate hover:text-white">
               Como funciona o teste IPTV →
             </Link>
-            <Link href="/renew" className="text-slate hover:text-white">
+            <Link href="/renovar" className="text-slate hover:text-white">
               Renovar assinatura →
             </Link>
-            <Link href="/apps" className="text-slate hover:text-white">
+            <Link href="/aplicacoes" className="text-slate hover:text-white">
               Ver aplicações compatíveis →
             </Link>
-            <Link href="/faq" className="text-slate hover:text-white">
+            <Link href="/perguntas-frequentes" className="text-slate hover:text-white">
               FAQ — preços e suporte →
             </Link>
             <Link href="/sobre-nos" className="text-slate hover:text-white">
@@ -198,15 +182,15 @@ export default function PrecosPage() {
           </ol>
           <p className="mt-4">
             Guias por dispositivo:{" "}
-            <Link href="/apps" className="text-white underline-offset-4 hover:underline">
+            <Link href="/aplicacoes" className="text-white underline-offset-4 hover:underline">
               aplicações
             </Link>{" "}
             e{" "}
-            <Link href="/installation-guides" className="text-white underline-offset-4 hover:underline">
+            <Link href="/guias-instalacao" className="text-white underline-offset-4 hover:underline">
               instalação passo a passo
             </Link>
             . Já é cliente e só quer prolongar? Use{" "}
-            <Link href="/renew" className="text-white underline-offset-4 hover:underline">
+            <Link href="/renovar" className="text-white underline-offset-4 hover:underline">
               Renovar
             </Link>
             .
@@ -252,7 +236,7 @@ export default function PrecosPage() {
               <h3 className="text-[18px] text-white">Garantia de 7 dias</h3>
               <p className="mt-3 text-[14px] leading-[1.5] text-slate">
                 Depois da compra, a garantia de 7 dias aplica-se conforme a nossa{" "}
-                <Link href="/refund-policy" className="text-white underline-offset-4 hover:underline">
+                <Link href="/politica-de-reembolso" className="text-white underline-offset-4 hover:underline">
                   Política de Reembolso
                 </Link>
                 . Assim reduz o risco se algo não correr como esperado nos primeiros dias.
@@ -311,7 +295,7 @@ export default function PrecosPage() {
           <FAQ items={precosFaqs} />
           <p className="mt-8 text-[14px] text-slate">
             Mais respostas no{" "}
-            <Link href="/faq" className="text-white underline-offset-4 hover:underline">
+            <Link href="/perguntas-frequentes" className="text-white underline-offset-4 hover:underline">
               FAQ completo
             </Link>
             .
@@ -343,7 +327,7 @@ export default function PrecosPage() {
               description: "Confirme o catálogo.",
             },
             {
-              href: "/apps",
+              href: "/aplicacoes",
               label: "Aplicações IPTV",
               description: "Dispositivos e instalação.",
             },

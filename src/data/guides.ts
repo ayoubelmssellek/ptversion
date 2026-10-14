@@ -20,16 +20,16 @@ export const guides: Guide[] = [
       "Como instalar IPTV Android Portugal com Xtream Codes: telemóvel, tablet, Android TV e Google TV. Passo a passo em português.",
     seoTitle: "IPTV Android Portugal — Como instalar (telemóvel e TV)",
     seoDescription:
-      "Instalar IPTV Android Portugal: Play Store, Xtream Codes no telemóvel, tablet ou Android TV. Guia passo a passo PortugalIPTV — erros no blog de troubleshooting.",
+      "Instalar IPTV Android Portugal: Play Store, Xtream Codes no telemóvel, tablet ou Android TV. Guia passo a passo PortugalIPTV — erros no blog de diagnóstico.",
     intro:
-      "Este é o guia passo a passo de instalação IPTV Android Portugal: telemóvel, tablet, Android TV e Google TV. A PortugalIPTV é o serviço (plano e credenciais); a app é um player de terceiros. Precisa de acesso válido (plano ou teste de 24 horas) e das credenciais enviadas. Para escolher dispositivo e player, use Aplicações (/apps); para outros aparelhos, o hub de instalação. Se o login já falha (Invalid details, sem streams ou buffering), use o artigo de troubleshooting /blog/iptv-android-portugal-como-instalar — este HowTo não duplica esse diagnóstico.",
+      "Este é o guia passo a passo de instalação IPTV Android Portugal: telemóvel, tablet, Android TV e Google TV. A PortugalIPTV é o serviço (plano e credenciais); a app é um player de terceiros. Precisa de acesso válido (plano ou teste de 24 horas) e das credenciais enviadas. Para escolher dispositivo e player, use Aplicações (/aplicacoes); para outros aparelhos, o hub de instalação. Se o login já falha (Invalid details, sem streams ou buffering), use o artigo de diagnóstico /blog/iptv-android-portugal-como-instalar — este guia não duplica esse diagnóstico.",
     needs: [
       "Dispositivo Android compatível (telemóvel, tablet, Android TV ou Google TV)",
       "Ligação à Internet estável no dispositivo (Wi‑Fi ou dados; na sala, Wi‑Fi forte ou cabo via adaptador ajuda)",
       "Conta Google / Play Store quando a loja estiver disponível no aparelho",
       "Acesso válido: plano ativo ou teste de 24 horas pedido ao suporte",
       "Credenciais PortugalIPTV (método habitual: URL do servidor, utilizador e palavra-passe — Xtream Codes)",
-      "Disponibilidade exacta do player na loja pode variar com modelo e região — se a app não aparecer, veja /apps ou peça ajuda ao suporte",
+      "Disponibilidade exacta do player na loja pode variar com modelo e região — se a app não aparecer, veja /aplicacoes ou peça ajuda ao suporte",
     ],
     steps: [
       {
@@ -38,7 +38,7 @@ export const guides: Guide[] = [
       },
       {
         title: "Instalar um player compatível na Play Store",
-        body: "Abra a Google Play Store e procure um player com login Xtream (por exemplo IPTV Smarters ou equivalente). Em Android TV / Google TV use o teclado no ecrã. Prefira a loja oficial — evite APKs de sites desconhecidos. A disponibilidade da app pode variar; orientação de players em /apps.",
+        body: "Abra a Google Play Store e procure um player com login Xtream (por exemplo IPTV Smarters ou equivalente). Em Android TV / Google TV use o teclado no ecrã. Prefira a loja oficial — evite APKs de sites desconhecidos. A disponibilidade da app pode variar; orientação de players em /aplicacoes.",
       },
       {
         title: "Abrir o player",
@@ -73,21 +73,21 @@ export const guides: Guide[] = [
         heading: "Telemóvel, tablet e Android TV — a mesma lógica",
         paragraphs: [
           "No telemóvel e no tablet o fluxo é por toque; em Android TV / Google TV usa o comando e o teclado no ecrã. A interface do player muda, mas o método importante é o mesmo: instalar um player compatível e entrar com Xtream Codes.",
-          "Não precisa de repetir um HowTo diferente por formato — só adaptar a navegação. Se tiver duas pessoas a ver ao mesmo tempo, precisa de um plano com duas ligações. Compare em /precos.",
+          "Não precisa de repetir um guia diferente por formato — só adaptar a navegação. Se tiver duas pessoas a ver ao mesmo tempo, precisa de um plano com duas ligações. Compare em /precos.",
         ],
       },
       {
         heading: "Xtream Codes vs M3U no Android",
         paragraphs: [
           "Na PortugalIPTV o método principal é Xtream Codes (URL do servidor, utilizador e palavra-passe). M3U só quando o suporte indicar e fornecer a lista — não use ficheiros ou links M3U anónimos da Internet.",
-          "Orientação de players e métodos de login: /apps. Não partilhe credenciais em grupos públicos; cada ligação é para uso conforme o plano.",
+          "Orientação de players e métodos de login: /aplicacoes. Não partilhe credenciais em grupos públicos; cada ligação é para uso conforme o plano.",
         ],
       },
       {
         heading: "Problemas comuns no Android",
         paragraphs: [
           "Invalid details / login recusado: confirme Xtream (não M3U por engano) e copie os dados de novo. Sem streams: plano inativo, teste expirado ou ligações esgotadas. Buffering: teste outro canal e a rede antes de reinstalar o player.",
-          "Diagnóstico Android (erros, não instalação): /blog/iptv-android-portugal-como-instalar. Login Smarters: /blog/iptv-smarters-pro-portugal. Buffering geral: /blog/iptv-nao-funciona-buffering-portugal. Objeções gerais: /faq.",
+          "Diagnóstico Android (erros, não instalação): /blog/iptv-android-portugal-como-instalar. Login Smarters: /blog/iptv-smarters-pro-portugal. Buffering geral: /blog/iptv-nao-funciona-buffering-portugal. Objeções gerais: /perguntas-frequentes.",
         ],
       },
     ],
@@ -98,7 +98,7 @@ export const guides: Guide[] = [
       },
       {
         q: "Funciona em Android TV ou Google TV?",
-        a: "Sim. O login Xtream é o mesmo; muda sobretudo a navegação com o comando. Se a loja da TV for limitada, veja alternativas em Aplicações (/apps) ou um Fire Stick / box na HDMI.",
+        a: "Sim. O login Xtream é o mesmo; muda sobretudo a navegação com o comando. Se a loja da TV for limitada, veja alternativas em Aplicações (/aplicacoes) ou um Fire Stick / box na HDMI.",
       },
       {
         q: "Preciso de instalar uma aplicação?",
@@ -127,14 +127,14 @@ export const guides: Guide[] = [
     seoDescription:
       "Instalar IPTV Smart TV Portugal: Samsung, LG ou Android TV, loja oficial, Xtream Codes e verificação Live/VOD. Guia passo a passo PortugalIPTV.",
     intro:
-      "Este é o guia passo a passo de instalação IPTV numa Smart TV (Samsung, LG, Android TV / Google TV). A PortugalIPTV é o serviço (plano e credenciais); a app é um player de terceiros — não é a própria PortugalIPTV. Precisa de acesso válido (plano ou teste de 24 horas) e das credenciais enviadas. Para escolher dispositivo e player, use Aplicações (/apps); para outros aparelhos, o hub de instalação. Login e erros do player: /blog/iptv-smarters-pro-portugal.",
+      "Este é o guia passo a passo de instalação IPTV numa Smart TV (Samsung, LG, Android TV / Google TV). A PortugalIPTV é o serviço (plano e credenciais); a app é um player de terceiros — não é a própria PortugalIPTV. Precisa de acesso válido (plano ou teste de 24 horas) e das credenciais enviadas. Para escolher dispositivo e player, use Aplicações (/aplicacoes); para outros aparelhos, o hub de instalação. Login e erros do player: /blog/iptv-smarters-pro-portugal.",
     needs: [
       "Smart TV com loja de aplicações (Samsung, LG, Android TV ou Google TV)",
       "Ligação à Internet estável (Wi‑Fi forte na sala ou cabo Ethernet ajuda)",
       "Acesso válido: plano ativo ou teste de 24 horas pedido ao suporte",
       "Credenciais PortugalIPTV (método habitual: URL do servidor, utilizador e palavra-passe — Xtream Codes)",
       "Comando da TV para navegar na loja e no player",
-      "Disponibilidade exacta do player na loja pode variar com modelo e região — se a app não aparecer, veja /apps, Fire Stick ou contacte o suporte",
+      "Disponibilidade exacta do player na loja pode variar com modelo e região — se a app não aparecer, veja /aplicacoes, Fire Stick ou contacte o suporte",
     ],
     steps: [
       {
@@ -147,7 +147,7 @@ export const guides: Guide[] = [
       },
       {
         title: "Procurar e instalar um player compatível",
-        body: "Pesquise um player com login Xtream (por exemplo IPTV Smarters ou equivalente disponível na sua loja). Instale apenas da loja oficial. A disponibilidade pode variar; orientação em /apps. Se a app não listar, contacte o suporte antes de qualquer instalação fora da loja.",
+        body: "Pesquise um player com login Xtream (por exemplo IPTV Smarters ou equivalente disponível na sua loja). Instale apenas da loja oficial. A disponibilidade pode variar; orientação em /aplicacoes. Se a app não listar, contacte o suporte antes de qualquer instalação fora da loja.",
       },
       {
         title: "Abrir o player e escolher Xtream Codes",
@@ -178,13 +178,13 @@ export const guides: Guide[] = [
         heading: "Samsung, LG e Android TV — a mesma lógica, lojas diferentes",
         paragraphs: [
           "Samsung (Tizen) e LG (webOS) usam as lojas próprias; Android TV / Google TV usam tipicamente a Play Store. Em todos os casos: instalar um player compatível na loja oficial e entrar com Xtream Codes.",
-          "Não repetimos um HowTo completo por marca — adapte a navegação do comando. Se a TV for Android TV / Google TV e preferir o detalhe Play Store, use também /installation-guides/android.",
+          "Não repetimos um guia completo por marca — adapte a navegação do comando. Se a TV for Android TV / Google TV e preferir o detalhe Play Store, use também /guias-instalacao/android.",
         ],
       },
       {
         heading: "Se a aplicação não aparecer na loja da TV",
         paragraphs: [
-          "A disponibilidade do player varia com modelo, região e actualizações da loja. Contacte o suporte antes de instalar qualquer APK. Alternativas estáveis na HDMI: Fire Stick (/installation-guides/firestick) ou box Android (/installation-guides/android).",
+          "A disponibilidade do player varia com modelo, região e actualizações da loja. Contacte o suporte antes de instalar qualquer APK. Alternativas estáveis na HDMI: Fire Stick (/guias-instalacao/firestick) ou box Android (/guias-instalacao/android).",
           "Este guia não fornece códigos de instalação, URLs de APK nem hubs de download.",
         ],
       },
@@ -192,21 +192,21 @@ export const guides: Guide[] = [
         heading: "Xtream Codes vs M3U na Smart TV",
         paragraphs: [
           "Na PortugalIPTV o método principal é Xtream Codes (URL do servidor, utilizador e palavra-passe). M3U só quando o suporte indicar e fornecer a lista — não use ficheiros ou links M3U anónimos da Internet.",
-          "Orientação de players e métodos de login: /apps.",
+          "Orientação de players e métodos de login: /aplicacoes.",
         ],
       },
       {
         heading: "Problemas comuns na Smart TV",
         paragraphs: [
           "Invalid details / login recusado: confirme Xtream (não M3U por engano) e copie os dados de novo. Sem streams: plano inativo, teste expirado ou ligações esgotadas. Buffering: teste outro canal e a rede antes de reinstalar o player. App em falta na loja: suporte ou alternativa HDMI.",
-          "Login Smarters: /blog/iptv-smarters-pro-portugal. Buffering: /blog/iptv-nao-funciona-buffering-portugal. Objeções gerais: /faq.",
+          "Login Smarters: /blog/iptv-smarters-pro-portugal. Buffering: /blog/iptv-nao-funciona-buffering-portugal. Objeções gerais: /perguntas-frequentes.",
         ],
       },
     ],
     faqs: [
       {
         q: "Que aplicações posso usar numa Smart TV?",
-        a: "Depende da loja do seu modelo (Samsung, LG ou Android TV / Google TV). Procure um player com login Xtream disponível na loja oficial — por exemplo IPTV Smarters ou equivalente. São apps de terceiros; orientação em /apps.",
+        a: "Depende da loja do seu modelo (Samsung, LG ou Android TV / Google TV). Procure um player com login Xtream disponível na loja oficial — por exemplo IPTV Smarters ou equivalente. São apps de terceiros; orientação em /aplicacoes.",
       },
       {
         q: "Posso configurar com Xtream Codes?",
@@ -218,7 +218,7 @@ export const guides: Guide[] = [
       },
       {
         q: "Posso usar M3U?",
-        a: "Só quando o suporte indicar explicitamente e fornecer a lista. Não use listas M3U grátis anónimas. Orientação em /apps.",
+        a: "Só quando o suporte indicar explicitamente e fornecer a lista. Não use listas M3U grátis anónimas. Orientação em /aplicacoes.",
       },
       {
         q: "Existe teste de 24 horas e garantia de 7 dias?",
@@ -226,7 +226,7 @@ export const guides: Guide[] = [
       },
       {
         q: "PortugalIPTV é a mesma coisa que a app na Smart TV?",
-        a: "Não. A PortugalIPTV é o serviço/subscrição. A app é um player de terceiros usado para aceder ao catálogo. Escolha de players em /apps.",
+        a: "Não. A PortugalIPTV é o serviço/subscrição. A app é um player de terceiros usado para aceder ao catálogo. Escolha de players em /aplicacoes.",
       },
     ],
   },
@@ -239,7 +239,7 @@ export const guides: Guide[] = [
     seoDescription:
       "Instalar IPTV Fire Stick Portugal: Amazon Appstore, Xtream Codes e verificação Live/VOD. Guia passo a passo PortugalIPTV — erros de login no blog Smarters.",
     intro:
-      "Este é o guia passo a passo de instalação IPTV no Fire Stick / Fire TV. A PortugalIPTV é o serviço (plano e credenciais); a app é um player de terceiros — não é a própria PortugalIPTV. Para escolher dispositivo e player, use Aplicações (/apps); para outros aparelhos, o hub de instalação. Campos Xtream e erros (Invalid details, etc.): /blog/iptv-smarters-pro-portugal. Comparar players: /blog/top-apps-for-firestick-2026 — este HowTo não duplica esses artigos.",
+      "Este é o guia passo a passo de instalação IPTV no Fire Stick / Fire TV. A PortugalIPTV é o serviço (plano e credenciais); a app é um player de terceiros — não é a própria PortugalIPTV. Para escolher dispositivo e player, use Aplicações (/aplicacoes); para outros aparelhos, o hub de instalação. Campos Xtream e erros (Invalid details, etc.): /blog/iptv-smarters-pro-portugal. Comparar players: /blog/melhor-app-iptv-portugal — este guia não duplica esses artigos.",
     needs: [
       "Fire Stick ou dispositivo Fire TV compatível, ligado à TV e à Internet",
       "Conta Amazon no dispositivo (quando necessário para a Appstore)",
@@ -259,7 +259,7 @@ export const guides: Guide[] = [
       },
       {
         title: "Procurar e instalar um player compatível",
-        body: "Pesquise um player com login Xtream (por exemplo IPTV Smarters ou equivalente disponível na Appstore). Instale a partir da loja oficial. A disponibilidade da app pode variar; orientação de players em /apps. Comparar opções: /blog/top-apps-for-firestick-2026.",
+        body: "Pesquise um player com login Xtream (por exemplo IPTV Smarters ou equivalente disponível na Appstore). Instale a partir da loja oficial. A disponibilidade da app pode variar; orientação de players em /aplicacoes. Comparar opções: /blog/melhor-app-iptv-portugal.",
       },
       {
         title: "Abrir o player e escolher Xtream Codes",
@@ -297,13 +297,13 @@ export const guides: Guide[] = [
         heading: "Xtream Codes vs M3U no Fire Stick",
         paragraphs: [
           "Na PortugalIPTV o método principal é Xtream Codes (URL do servidor, utilizador e palavra-passe). M3U só quando o suporte indicar e fornecer a lista — não use ficheiros ou links M3U anónimos da Internet.",
-          "Orientação de players e métodos de login: /apps. Não partilhe credenciais em grupos públicos; cada ligação é para uso conforme o plano.",
+          "Orientação de players e métodos de login: /aplicacoes. Não partilhe credenciais em grupos públicos; cada ligação é para uso conforme o plano.",
         ],
       },
       {
         heading: "Fire Stick vs Android box / Android TV",
         paragraphs: [
-          "O Fire Stick / Fire TV segue o ecossistema Amazon (Appstore). Boxes Android TV ou Google TV com Play Store usam outro fluxo — siga /installation-guides/android em vez de repetir este HowTo.",
+          "O Fire Stick / Fire TV segue o ecossistema Amazon (Appstore). Boxes Android TV ou Google TV com Play Store usam outro fluxo — siga /guias-instalacao/android em vez de repetir este guia.",
           "O login Xtream é o mesmo conceito; muda a loja e a navegação. Escolha o guia do dispositivo que já tem.",
         ],
       },
@@ -311,7 +311,7 @@ export const guides: Guide[] = [
         heading: "Problemas comuns no Fire Stick",
         paragraphs: [
           "Invalid details / login recusado: confirme Xtream (não M3U por engano) e copie os dados de novo. Sem streams: plano inativo, teste expirado ou ligações esgotadas. Buffering: teste outro canal e a rede antes de reinstalar o player.",
-          "Login e erros do player: /blog/iptv-smarters-pro-portugal. Comparar apps: /blog/top-apps-for-firestick-2026. Buffering geral: /blog/iptv-nao-funciona-buffering-portugal. Objeções gerais: /faq.",
+          "Login e erros do player: /blog/iptv-smarters-pro-portugal. Comparar apps: /blog/melhor-app-iptv-portugal. Buffering geral: /blog/iptv-nao-funciona-buffering-portugal. Objeções gerais: /perguntas-frequentes.",
         ],
       },
     ],
@@ -330,7 +330,7 @@ export const guides: Guide[] = [
       },
       {
         q: "Posso usar M3U?",
-        a: "Só quando o suporte indicar explicitamente e fornecer a lista. Não use listas M3U grátis anónimas. Orientação em /apps.",
+        a: "Só quando o suporte indicar explicitamente e fornecer a lista. Não use listas M3U grátis anónimas. Orientação em /aplicacoes.",
       },
       {
         q: "Existe teste de 24 horas e garantia de 7 dias?",
@@ -338,7 +338,7 @@ export const guides: Guide[] = [
       },
       {
         q: "PortugalIPTV é a mesma coisa que a app no Fire Stick?",
-        a: "Não. A PortugalIPTV é o serviço/subscrição. A app é um player de terceiros usado para aceder ao catálogo. Escolha de players em /apps.",
+        a: "Não. A PortugalIPTV é o serviço/subscrição. A app é um player de terceiros usado para aceder ao catálogo. Escolha de players em /aplicacoes.",
       },
     ],
   },
@@ -351,14 +351,14 @@ export const guides: Guide[] = [
     seoDescription:
       "Instalar IPTV iPhone Portugal e iPad: App Store, player compatível, Xtream Codes e verificação Live/VOD. Guia passo a passo PortugalIPTV.",
     intro:
-      "Este é o guia passo a passo de instalação IPTV no iPhone e no iPad. A PortugalIPTV é o serviço (plano e credenciais); a app é um player de terceiros — não é a própria PortugalIPTV. Procure um player compatível com Xtream na App Store, por exemplo IPTV Smarters ou outra opção disponível na sua região. Precisa de acesso válido (plano ou teste de 24 horas) e das credenciais enviadas. Para escolher dispositivo e player, use Aplicações (/apps); para outros aparelhos, o hub de instalação (/installation-guides). Login e erros do player: /blog/iptv-smarters-pro-portugal. Hábitos e rede em iOS: /blog/setup-streaming-on-iphone-ipad.",
+      "Este é o guia passo a passo de instalação IPTV no iPhone e no iPad. A PortugalIPTV é o serviço (plano e credenciais); a app é um player de terceiros — não é a própria PortugalIPTV. Procure um player compatível com Xtream na App Store, por exemplo IPTV Smarters ou outra opção disponível na sua região. Precisa de acesso válido (plano ou teste de 24 horas) e das credenciais enviadas. Para escolher dispositivo e player, use Aplicações (/aplicacoes); para outros aparelhos, o hub de instalação (/guias-instalacao). Login e erros do player: /blog/iptv-smarters-pro-portugal. Hábitos e rede em iOS: /blog/iptv-portugal-iphone-ipad.",
     needs: [
       "iPhone ou iPad com acesso à App Store",
       "Apple ID ativo para instalar aplicações",
       "Ligação à Internet estável (Wi‑Fi preferível; dados móveis funcionam, mas consomem mais em HD)",
       "Acesso válido: plano ativo ou teste de 24 horas pedido ao suporte",
       "Credenciais PortugalIPTV (método habitual: URL do servidor, utilizador e palavra-passe — Xtream Codes)",
-      "Disponibilidade exacta do player na App Store pode variar com região e actualizações — se a app não aparecer, veja /apps ou contacte o suporte",
+      "Disponibilidade exacta do player na App Store pode variar com região e actualizações — se a app não aparecer, veja /aplicacoes ou contacte o suporte",
     ],
     steps: [
       {
@@ -371,7 +371,7 @@ export const guides: Guide[] = [
       },
       {
         title: "Instalar e abrir o player",
-        body: "Instale um player compatível (por exemplo IPTV Smarters ou equivalente disponível na sua região) e abra-o. Se o iOS pedir permissões de rede local, aceite para carregar streams. A disponibilidade pode variar; orientação em /apps.",
+        body: "Instale um player compatível (por exemplo IPTV Smarters ou equivalente disponível na sua região) e abra-o. Se o iOS pedir permissões de rede local, aceite para carregar streams. A disponibilidade pode variar; orientação em /aplicacoes.",
       },
       {
         title: "Escolher Xtream Codes",
@@ -401,46 +401,46 @@ export const guides: Guide[] = [
       {
         heading: "iPhone e iPad — a mesma lógica",
         paragraphs: [
-          "No iPhone e no iPad o caminho é o mesmo: App Store, player compatível e login Xtream Codes. No iPad, o ecrã maior facilita EPG, favoritos e VOD — não precisa de um HowTo diferente.",
-          "Hábitos de rede e uso no dia-a-dia: /blog/setup-streaming-on-iphone-ipad. Se precisar de dois ecrãs em simultâneo, veja planos com 1, 2 ou 3 ligações em /precos.",
+          "No iPhone e no iPad o caminho é o mesmo: App Store, player compatível e login Xtream Codes. No iPad, o ecrã maior facilita EPG, favoritos e VOD — não precisa de um guia diferente.",
+          "Hábitos de rede e uso no dia-a-dia: /blog/iptv-portugal-iphone-ipad. Se precisar de dois ecrãs em simultâneo, veja planos com 1, 2 ou 3 ligações em /precos.",
         ],
       },
       {
         heading: "App Store e disponibilidade do player",
         paragraphs: [
           "A App Store é o caminho recomendado. Os nomes e a disponibilidade das apps podem mudar com a região e com actualizações da Apple. Se o player que procura não aparecer, escolha outro compatível com Xtream ou contacte o suporte.",
-          "Orientação de players: /apps. Este guia não recomenda jailbreak nem instalações fora da App Store.",
+          "Orientação de players: /aplicacoes. Este guia não recomenda jailbreak nem instalações fora da App Store.",
         ],
       },
       {
         heading: "Xtream Codes vs M3U no iPhone e iPad",
         paragraphs: [
           "Na PortugalIPTV o método principal é Xtream Codes (URL do servidor, utilizador e palavra-passe). M3U só quando o suporte indicar e fornecer a lista — o suporte M3U também depende do player. Não use ficheiros ou links M3U anónimos da Internet.",
-          "Orientação de players e métodos de login: /apps.",
+          "Orientação de players e métodos de login: /aplicacoes.",
         ],
       },
       {
         heading: "Problemas comuns no iPhone e iPad",
         paragraphs: [
-          "Invalid details / login recusado: confirme Xtream (não M3U por engano) e copie os dados de novo. Sem streams: plano inativo, teste expirado ou ligações esgotadas. Buffering: teste outro canal e a rede antes de reinstalar o player. App em falta na App Store: outro player compatível, /apps ou suporte.",
-          "Login Smarters: /blog/iptv-smarters-pro-portugal. Buffering: /blog/iptv-nao-funciona-buffering-portugal. Hábitos iOS: /blog/setup-streaming-on-iphone-ipad. Objeções gerais: /faq.",
+          "Invalid details / login recusado: confirme Xtream (não M3U por engano) e copie os dados de novo. Sem streams: plano inativo, teste expirado ou ligações esgotadas. Buffering: teste outro canal e a rede antes de reinstalar o player. App em falta na App Store: outro player compatível, /aplicacoes ou suporte.",
+          "Login Smarters: /blog/iptv-smarters-pro-portugal. Buffering: /blog/iptv-nao-funciona-buffering-portugal. Hábitos iOS: /blog/iptv-portugal-iphone-ipad. Objeções gerais: /perguntas-frequentes.",
         ],
       },
       {
         heading: "Apple TV e AirPlay (opcional)",
         paragraphs: [
-          "A Apple TV é um caso tvOS/ecrã de sala separado deste HowTo de iPhone e iPad. Alguns players permitem AirPlay conforme a app e a rede; para instalação dedicada na televisão, use /installation-guides/smart-tv ou /installation-guides/firestick.",
+          "A Apple TV é um caso tvOS/ecrã de sala separado deste guia de iPhone e iPad. Alguns players permitem AirPlay conforme a app e a rede; para instalação dedicada na televisão, use /guias-instalacao/smart-tv ou /guias-instalacao/firestick.",
         ],
       },
     ],
     faqs: [
       {
         q: "Como instalar IPTV no iPhone?",
-        a: "Instale um player compatível na App Store, escolha Xtream Codes e introduza as credenciais do serviço. Valide Live TV e, se quiser, VOD. Orientação de players em /apps.",
+        a: "Instale um player compatível na App Store, escolha Xtream Codes e introduza as credenciais do serviço. Valide Live TV e, se quiser, VOD. Orientação de players em /aplicacoes.",
       },
       {
         q: "Posso usar o mesmo método no iPad?",
-        a: "Sim. App Store, Xtream Codes e credenciais são os mesmos; no iPad só muda o conforto do ecrã (EPG e VOD). Hábitos de uso: /blog/setup-streaming-on-iphone-ipad.",
+        a: "Sim. App Store, Xtream Codes e credenciais são os mesmos; no iPad só muda o conforto do ecrã (EPG e VOD). Hábitos de uso: /blog/iptv-portugal-iphone-ipad.",
       },
       {
         q: "O que são os Xtream Codes?",
@@ -448,11 +448,11 @@ export const guides: Guide[] = [
       },
       {
         q: "Posso usar M3U no iPhone?",
-        a: "Só quando o suporte indicar explicitamente e fornecer a lista — e se o player o permitir. Não use listas M3U grátis anónimas. Orientação em /apps.",
+        a: "Só quando o suporte indicar explicitamente e fornecer a lista — e se o player o permitir. Não use listas M3U grátis anónimas. Orientação em /aplicacoes.",
       },
       {
         q: "A app não aparece na App Store. O que faço?",
-        a: "A disponibilidade varia com região e actualizações. Procure outro player com login Xtream, veja /apps ou contacte o suporte. Este guia não usa jailbreak nem instalações fora da App Store.",
+        a: "A disponibilidade varia com região e actualizações. Procure outro player com login Xtream, veja /aplicacoes ou contacte o suporte. Este guia não usa jailbreak nem instalações fora da App Store.",
       },
       {
         q: "Existe teste de 24 horas e garantia de 7 dias?",
@@ -469,7 +469,7 @@ export const guides: Guide[] = [
     seoDescription:
       "Configurar IPTV MAG Portugal: box MAG ou STB, MAC, URL de portal fornecida pelo suporte e verificação Live. Guia passo a passo PortugalIPTV.",
     intro:
-      "Este é o guia passo a passo para configurar IPTV numa box MAG ou STB com portal. A PortugalIPTV é o serviço (plano e credenciais); o firmware e o ecrã da box não são a própria PortugalIPTV. Na MAG o fluxo é por MAC e URL de portal — diferente das apps Android/iOS, onde o método habitual é Xtream Codes. Precisa de acesso válido (plano ou teste de 24 horas). Para orientação de dispositivos e players, use Aplicações (/apps); para outros aparelhos, o hub de instalação (/installation-guides). O suporte confirma ou envia a informação de portal necessária para o seu equipamento.",
+      "Este é o guia passo a passo para configurar IPTV numa box MAG ou STB com portal. A PortugalIPTV é o serviço (plano e credenciais); o firmware e o ecrã da box não são a própria PortugalIPTV. Na MAG o fluxo é por MAC e URL de portal — diferente das apps Android/iOS, onde o método habitual é Xtream Codes. Precisa de acesso válido (plano ou teste de 24 horas). Para orientação de dispositivos e players, use Aplicações (/aplicacoes); para outros aparelhos, o hub de instalação (/guias-instalacao). O suporte confirma ou envia a informação de portal necessária para o seu equipamento.",
     needs: [
       "Box MAG ou STB compatível com configuração por portal",
       "Comando da box e TV ligada por HDMI",
@@ -519,29 +519,29 @@ export const guides: Guide[] = [
       {
         heading: "MAG vs apps no telemóvel",
         paragraphs: [
-          "Na MAG o fluxo é portal + MAC. Em Android e iPhone o método habitual é um player com Xtream Codes. Use o guia do dispositivo que está a configurar: /installation-guides/android ou /installation-guides/ios.",
-          "Orientação geral de dispositivos e players: /apps. O mesmo plano pode cobrir sala e telemóvel conforme o número de ligações — compare em /precos.",
+          "Na MAG o fluxo é portal + MAC. Em Android e iPhone o método habitual é um player com Xtream Codes. Use o guia do dispositivo que está a configurar: /guias-instalacao/android ou /guias-instalacao/ios.",
+          "Orientação geral de dispositivos e players: /aplicacoes. O mesmo plano pode cobrir sala e telemóvel conforme o número de ligações — compare em /precos.",
         ],
       },
       {
         heading: "Portal, Xtream Codes e M3U",
         paragraphs: [
           "Na box MAG o método correcto é a URL de portal fornecida pelo suporte, com o MAC autorizado. Nas apps móveis, a PortugalIPTV usa Xtream Codes como método principal.",
-          "M3U não é o caminho principal na MAG e só deve ser usado se o suporte indicar explicitamente e o equipamento o permitir. Não use listas M3U grátis anónimas da Internet. Orientação em /apps.",
+          "M3U não é o caminho principal na MAG e só deve ser usado se o suporte indicar explicitamente e o equipamento o permitir. Não use listas M3U grátis anónimas da Internet. Orientação em /aplicacoes.",
         ],
       },
       {
         heading: "Problemas comuns na MAG",
         paragraphs: [
           "MAC não reconhecido / acesso não autorizado: confirme o MAC com o suporte e aguarde a autorização no servidor. Portal não carrega: verifique Internet, a URL exacta fornecida pelo suporte e reinicie a box. Sem canais: MAC, portal e reinício — depois contacte o suporte.",
-          "VOD ou EPG em falta: pode depender do portal e do modelo; confirme com o suporte. Buffering: teste outro canal e a rede; checklist: /blog/iptv-nao-funciona-buffering-portugal. Objeções gerais: /faq. Alternativas na sala: /installation-guides/smart-tv ou /installation-guides/firestick.",
+          "VOD ou EPG em falta: pode depender do portal e do modelo; confirme com o suporte. Buffering: teste outro canal e a rede; checklist: /blog/iptv-nao-funciona-buffering-portugal. Objeções gerais: /perguntas-frequentes. Alternativas na sala: /guias-instalacao/smart-tv ou /guias-instalacao/firestick.",
         ],
       },
     ],
     faqs: [
       {
         q: "Como configurar IPTV numa box MAG?",
-        a: "Anote o MAC, peça ao suporte a URL exacta de portal, introduza-a nas definições de Portals, reinicie o portal e verifique Live. Orientação de dispositivos em /apps.",
+        a: "Anote o MAC, peça ao suporte a URL exacta de portal, introduza-a nas definições de Portals, reinicie o portal e verifique Live. Orientação de dispositivos em /aplicacoes.",
       },
       {
         q: "Onde encontro o MAC da minha MAG?",
@@ -574,14 +574,14 @@ export const guides: Guide[] = [
     seoDescription:
       "Instalar IPTV Windows Portugal no PC: player compatível de fonte oficial, Xtream Codes e verificação Live/VOD. Guia passo a passo PortugalIPTV.",
     intro:
-      "Este é o guia passo a passo de instalação IPTV no PC Windows. A PortugalIPTV é o serviço (plano e credenciais); o player é uma aplicação de terceiros — não é a própria PortugalIPTV. Instale um player compatível com Xtream a partir do site oficial do developer ou da Microsoft Store (quando disponível), por exemplo IPTV Smarters ou equivalente indicado pelo suporte. Precisa de acesso válido (plano ou teste de 24 horas) e das credenciais enviadas. Para escolher dispositivo e player, use Aplicações (/apps); para outros aparelhos, o hub de instalação (/installation-guides). Login e erros do player: /blog/iptv-smarters-pro-portugal.",
+      "Este é o guia passo a passo de instalação IPTV no PC Windows. A PortugalIPTV é o serviço (plano e credenciais); o player é uma aplicação de terceiros — não é a própria PortugalIPTV. Instale um player compatível com Xtream a partir do site oficial do developer ou da Microsoft Store (quando disponível), por exemplo IPTV Smarters ou equivalente indicado pelo suporte. Precisa de acesso válido (plano ou teste de 24 horas) e das credenciais enviadas. Para escolher dispositivo e player, use Aplicações (/aplicacoes); para outros aparelhos, o hub de instalação (/guias-instalacao). Login e erros do player: /blog/iptv-smarters-pro-portugal.",
     needs: [
       "PC com Windows compatível e acesso à Internet",
       "Ligação estável (Ethernet no PC de secretária ajuda; Wi‑Fi também pode servir)",
       "Acesso válido: plano ativo ou teste de 24 horas pedido ao suporte",
       "Credenciais PortugalIPTV (método habitual: URL do servidor, utilizador e palavra-passe — Xtream Codes)",
       "Player IPTV com login Xtream, descarregado de fonte oficial ou Microsoft Store quando listado",
-      "Disponibilidade exacta do player pode variar — se não encontrar a app, veja /apps ou contacte o suporte",
+      "Disponibilidade exacta do player pode variar — se não encontrar a app, veja /aplicacoes ou contacte o suporte",
     ],
     steps: [
       {
@@ -590,7 +590,7 @@ export const guides: Guide[] = [
       },
       {
         title: "Instalar um player compatível de fonte oficial",
-        body: "Descarregue um player com login Xtream a partir do site oficial do developer ou da Microsoft Store (quando a app estiver listada). Evite instaladores de fóruns ou sites desconhecidos. Orientação de players em /apps. Se a app não aparecer, contacte o suporte.",
+        body: "Descarregue um player com login Xtream a partir do site oficial do developer ou da Microsoft Store (quando a app estiver listada). Evite instaladores de fóruns ou sites desconhecidos. Orientação de players em /aplicacoes. Se a app não aparecer, contacte o suporte.",
       },
       {
         title: "Abrir o player",
@@ -624,22 +624,22 @@ export const guides: Guide[] = [
       {
         heading: "Windows e macOS — a mesma lógica Xtream",
         paragraphs: [
-          "Este guia concentra-se no PC Windows. Em macOS o login Xtream é o mesmo conceito: player oficial compatível e credenciais do serviço. Não precisa de um HowTo diferente — adapte só a instalação da app.",
-          "Para telemóvel use /installation-guides/android ou /installation-guides/ios. Para a sala: /installation-guides/smart-tv, /installation-guides/firestick ou /installation-guides/mag.",
+          "Este guia concentra-se no PC Windows. Em macOS o login Xtream é o mesmo conceito: player oficial compatível e credenciais do serviço. Não precisa de um guia diferente — adapte só a instalação da app.",
+          "Para telemóvel use /guias-instalacao/android ou /guias-instalacao/ios. Para a sala: /guias-instalacao/smart-tv, /guias-instalacao/firestick ou /guias-instalacao/mag.",
         ],
       },
       {
         heading: "Xtream Codes vs M3U (e VLC) no PC",
         paragraphs: [
           "Na PortugalIPTV o método principal é Xtream Codes (URL do servidor, utilizador e palavra-passe) num player dedicado. M3U só quando o suporte indicar e fornecer a lista.",
-          "VLC com Open Network Stream pode servir se o suporte fornecer um link M3U, mas o EPG e a organização costumam ser mais limitados. Não use ficheiros ou links M3U anónimos da Internet. Orientação em /apps.",
+          "VLC com Open Network Stream pode servir se o suporte fornecer um link M3U, mas o EPG e a organização costumam ser mais limitados. Não use ficheiros ou links M3U anónimos da Internet. Orientação em /aplicacoes.",
         ],
       },
       {
         heading: "Problemas comuns no Windows",
         paragraphs: [
-          "Invalid details / login recusado: confirme Xtream (não M3U por engano) e copie os dados de novo. Sem streams: plano inativo, teste expirado ou ligações esgotadas. Buffering: teste outro canal e a rede antes de reinstalar o player. App em falta: outro player compatível, /apps ou suporte.",
-          "Login Smarters: /blog/iptv-smarters-pro-portugal. Buffering: /blog/iptv-nao-funciona-buffering-portugal. Objeções gerais: /faq.",
+          "Invalid details / login recusado: confirme Xtream (não M3U por engano) e copie os dados de novo. Sem streams: plano inativo, teste expirado ou ligações esgotadas. Buffering: teste outro canal e a rede antes de reinstalar o player. App em falta: outro player compatível, /aplicacoes ou suporte.",
+          "Login Smarters: /blog/iptv-smarters-pro-portugal. Buffering: /blog/iptv-nao-funciona-buffering-portugal. Objeções gerais: /perguntas-frequentes.",
         ],
       },
       {
@@ -652,7 +652,7 @@ export const guides: Guide[] = [
     faqs: [
       {
         q: "Que player posso usar no Windows?",
-        a: "Um player com login Xtream, instalado a partir do site oficial do developer ou da Microsoft Store quando estiver listado — por exemplo IPTV Smarters ou equivalente. São apps de terceiros; orientação em /apps.",
+        a: "Um player com login Xtream, instalado a partir do site oficial do developer ou da Microsoft Store quando estiver listado — por exemplo IPTV Smarters ou equivalente. São apps de terceiros; orientação em /aplicacoes.",
       },
       {
         q: "Como configurar com Xtream Codes no PC?",
@@ -664,7 +664,7 @@ export const guides: Guide[] = [
       },
       {
         q: "E se o player não estiver disponível para descarregar?",
-        a: "A disponibilidade varia. Escolha outro player compatível com Xtream, veja /apps ou contacte o suporte. Evite instaladores de fóruns.",
+        a: "A disponibilidade varia. Escolha outro player compatível com Xtream, veja /aplicacoes ou contacte o suporte. Evite instaladores de fóruns.",
       },
       {
         q: "Posso usar o PC e a TV ao mesmo tempo?",

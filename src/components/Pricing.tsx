@@ -23,7 +23,7 @@ export default function Pricing({ features = planFeatures }: PricingProps) {
   const familyCompare = getFamilyPlanCompare();
 
   return (
-    <div id="plans">
+    <div id="planos">
       <div className="mb-12 max-w-2xl">
         <p className="label">IPTV preço — pagamento único</p>
         <h2 className="mt-4 text-[36px] tracking-[-0.9px] text-white md:text-[40px]">
@@ -106,19 +106,21 @@ export function PlanCard({
   showCompare?: boolean;
 }) {
   const featured = Boolean(plan.highlight || plan.popular);
+  const badgeLabel = "badge" in plan && plan.badge ? plan.badge : plan.popular ? "Mais vendido" : null;
 
   return (
     <article
-      className={`relative flex flex-col border p-6 ${
-        featured ? "border-white/40 bg-surface" : "border-line bg-black"
+      className={`relative flex flex-col border p-6 pt-8 ${
+        featured ? "border-pt-red/50 bg-surface shadow-[0_0_0_1px_rgba(225,6,0,0.25)]" : "border-line bg-black"
       }`}
     >
-      {plan.popular ? <p className="micro mb-3 text-white">Mais popular</p> : null}
-      {"badge" in plan && plan.badge ? (
-        <p className="micro mb-3 text-white">{plan.badge}</p>
-      ) : !plan.popular ? (
-        <p className="micro mb-3 opacity-0">Plan</p>
-      ) : null}
+      {badgeLabel ? (
+        <span className="absolute -top-2.5 left-1/2 z-10 -translate-x-1/2 whitespace-nowrap rounded-sm bg-pt-red px-3 py-1 text-[11px] font-semibold uppercase tracking-[0.06em] text-white shadow-[0_4px_14px_rgba(225,6,0,0.35)]">
+          {badgeLabel}
+        </span>
+      ) : (
+        <span className="mb-3 block h-[22px]" aria-hidden="true" />
+      )}
 
       <h3 className="text-[24px] text-white">{plan.label}</h3>
       <p className="mt-1 text-[13px] text-mid">

@@ -8,9 +8,9 @@ export const siteConfig = {
   locale: "pt_PT",
   language: "pt-PT",
   country: "Portugal",
-  defaultTitle: "IPTV Portugal — PortugalIPTV | canais PT e desporto",
+  defaultTitle: "IPTV Portugal — PortugalIPTV | canais PT, desporto e VOD",
   defaultDescription:
-    "IPTV Portugal com a PortugalIPTV: canais PT, Sport TV, VOD e planos com 1–3 ligações. Ativação com suporte em português.",
+    "IPTV Portugal com a PortugalIPTV: canais PT, Sport TV, VOD e planos com 1–3 ligações. Teste 24h, instalação guiada e suporte em português.",
   /** Absolute URL for default social / Open Graph image (1200×630-class). */
   ogImage: "/portugaliptv-imagem-open-graph.jpg",
 };
@@ -109,7 +109,7 @@ export function organizationJsonLd() {
       "@type": "ContactPoint",
       email: "support@portugaliptvpro.shop",
       contactType: "customer support",
-      availableLanguage: ["Portuguese", "English"],
+      availableLanguage: ["Portuguese"],
       areaServed: "PT",
     },
   };
@@ -141,14 +141,14 @@ export function serviceJsonLd() {
     "@context": "https://schema.org",
     "@type": "Service",
     name: "Serviço IPTV Portugal — PortugalIPTV",
-    serviceType: "IPTV Subscription",
+    serviceType: "Subscrição IPTV Portugal",
     provider: { "@id": `${siteConfig.url}/#organization` },
     areaServed: {
       "@type": "Country",
       name: "Portugal",
     },
     description:
-      "Serviço IPTV em Portugal com canais em direto, desporto, VOD e qualidade até 4K. Planos mensais e anuais com ativação após confirmação do pagamento.",
+      "Serviço IPTV em Portugal com canais em direto, desporto, VOD e qualidade até 4K. Teste grátis de 24 horas sob pedido. Planos mensais e anuais com ativação após confirmação do pagamento.",
     url: `${siteConfig.url}/precos`,
     offers: {
       "@type": "AggregateOffer",
@@ -175,6 +175,11 @@ export function breadcrumbJsonLd(items: { name: string; path: string }[]) {
   };
 }
 
+/** Plain text for FAQ schema (strip [label](url) markdown used in UI). */
+function faqAnswerPlain(text: string) {
+  return text.replace(/\[([^\]]+)\]\((https?:\/\/[^)\s]+|\/[^)]+)\)/g, "$1");
+}
+
 export function faqJsonLd(faqs: { q: string; a: string }[]) {
   return {
     "@context": "https://schema.org",
@@ -184,7 +189,7 @@ export function faqJsonLd(faqs: { q: string; a: string }[]) {
       name: faq.q,
       acceptedAnswer: {
         "@type": "Answer",
-        text: faq.a,
+        text: faqAnswerPlain(faq.a),
       },
     })),
   };
@@ -196,22 +201,19 @@ type OfferPlan = {
   price: number;
 };
 
-/** Digital subscription return policy — must stay aligned with /refund-policy. */
-function digitalReturnPolicyJsonLd() {
+/** Visible + schema fact: 24h free trial on request (not a €0 purchasable SKU). */
+function freeTrialPropertyJsonLd() {
   return {
-    "@type": "MerchantReturnPolicy",
-    "@id": `${siteConfig.url}/refund-policy#policy`,
-    applicableCountry: "PT",
-    returnPolicyCategory: "https://schema.org/MerchantReturnFiniteReturnWindow",
-    merchantReturnDays: 7,
-    returnFees: "https://schema.org/FreeReturn",
-    url: `${siteConfig.url}/refund-policy`,
+    "@type": "PropertyValue",
+    name: "Teste grátis",
+    value: "24 horas sob pedido",
   };
 }
 
 /**
  * Product + Offer for non-pack SKUs on /precos.
  * Pack-owned SKUs (3m, 1y, 1y2, 3conn) use dedicated Product on /pack-* pages instead.
+ * No MerchantReturnPolicy in Offer — trial is exposed via additionalProperty instead.
  */
 export function productOffersJsonLd(plans: OfferPlan[]) {
   const image = absoluteOgImage();
@@ -227,15 +229,16 @@ export function productOffersJsonLd(plans: OfferPlan[]) {
         "@type": "Product",
         "@id": productId,
         name: `Plano PortugalIPTV ${plan.label}`,
-        description: `Subscrição IPTV Portugal (${plan.label}). Canais em direto, desporto e streaming até 4K consoante a rede. Entrega digital (credenciais por email).`,
+        description: `Subscrição IPTV Portugal (${plan.label}). Canais em direto, desporto e streaming até 4K consoante a rede. Teste grátis de 24 horas sob pedido. Entrega digital (credenciais por email).`,
         image: [image],
         sku: `portugaliptv-${plan.id}`,
         brand: {
           "@type": "Brand",
           name: siteConfig.name,
         },
-        category: "IPTV Subscription",
+        category: "Subscrição IPTV Portugal",
         url: productId,
+        additionalProperty: [freeTrialPropertyJsonLd()],
         offers: {
           "@type": "Offer",
           url: subscriptionsUrl,
@@ -255,7 +258,6 @@ export function productOffersJsonLd(plans: OfferPlan[]) {
               addressCountry: "PT",
             },
           },
-          hasMerchantReturnPolicy: digitalReturnPolicyJsonLd(),
         },
       };
     });
@@ -263,7 +265,7 @@ export function productOffersJsonLd(plans: OfferPlan[]) {
 
 /**
  * Product + Offer on a pack landing — @id/url = pack canonical; Offer points to checkout.
- * Must match visible price and connections on the page. No AggregateRating.
+ * Must match visible price and connections on the page. No AggregateRating / return-window Offer.
  */
 export function packProductJsonLd(input: {
   path: string;
@@ -277,20 +279,23 @@ export function packProductJsonLd(input: {
   const pageUrl = `${siteConfig.url}${input.path.startsWith("/") ? input.path : `/${input.path}`}`;
   const checkoutUrl = `${siteConfig.url}/checkout?plan=${encodeURIComponent(input.planId)}&connections=${input.connections}`;
   const image = absoluteOgImage();
+  const description = input.description.includes("teste")
+    ? input.description
+    : `${input.description} Teste grátis de 24 horas sob pedido.`;
 
   return {
     "@context": "https://schema.org",
     "@type": "Product",
     "@id": `${pageUrl}#product`,
     name: `${input.name} — PortugalIPTV`,
-    description: input.description,
+    description,
     image: [image],
     sku: `portugaliptv-${input.planId}`,
     brand: {
       "@type": "Brand",
       name: siteConfig.name,
     },
-    category: "IPTV Subscription",
+    category: "Subscrição IPTV Portugal",
     url: pageUrl,
     offers: {
       "@type": "Offer",
@@ -311,17 +316,17 @@ export function packProductJsonLd(input: {
           addressCountry: "PT",
         },
       },
-      hasMerchantReturnPolicy: digitalReturnPolicyJsonLd(),
     },
     additionalProperty: [
+      freeTrialPropertyJsonLd(),
       {
         "@type": "PropertyValue",
-        name: "Simultaneous connections",
+        name: "Ligações em simultâneo",
         value: String(input.connections),
       },
       {
         "@type": "PropertyValue",
-        name: "Duration",
+        name: "Duração",
         value: input.durationLabel,
       },
     ],

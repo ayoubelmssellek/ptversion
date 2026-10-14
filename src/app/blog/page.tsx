@@ -54,7 +54,7 @@ export default function BlogPage() {
         <Link href="/precos" className="btn btn-solid" aria-label="Ver Planos IPTV">
           Ver Planos
         </Link>
-        <Link href="/installation-guides" className="btn btn-ghost">
+        <Link href="/guias-instalacao" className="btn btn-ghost">
           Guias de instalação
         </Link>
       </div>
@@ -62,7 +62,7 @@ export default function BlogPage() {
         title="Clusters relacionados"
         links={[
           {
-            href: "/installation-guides",
+            href: "/guias-instalacao",
             label: "Hub de instalação",
             description: "Tutoriais por dispositivo.",
           },

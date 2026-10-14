@@ -51,7 +51,6 @@ export function getPlans(): { one: PlanConfig[]; two: PlanConfig[] } {
         label: "1 Mês",
         price: ONE_CONNECTION["1M"].price,
         compare: ONE_CONNECTION["1M"].compare,
-        popular: true,
       },
       {
         id: "3m",
@@ -68,9 +67,10 @@ export function getPlans(): { one: PlanConfig[]; two: PlanConfig[] } {
       {
         id: "1y",
         label: "1 Ano",
-        badge: "Melhor valor — 1 mês grátis",
+        badge: "Mais vendido",
         price: ONE_CONNECTION["1Y"].price,
         compare: ONE_CONNECTION["1Y"].compare,
+        popular: true,
         highlight: true,
       },
     ],
@@ -80,7 +80,6 @@ export function getPlans(): { one: PlanConfig[]; two: PlanConfig[] } {
         label: "1 Mês",
         price: TWO_CONNECTIONS["1M"].price,
         compare: TWO_CONNECTIONS["1M"].compare,
-        popular: true,
       },
       {
         id: "3m2",
@@ -97,9 +96,10 @@ export function getPlans(): { one: PlanConfig[]; two: PlanConfig[] } {
       {
         id: "1y2",
         label: "1 Ano",
-        badge: "Melhor valor — 1 mês grátis",
+        badge: "Mais vendido",
         price: TWO_CONNECTIONS["1Y"].price,
         compare: TWO_CONNECTIONS["1Y"].compare,
+        popular: true,
         highlight: true,
       },
     ],

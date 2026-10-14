@@ -64,7 +64,7 @@ export default function AnywhereExperience({ posters }: AnywhereExperienceProps)
                   <div className="absolute inset-0 bg-gradient-to-t from-black/85 via-black/25 to-transparent" />
                   <div className="absolute inset-x-0 bottom-0 flex flex-wrap items-end justify-between gap-3 p-5 md:p-6">
                     <div>
-                      <p className="text-[12px] uppercase tracking-[0.35px] text-white/60">Streaming</p>
+                      <p className="text-[12px] uppercase tracking-[0.35px] text-white/60">Em direto</p>
                       <p className="mt-1 text-[18px] tracking-[-0.3px] text-white md:text-[20px]">
                         IPTV 4K Portugal
                       </p>

@@ -10,8 +10,9 @@ export const navLinks = [
   { href: "/", label: "Início" },
   { href: "/canais", label: "Canais" },
   { href: "/precos", label: "Preços" },
-  { href: "/apps", label: "Apps" },
-  { href: "/faq", label: "FAQ" },
+  { href: "/aplicacoes", label: "Aplicações" },
+  { href: "/revendedores", label: "Revendedores" },
+  { href: "/perguntas-frequentes", label: "Perguntas frequentes" },
 ];
 
 export const planFeatures = [
@@ -19,10 +20,10 @@ export const planFeatures = [
   "Filmes e séries (VOD) (+200.000 filmes · +40.000 séries)",
   "Todos os eventos PPV e desporto premium",
   "Qualidade 4K / FHD / HD",
-  "Guia TV (EPG) e Catch-up",
+  "Guia TV (EPG) e recuperação de programas",
   "Smart TV, app e box",
-  "Tecnologia anti-freeze",
-  "Uptime 99,9% (compromisso de disponibilidade)",
+  "Tecnologia anti-congelamento",
+  "Disponibilidade 99,9% (compromisso de serviço)",
   "Xtream Codes / M3U / MAG",
   "Ativação após confirmação do pagamento",
   "Suporte 24/7",
@@ -45,7 +46,7 @@ export const faqs = [
   },
   {
     q: "Como compro e ativo o serviço?",
-    a: "Escolha o plano, conclua o checkout e siga as instruções na página de agradecimento. Em regra, a ativação é rápida após confirmação do pagamento — o suporte ajuda se precisar.",
+    a: "Escolha o plano, conclua o pagamento e siga as instruções na página de agradecimento. Em regra, a ativação é rápida após confirmação do pagamento — o suporte ajuda se precisar.",
   },
   {
     q: "Existe período de teste ou garantia?",
@@ -116,6 +117,6 @@ export const trustCommitments = [
   },
   {
     title: "Pagamento seguro",
-    body: "Checkout com cartão e carteiras digitais. Os detalhes da conta são enviados por canais privados após o pedido.",
+    body: "Pagamento com cartão e carteiras digitais. Os detalhes da conta são enviados por canais privados após o pedido.",
   },
 ];

@@ -1,7 +1,9 @@
+import Image from "next/image";
 import Link from "next/link";
 import { site } from "@/data/content";
 import { packList } from "@/data/packs";
 import { getWhatsAppIntl } from "@/lib/whatsapp";
+import brandLogo from "@/assets/brand/portugal-iptv-logo-navbar.jpeg";
 
 function footerPackLabel(pack: (typeof packList)[number]): string {
   const price = pack.getPrice();
@@ -17,10 +19,20 @@ export default function Footer() {
   const wa = `https://wa.me/${getWhatsAppIntl()}`;
 
   return (
-    <footer className="mt-auto border-t border-line bg-black">
+    <footer className="mt-auto border-t border-line bg-deep">
+      <div className="pt-flag-rail" aria-hidden="true" />
       <div className="section-shell grid gap-12 py-16 md:grid-cols-4 md:gap-8">
         <div className="md:col-span-1">
-          <p className="text-[16px] font-semibold text-white">PortugalIPTV</p>
+          <Link href="/" className="relative inline-flex h-11 w-[240px]" aria-label="PortugalIPTV — início">
+            <Image
+              src={brandLogo}
+              alt="Portugal IPTV — logo IPTV Portugal"
+              title="Portugal IPTV"
+              fill
+              className="object-contain object-left scale-[1.1] origin-left"
+              sizes="240px"
+            />
+          </Link>
           <p className="mt-4 max-w-xs text-[13px] leading-[1.4] tracking-[-0.16px] text-slate">
             Serviço IPTV para Portugal — canais PT, desporto e VOD, com instalação guiada e suporte contínuo.
           </p>
@@ -45,8 +57,8 @@ export default function Footer() {
               </Link>
             </li>
             <li>
-              <Link href="/apps" className="hover:text-white">
-                Apps
+              <Link href="/aplicacoes" className="hover:text-white">
+                Aplicações
               </Link>
             </li>
             <li>
@@ -55,8 +67,8 @@ export default function Footer() {
               </Link>
             </li>
             <li>
-              <Link href="/faq" className="hover:text-white">
-                FAQ
+              <Link href="/perguntas-frequentes" className="hover:text-white">
+                Perguntas frequentes
               </Link>
             </li>
             <li>
@@ -66,7 +78,32 @@ export default function Footer() {
             </li>
             <li>
               <Link href="/blog" className="hover:text-white">
-                Blog
+                Artigos
+              </Link>
+            </li>
+            <li>
+              <Link href="/revendedores" className="hover:text-white">
+                Revendedores
+              </Link>
+            </li>
+            <li>
+              <Link href="/iptv-portugal-whatsapp" className="hover:text-white">
+                WhatsApp IPTV Portugal
+              </Link>
+            </li>
+            <li>
+              <Link href="/conversor-m3u-xtream" className="hover:text-white">
+                Conversor M3U ↔ Xtream
+              </Link>
+            </li>
+            <li>
+              <Link href="/verificador-conta-iptv" className="hover:text-white">
+                Verificador de conta
+              </Link>
+            </li>
+            <li>
+              <Link href="/atualizar-lista-m3u" className="hover:text-white">
+                Atualizar lista M3U
               </Link>
             </li>
           </ul>
@@ -88,12 +125,12 @@ export default function Footer() {
               </li>
             ))}
             <li>
-              <Link href="/renew" className="hover:text-white">
+              <Link href="/renovar" className="hover:text-white">
                 Renovar
               </Link>
             </li>
             <li>
-              <Link href="/installation-guides" className="hover:text-white">
+              <Link href="/guias-instalacao" className="hover:text-white">
                 Guias de instalação
               </Link>
             </li>
@@ -101,22 +138,22 @@ export default function Footer() {
           <p className="label mb-4 mt-10">Legal</p>
           <ul className="space-y-3 text-[14px] text-footer">
             <li>
-              <Link href="/privacy-policy" className="hover:text-white">
+              <Link href="/politica-de-privacidade" className="hover:text-white">
                 Política de Privacidade
               </Link>
             </li>
             <li>
-              <Link href="/terms" className="hover:text-white">
+              <Link href="/termos" className="hover:text-white">
                 Termos
               </Link>
             </li>
             <li>
-              <Link href="/refund-policy" className="hover:text-white">
+              <Link href="/politica-de-reembolso" className="hover:text-white">
                 Reembolsos
               </Link>
             </li>
             <li>
-              <Link href="/dmca-policy" className="hover:text-white">
+              <Link href="/politica-dmca" className="hover:text-white">
                 DMCA
               </Link>
             </li>
@@ -133,8 +170,13 @@ export default function Footer() {
             </li>
             <li>
               <a href={wa} target="_blank" rel="noopener noreferrer" className="hover:text-white">
-                WhatsApp
+                WhatsApp (chat direto)
               </a>
+            </li>
+            <li>
+              <Link href="/iptv-portugal-whatsapp" className="hover:text-white">
+                Guia WhatsApp PortugalIPTV
+              </Link>
             </li>
             <li>
               <Link href="/sobre-nos" className="hover:text-white">

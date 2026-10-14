@@ -1,9 +1,13 @@
 /**
  * Homepage-only customer-facing copy.
- * Keep shared `faqs` in content.ts untouched so /faq and /precos stay unchanged.
+ * Keep shared `faqs` in content.ts untouched so /perguntas-frequentes and /precos stay unchanged.
  */
 
 export const homeFaqs = [
+  {
+    q: "O que é IPTV Portugal?",
+    a: "IPTV Portugal é televisão pela Internet para casas em Portugal: canais em direto, desporto e VOD num player no ecrã que já tem. A PortugalIPTV é um serviço pago com planos, instalação guiada e suporte em português — não listas M3U grátis.",
+  },
   {
     q: "O que é a PortugalIPTV?",
     a: "É um serviço IPTV pago para casas em Portugal: canais em direto, desporto e VOD. Compra um plano, recebe as credenciais e configura um player no ecrã que já tem — com suporte em português.",
@@ -21,8 +25,8 @@ export const homeFaqs = [
     a: "Pode pedir um teste de 24 horas ao suporte antes de pagar, para validar dispositivos e rede. Após a compra, aplica-se a garantia de 7 dias nos termos da Política de Reembolso.",
   },
   {
-    q: "Como perceber se o serviço serve a minha casa?",
-    a: "Veja quantos ecrãs precisa em simultâneo (1, 2 ou 3 ligações), se quer desporto e canais PT no dia-a-dia, e se a sua rede aguenta HD/4K. Compare planos e, se quiser, peça o teste de 24 horas.",
+    q: "Como escolher o melhor plano IPTV Portugal?",
+    a: "Defina quantos ecrãs usa ao mesmo tempo, se precisa de desporto e canais PT, e se prefere compromisso curto (Pack Trimestral) ou anual. Critérios profundos no guia Melhor IPTV Portugal 2026; preços em Preços.",
   },
   {
     q: "O que diferencia a PortugalIPTV?",
@@ -65,7 +69,7 @@ export const homeIncludedFeatures = [
   },
   {
     title: "Estabilidade para Portugal",
-    body: "Uptime de 99,9% como compromisso de disponibilidade; a fluidez no ecrã depende também da sua internet.",
+    body: "Disponibilidade de 99,9% como compromisso de serviço; a fluidez no ecrã depende também da sua internet.",
   },
   {
     title: "EPG e guia TV",
@@ -108,7 +112,7 @@ export const homeChecklistFeatures = [
   "Qualidade até 4K",
   "Smart TV e apps",
   "Suporte 24/7",
-  "Uptime 99,9% (compromisso de disponibilidade)",
+  "Disponibilidade 99,9% (compromisso de serviço)",
   "1, 2 ou 3 ligações",
   "Garantia 7 dias",
 ];

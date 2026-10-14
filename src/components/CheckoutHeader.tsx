@@ -20,7 +20,7 @@ export default function CheckoutHeader({ step }: { step: 1 | 2 }) {
             >
               1
             </span>
-            <span className="hidden sm:inline">Checkout</span>
+            <span className="hidden sm:inline">Pagamento</span>
           </div>
           <span className="h-px w-10 bg-line" />
           <div className={`flex items-center gap-2 ${step === 2 ? "text-white" : "text-slate"}`}>

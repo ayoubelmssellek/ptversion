@@ -4,7 +4,7 @@ import { siteConfig } from "@/lib/seo";
 
 /**
  * Dynamic /sitemap.xml — single source of truth for indexable URLs.
- * Excludes noindex funnels (/checkout, /thank-you) and /api/*.
+ * Excludes noindex funnels (/checkout, /obrigado) and /api/*.
  */
 export default function sitemap(): MetadataRoute.Sitemap {
   const base = siteConfig.url.replace(/\/$/, "");

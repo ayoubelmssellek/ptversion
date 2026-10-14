@@ -22,7 +22,7 @@ function withRefundPolicyLink(text: string) {
   return (
     <>
       {text.slice(0, index)}
-      <Link href="/refund-policy" className="text-white underline-offset-4 hover:underline">
+      <Link href="/politica-de-reembolso" className="text-white underline-offset-4 hover:underline">
         {marker}
       </Link>
       {text.slice(index + marker.length)}
@@ -132,6 +132,13 @@ export default function PackLanding({ slug }: { slug: PackSlug }) {
           </ul>
         </section>
 
+        {pack.depthSections?.map((section) => (
+          <section key={section.title} className="mt-14 max-w-3xl space-y-3">
+            <h2 className="text-[24px] text-white">{section.title}</h2>
+            <p className="text-[15px] leading-[1.6] text-slate">{section.body}</p>
+          </section>
+        ))}
+
         <section className="mt-14">
           <h2 className="mb-6 text-[24px] text-white">Perguntas sobre o {pack.name}</h2>
           <FAQ items={pack.faqs} />
@@ -174,7 +181,7 @@ export default function PackLanding({ slug }: { slug: PackSlug }) {
               description: "Hub comercial — compare a matriz completa.",
             },
             {
-              href: "/apps",
+              href: "/aplicacoes",
               label: "Aplicações e dispositivos",
               description: "Smart TV, Android, Fire Stick, iOS.",
             },
@@ -184,17 +191,17 @@ export default function PackLanding({ slug }: { slug: PackSlug }) {
               description: "Confirme o catálogo PT.",
             },
             {
-              href: "/faq",
+              href: "/perguntas-frequentes",
               label: "Perguntas frequentes",
               description: "Instalação, pagamento e suporte.",
             },
             {
-              href: "/installation-guides",
+              href: "/guias-instalacao",
               label: "Guias de instalação",
               description: "Passo a passo por dispositivo após a compra.",
             },
             {
-              href: "/refund-policy",
+              href: "/politica-de-reembolso",
               label: "Política de Reembolso",
               description: "Termos da garantia de 7 dias.",
             },
@@ -203,7 +210,17 @@ export default function PackLanding({ slug }: { slug: PackSlug }) {
               label: "Como funciona o teste de 24h",
               description: "Pedido ao suporte — não é IPTV grátis ilimitado.",
             },
-          ]}
+            {
+              href: "/pack-trimestral",
+              label: "Pack Trimestral IPTV",
+              description: "3 meses · 1 ligação — compromisso curto.",
+            },
+            {
+              href: "/pack-premium",
+              label: "Pack Premium IPTV",
+              description: "1 ano · 2 ligações — sala + outro ecrã.",
+            },
+          ].filter((link) => link.href !== pack.path)}
         />
 
         <div className="mt-16 flex flex-col justify-between gap-6 border border-line bg-surface px-6 py-8 md:flex-row md:items-center md:px-10">
@@ -215,7 +232,7 @@ export default function PackLanding({ slug }: { slug: PackSlug }) {
             </p>
           </div>
           <Link href={checkout} className="btn btn-solid shrink-0" aria-label={`Encomendar ${pack.name}`}>
-            Ir para o checkout
+            Ir para o pagamento
           </Link>
         </div>
       </div>

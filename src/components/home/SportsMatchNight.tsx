@@ -78,7 +78,7 @@ export default function SportsMatchNight({ competitions, featured }: SportsMatch
                 45.000<span className="text-white/35">+</span>
               </p>
               <p className="mt-3 text-[15px] text-slate">canais em direto · desporto · HD / FHD / 4K</p>
-              <Link href="#plans" className="btn btn-solid mt-8 inline-flex" aria-label="Escolher Plano IPTV">
+              <Link href="#planos" className="btn btn-solid mt-8 inline-flex" aria-label="Escolher Plano IPTV">
                 Escolher Plano
               </Link>
             </div>
@@ -150,7 +150,7 @@ export default function SportsMatchNight({ competitions, featured }: SportsMatch
                   Liga Portugal · Champions · Sport TV — no mesmo IPTV Premium
                 </p>
                 <Link
-                  href="#plans"
+                  href="#planos"
                   className="text-[13px] font-medium text-white underline-offset-4 hover:underline focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white"
                 >
                   Ver planos →

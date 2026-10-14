@@ -1,4 +1,4 @@
-import type { Metadata } from "next";
+import type { Metadata, Viewport } from "next";
 import { DM_Sans } from "next/font/google";
 import AppChrome from "@/components/AppChrome";
 import JsonLd from "@/components/JsonLd";
@@ -12,6 +12,12 @@ const dmSans = DM_Sans({
 });
 
 const ogImage = new URL(siteConfig.ogImage, siteConfig.url).toString();
+
+/** Explicit mobile viewport — checklist item for mobile-friendly pages. */
+export const viewport: Viewport = {
+  width: "device-width",
+  initialScale: 1,
+};
 
 export const metadata: Metadata = {
   metadataBase: new URL(siteConfig.url),

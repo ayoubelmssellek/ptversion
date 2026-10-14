@@ -100,8 +100,8 @@ export const channelCategories: ChannelCategory[] = [
     icon: Headphones,
   },
   {
-    title: "Lifestyle",
-    label: "Lifestyle",
+    title: "Estilo de vida",
+    label: "Estilo de vida",
     description: "Culinária, casa e bem-estar no ritmo da vida em Portugal.",
     icon: Heart,
   },
@@ -135,7 +135,7 @@ export const portugueseSports: SportHighlight[] = [
       "Noites europeias com o mesmo login Xtream — fixe os canais de desporto nos favoritos antes do apito inicial.",
   },
   {
-    title: "Premier League & mais",
+    title: "Premier League e mais",
     description:
       "Futebol inglês e outras ligas para quem vai além da Liga Portugal — útil em casas com gostos mistos.",
   },
@@ -186,7 +186,7 @@ export const sportAuthorityBlocks: SportAuthorityBlock[] = [
 ];
 
 /**
- * Shared with `/faq` via `channelFaqs.slice(0, 2)`.
+ * Shared with `/perguntas-frequentes` via `channelFaqs.slice(0, 2)`.
  * Keep this array stable — do not replace with /canais-only catalogue FAQs.
  */
 export const channelFaqs: ChannelFaq[] = [
@@ -305,7 +305,7 @@ export const heroStats: ChannelStat[] = [
   { value: "15,000+", label: "Canais em direto" },
   { value: "IPTV PT", label: "Foco Portugal" },
   { value: "4K", label: "Quando a rede permite" },
-  { value: "99,9%", label: "Uptime (compromisso)" },
+  { value: "99,9%", label: "Disponibilidade (compromisso)" },
 ];
 
 export const libraryStats: ChannelStat[] = [

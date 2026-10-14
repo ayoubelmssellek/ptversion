@@ -54,7 +54,7 @@ function CheckoutForm() {
         whatsapp: payload.whatsapp,
         country: payload.country,
       });
-      router.push(`/thank-you?${q.toString()}`);
+      router.push(`/obrigado?${q.toString()}`);
     } catch (err) {
       setError(
         err instanceof Error ? err.message : "Algo correu mal. Por favor, tente novamente.",
@@ -76,7 +76,7 @@ function CheckoutForm() {
       <div className="mx-auto grid w-full max-w-6xl gap-12 px-4 py-10 sm:px-6 lg:grid-cols-[1.05fr_0.95fr] lg:py-14">
         <form onSubmit={onSubmit} className="space-y-10">
           <h1 className="text-[32px] tracking-[-0.8px] text-white md:text-[40px]">
-            Checkout — finalizar encomenda
+            Pagamento — finalizar encomenda
           </h1>
           <section>
             <h2 className="text-[24px] text-white">Informação do cliente</h2>
@@ -231,7 +231,7 @@ function CheckoutForm() {
             </div>
             <ul className="mt-5 space-y-3 text-[14px] text-slate">
               <li className="flex items-center gap-3">
-                <ShieldCheck size={16} className="text-white" /> Checkout protegido por SSL
+                <ShieldCheck size={16} className="text-white" /> Pagamento protegido por SSL
               </li>
               <li className="flex items-center gap-3">
                 <Crosshair size={16} className="text-white" /> Suporte disponível 24/7

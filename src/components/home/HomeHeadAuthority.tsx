@@ -12,9 +12,14 @@ const hubs = [
     detail: "RTP, SIC, TVI, Sport TV",
   },
   {
-    href: "/apps",
+    href: "/aplicacoes",
     label: "Aplicações",
     detail: "Smart TV, Fire Stick, Android, iOS",
+  },
+  {
+    href: "/guias-instalacao",
+    label: "Guias de instalação",
+    detail: "Passo a passo por dispositivo",
   },
   {
     href: "/precos",
@@ -22,59 +27,44 @@ const hubs = [
     detail: "Preço, ligações e checkout",
   },
   {
-    href: "/faq",
+    href: "/perguntas-frequentes",
     label: "Perguntas frequentes",
     detail: "Instalação, teste e suporte",
   },
   {
-    href: "/sobre-nos",
-    label: "Sobre nós",
-    detail: "Como operamos o serviço",
+    href: "/blog/melhor-iptv-portugal-2026",
+    label: "Melhor IPTV Portugal 2026",
+    detail: "Critérios reais antes de assinar",
+  },
+  {
+    href: "/blog/teste-iptv-portugal",
+    label: "Teste IPTV Portugal",
+    detail: "24 horas sob pedido ao suporte",
+  },
+  {
+    href: "/blog/iptv-sport-tv-portugal",
+    label: "Sport TV IPTV Portugal",
+    detail: "Desporto e favoritos no player",
   },
 ];
 
+/** Compact hub strip — no long essay (deep copy lives on linked pages). */
 export default function HomeHeadAuthority() {
   return (
-    <section className="border-t border-line bg-surface py-20 md:py-28" aria-labelledby="iptv-portugal-heading">
+    <section className="border-t border-line bg-surface py-16 md:py-20" aria-labelledby="iptv-portugal-hubs">
       <div className="section-shell">
-        <p className="label">IPTV Portugal</p>
+        <p className="label">Explorar</p>
         <h2
-          id="iptv-portugal-heading"
-          className="mt-4 max-w-3xl text-[36px] tracking-[-0.9px] text-white md:text-[44px]"
+          id="iptv-portugal-hubs"
+          className="mt-4 max-w-3xl text-[28px] tracking-[-0.6px] text-white md:text-[36px] md:tracking-[-0.9px]"
         >
-          O serviço PortugalIPTV — como funciona na prática
+          Páginas úteis de IPTV Portugal
         </h2>
-        <div className="mt-6 max-w-3xl space-y-4 text-[15px] leading-7 text-slate">
-          <p>
-            Se procura <strong className="text-white">IPTV Portugal</strong> para o dia-a-dia, o que importa é
-            simples: canais portugueses que usa, desporto sem falhas no intervalo, instalação no ecrã que já tem, e
-            alguém que responda em português quando o login falha.
-          </p>
-          <p>
-            A PortugalIPTV é um serviço pago com planos públicos, guias de instalação e suporte 24/7 — não um
-            repositório de listas M3U grátis. Escolhe a duração e o número de ligações (1, 2 ou 3), confirma o catálogo
-            e, se quiser validar a rede antes de assinar, pede o teste de 24 horas ao suporte.
-          </p>
-          <p>
-            Depois do pagamento confirmado, recebe os dados de acesso, instala um player compatível e começa a ver.
-            Novo no tema? Leia{" "}
-            <Link href="/o-que-e-iptv" className="text-white underline-offset-4 hover:underline">
-              o que é IPTV
-            </Link>
-            . A decidir com calma? O{" "}
-            <Link href="/blog/melhor-iptv-portugal-2026" className="text-white underline-offset-4 hover:underline">
-              guia do blog 2026
-            </Link>{" "}
-            ajuda a comparar critérios práticos; a página{" "}
-            <Link href="/sobre-nos" className="text-white underline-offset-4 hover:underline">
-              Sobre nós
-            </Link>{" "}
-            explica como operamos. O domínio portugaliptvpro.shop identifica este site — “Pro” não é afiliação a outras
-            marcas IPTV Pro.
-          </p>
-        </div>
-
-        <ul className="mt-12 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
+        <p className="mt-4 max-w-2xl text-[15px] leading-[1.55] text-slate">
+          Atalhos para o que mais importa — catálogo, instalação, planos e guias. O domínio portugaliptvpro.shop
+          identifica este serviço.
+        </p>
+        <ul className="mt-10 grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
           {hubs.map((hub) => (
             <li key={hub.href}>
               <Link

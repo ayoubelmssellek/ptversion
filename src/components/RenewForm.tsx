@@ -50,10 +50,10 @@ export default function RenewForm() {
           <Link href="/precos" className="btn btn-ghost" aria-label="Comprar IPTV Agora">
             Comprar Agora
           </Link>
-          <Link href="/installation-guides" className="btn btn-solid">
+          <Link href="/guias-instalacao" className="btn btn-solid">
             Guias de instalação
           </Link>
-          <Link href="/faq" className="text-[14px] text-slate hover:text-white">
+          <Link href="/perguntas-frequentes" className="text-[14px] text-slate hover:text-white">
             FAQ →
           </Link>
         </div>

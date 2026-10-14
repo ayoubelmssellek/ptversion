@@ -127,7 +127,7 @@ export default function OQueEIptvPage() {
         <Link href="/canais" className="btn btn-ghost">
           Ver os canais disponíveis
         </Link>
-        <Link href="/apps" className="btn btn-ghost">
+        <Link href="/aplicacoes" className="btn btn-ghost">
           Ver aplicações compatíveis
         </Link>
         <Link href="/precos" className="btn btn-solid">
@@ -209,11 +209,11 @@ export default function OQueEIptvPage() {
         </ol>
         <p className="mt-6">
           Detalhe por aparelho:{" "}
-          <Link href="/apps" className="text-white underline-offset-4 hover:underline">
+          <Link href="/aplicacoes" className="text-white underline-offset-4 hover:underline">
             aplicações IPTV
           </Link>{" "}
           e{" "}
-          <Link href="/installation-guides" className="text-white underline-offset-4 hover:underline">
+          <Link href="/guias-instalacao" className="text-white underline-offset-4 hover:underline">
             guias de instalação
           </Link>
           .
@@ -260,8 +260,8 @@ export default function OQueEIptvPage() {
         </h2>
         <p>
           O ecossistema habitual em Portugal inclui Smart TV (Samsung, LG e outras com loja de apps), Amazon Fire Stick /
-          Fire TV, Android TV e Google TV, telemóveis e tablets Android ou iOS, computadores e boxes MAG quando o seu
-          setup o exige.
+          Fire TV, Android TV e Google TV, telemóveis e tablets Android ou iOS, computadores e boxes MAG quando a sua
+          configuração o exige.
         </p>
         <ul className="list-disc space-y-2 pl-5">
           <li>Smart TV — instale o player na loja da televisão</li>
@@ -272,11 +272,11 @@ export default function OQueEIptvPage() {
         </ul>
         <p>
           Esta página não substitui o hub completo: veja a matriz e recomendações em{" "}
-          <Link href="/apps" className="text-white underline-offset-4 hover:underline">
+          <Link href="/aplicacoes" className="text-white underline-offset-4 hover:underline">
             aplicações IPTV
           </Link>{" "}
           e os passos em{" "}
-          <Link href="/installation-guides" className="text-white underline-offset-4 hover:underline">
+          <Link href="/guias-instalacao" className="text-white underline-offset-4 hover:underline">
             guias de instalação
           </Link>
           .
@@ -383,7 +383,7 @@ export default function OQueEIptvPage() {
           <li>4K só quando a fonte, o dispositivo e a ligação aguentam</li>
           <li>O catálogo pode mudar; confirme canais importantes no serviço ativo</li>
           <li>
-            Uptime de 99,9% é um compromisso de disponibilidade do serviço — não significa que a sua rede local nunca
+            Disponibilidade de 99,9% é um compromisso do serviço — não significa que a sua rede local nunca
             tenha problemas
           </li>
           <li>A qualidade do player e do aparelho também conta</li>
@@ -397,7 +397,7 @@ export default function OQueEIptvPage() {
             checklist de buffering
           </Link>{" "}
           e o{" "}
-          <Link href="/faq" className="text-white underline-offset-4 hover:underline">
+          <Link href="/perguntas-frequentes" className="text-white underline-offset-4 hover:underline">
             FAQ
           </Link>
           .
@@ -419,7 +419,7 @@ export default function OQueEIptvPage() {
             { t: "+45.000", d: "Canais em direto" },
             { t: "+200.000", d: "Filmes (VOD)" },
             { t: "+40.000", d: "Séries (VOD)" },
-            { t: "99,9%", d: "Uptime" },
+            { t: "99,9%", d: "Disponibilidade" },
             { t: "24/7", d: "Suporte" },
             { t: "1 · 2 · 3", d: "Ligações" },
           ].map((item) => (
@@ -436,7 +436,7 @@ export default function OQueEIptvPage() {
           </Link>
           . Pode pedir o <strong className="text-white">teste de 24 horas</strong> ao suporte antes de pagar; após a
           compra, a <strong className="text-white">garantia de 7 dias</strong> aplica-se conforme a{" "}
-          <Link href="/refund-policy" className="text-white underline-offset-4 hover:underline">
+          <Link href="/politica-de-reembolso" className="text-white underline-offset-4 hover:underline">
             Política de Reembolso
           </Link>
           . Quem somos e como operamos:{" "}
@@ -464,11 +464,11 @@ export default function OQueEIptvPage() {
             artigo sobre legalidade e listas grátis
           </Link>{" "}
           e os{" "}
-          <Link href="/terms" className="text-white underline-offset-4 hover:underline">
+          <Link href="/termos" className="text-white underline-offset-4 hover:underline">
             Termos de Serviço
           </Link>
           . Dúvidas práticas:{" "}
-          <Link href="/faq" className="text-white underline-offset-4 hover:underline">
+          <Link href="/perguntas-frequentes" className="text-white underline-offset-4 hover:underline">
             FAQ
           </Link>
           .
@@ -485,7 +485,7 @@ export default function OQueEIptvPage() {
         </div>
         <p className="mt-6 text-[14px] text-slate">
           Mais respostas em{" "}
-          <Link href="/faq" className="text-white underline-offset-4 hover:underline">
+          <Link href="/perguntas-frequentes" className="text-white underline-offset-4 hover:underline">
             perguntas frequentes
           </Link>
           .
@@ -502,7 +502,7 @@ export default function OQueEIptvPage() {
             description: "Catálogo PT e desporto no serviço.",
           },
           {
-            href: "/apps",
+            href: "/aplicacoes",
             label: "Ver aplicações compatíveis",
             description: "Dispositivos e visão geral de instalação.",
           },
@@ -512,12 +512,12 @@ export default function OQueEIptvPage() {
             description: "Preços e ligações simultâneas.",
           },
           {
-            href: "/faq",
+            href: "/perguntas-frequentes",
             label: "Consultar as perguntas frequentes",
             description: "Instalação, teste e suporte.",
           },
           {
-            href: "/installation-guides",
+            href: "/guias-instalacao",
             label: "Guias de instalação",
             description: "Passo a passo por aparelho.",
           },
@@ -546,7 +546,7 @@ export default function OQueEIptvPage() {
           <Link href="/canais" className="btn btn-ghost">
             Ver canais
           </Link>
-          <Link href="/apps" className="btn btn-ghost">
+          <Link href="/aplicacoes" className="btn btn-ghost">
             Conhecer aplicações
           </Link>
         </div>

@@ -20,11 +20,11 @@ export type SitemapEntry = {
 };
 
 /** Stable content revision date for static marketing/legal pages. */
-const CONTENT_UPDATED = "2026-08-10";
+const CONTENT_UPDATED = "2026-10-14";
 
 /**
  * Explicit allowlist of indexable routes.
- * Excluded by design: /checkout, /thank-you, /pagamento-usd/*, /api/*, 404, filtered/query URLs.
+ * Excluded by design: /checkout, /obrigado, /pagamento-usd/*, /api/*, 404, filtered/query URLs.
  */
 const STATIC_INDEXABLE: Omit<SitemapEntry, "lastModified">[] = [
   // Money / conversion
@@ -35,23 +35,28 @@ const STATIC_INDEXABLE: Omit<SitemapEntry, "lastModified">[] = [
   { path: "/pack-premium", changeFrequency: "weekly", priority: 0.88 },
   { path: "/pack-familia", changeFrequency: "weekly", priority: 0.88 },
   { path: "/canais", changeFrequency: "weekly", priority: 0.9 },
-  { path: "/apps", changeFrequency: "weekly", priority: 0.9 },
+  { path: "/aplicacoes", changeFrequency: "weekly", priority: 0.9 },
   { path: "/o-que-e-iptv", changeFrequency: "monthly", priority: 0.85 },
-  { path: "/faq", changeFrequency: "weekly", priority: 0.85 },
+  { path: "/perguntas-frequentes", changeFrequency: "weekly", priority: 0.85 },
+  { path: "/iptv-portugal-whatsapp", changeFrequency: "monthly", priority: 0.8 },
+  { path: "/revendedores", changeFrequency: "monthly", priority: 0.85 },
+  { path: "/conversor-m3u-xtream", changeFrequency: "monthly", priority: 0.75 },
+  { path: "/verificador-conta-iptv", changeFrequency: "monthly", priority: 0.75 },
+  { path: "/atualizar-lista-m3u", changeFrequency: "monthly", priority: 0.7 },
   // Trust / retention
   { path: "/sobre-nos", changeFrequency: "monthly", priority: 0.75 },
-  { path: "/renew", changeFrequency: "monthly", priority: 0.7 },
+  { path: "/renovar", changeFrequency: "monthly", priority: 0.7 },
   // Support clusters
-  { path: "/installation-guides", changeFrequency: "weekly", priority: 0.85 },
+  { path: "/guias-instalacao", changeFrequency: "weekly", priority: 0.85 },
   { path: "/blog", changeFrequency: "weekly", priority: 0.8 },
   // Legal (indexable, low priority)
-  { path: "/privacy-policy", changeFrequency: "yearly", priority: 0.3 },
-  { path: "/terms", changeFrequency: "yearly", priority: 0.3 },
-  { path: "/refund-policy", changeFrequency: "yearly", priority: 0.3 },
-  { path: "/dmca-policy", changeFrequency: "yearly", priority: 0.3 },
+  { path: "/politica-de-privacidade", changeFrequency: "yearly", priority: 0.3 },
+  { path: "/termos", changeFrequency: "yearly", priority: 0.3 },
+  { path: "/politica-de-reembolso", changeFrequency: "yearly", priority: 0.3 },
+  { path: "/politica-dmca", changeFrequency: "yearly", priority: 0.3 },
 ];
 
-const EXCLUDED_PREFIXES = ["/checkout", "/thank-you", "/pagamento-usd", "/api"];
+const EXCLUDED_PREFIXES = ["/checkout", "/obrigado", "/pagamento-usd", "/api"];
 
 function isExcluded(path: string): boolean {
   if (!path) return false;
@@ -75,7 +80,7 @@ export function getSitemapEntries(): SitemapEntry[] {
   }
 
   for (const guide of guides) {
-    const path = `/installation-guides/${guide.slug}`;
+    const path = `/guias-instalacao/${guide.slug}`;
     if (isExcluded(path)) continue;
     byPath.set(path, {
       path,

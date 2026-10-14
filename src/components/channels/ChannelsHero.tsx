@@ -37,7 +37,7 @@ export default function ChannelsHero({ floatingLogos }: ChannelsHeroProps) {
               <Link href="/precos" className="btn btn-solid" aria-label="Consultar os nossos planos">
                 Ver preços
               </Link>
-              <Link href="/apps" className="btn btn-ghost" aria-label="Ver aplicações compatíveis">
+              <Link href="/aplicacoes" className="btn btn-ghost" aria-label="Ver aplicações compatíveis">
                 Ver aplicações
               </Link>
             </div>

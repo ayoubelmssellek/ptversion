@@ -7,6 +7,22 @@ export function getWhatsAppIntl(): string {
   return "212637573773";
 }
 
+export function buildWhatsAppUrl(message: string): string {
+  return `https://wa.me/${getWhatsAppIntl()}?text=${encodeURIComponent(message)}`;
+}
+
+/** Prefill for 24h trial requests (hero, banner, CTAs). */
+export function buildTestWhatsAppUrl(): string {
+  return buildWhatsAppUrl(
+    [
+      "Olá PortugalIPTV 👋",
+      "",
+      "Quero pedir o teste grátis de 24 horas.",
+      "Dispositivo principal: (ex.: Smart TV / Fire Stick / Android)",
+    ].join("\n"),
+  );
+}
+
 export function buildPlanWhatsAppUrl(options: {
   planLabel: string;
   price: number;
@@ -26,7 +42,7 @@ export function buildPlanWhatsAppUrl(options: {
     `Por favor, enviem-me os detalhes de pagamento e ativação.`,
   ].join("\n");
 
-  return `https://wa.me/${getWhatsAppIntl()}?text=${encodeURIComponent(message)}`;
+  return buildWhatsAppUrl(message);
 }
 
 export function openPlanWhatsApp(options: {

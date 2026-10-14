@@ -1,21 +1,35 @@
 @import "tailwindcss";
 
 :root {
-  --bg: #000000;
-  --bg-deep: #030303;
-  --bg-surface: #1a1a1a;
+  --bg: #050806;
+  --bg-deep: #08110c;
+  --bg-surface: #0f1a14;
   --bg-light: #fefefe;
   --bg-cloud: #e9ecf2;
   --fg: #ffffff;
   --fg-charcoal: #404040;
   --fg-near: #3f3f3f;
-  --fg-slate: #767d88;
-  --fg-mid: #7d848e;
-  --fg-muted: #a7a7a7;
-  --fg-footer: #999999;
-  --border-dark: #27272a;
+  --fg-slate: #8a948c;
+  --fg-mid: #7d8a82;
+  --fg-muted: #a7b0a9;
+  --fg-footer: #9aa39c;
+  --border-dark: #1e3328;
   --border-light: #c9ccd1;
   --border-lighter: #d0d4d4;
+  /* Portugal flag — strong accents on dark green-black base */
+  --pt-green: #006b3f;
+  --pt-green-bright: #22c55e;
+  --pt-red: #e10600;
+  --pt-red-bright: #ff2a1f;
+  --pt-gold: #e8b923;
+  /* Trial banner + nav — hero fills the rest of the first viewport */
+  --site-header-h: 7rem;
+}
+
+@media (min-width: 768px) {
+  :root {
+    --site-header-h: 8rem;
+  }
 }
 
 @theme inline {
@@ -31,12 +45,33 @@
   --color-footer: var(--fg-footer);
   --color-line: var(--border-dark);
   --color-line-light: var(--border-light);
-  --color-accent: #ffffff;
-  --color-accent-bright: #ffffff;
-  --color-accent-hot: #a7a7a7;
+  --color-accent: var(--pt-red);
+  --color-accent-bright: var(--pt-red-bright);
+  --color-accent-hot: var(--pt-green-bright);
+  --color-pt-green: var(--pt-green);
+  --color-pt-green-bright: var(--pt-green-bright);
+  --color-pt-red: var(--pt-red);
+  --color-pt-red-bright: var(--pt-red-bright);
+  --color-pt-gold: var(--pt-gold);
   --color-elevated: #1a1a1a;
   --color-soft: #1a1a1a;
   --font-sans: var(--font-dm);
+  --animate-vod-marquee: vod-marquee 40s linear infinite;
+}
+
+@keyframes vod-marquee {
+  from {
+    transform: translate3d(0, 0, 0);
+  }
+  to {
+    transform: translate3d(-50%, 0, 0);
+  }
+}
+
+.animate-vod-marquee {
+  will-change: transform;
+  backface-visibility: hidden;
+  transform: translate3d(0, 0, 0);
 }
 
 * {
@@ -45,6 +80,7 @@
 
 html {
   scroll-behavior: smooth;
+  overflow-x: hidden;
 }
 
 body {
@@ -55,6 +91,7 @@ body {
   letter-spacing: -0.16px;
   line-height: 1.4;
   min-height: 100vh;
+  overflow-x: hidden;
 }
 
 h1,
@@ -74,7 +111,7 @@ a {
 }
 
 ::selection {
-  background: #52525b;
+  background: color-mix(in srgb, var(--pt-green) 55%, #111);
   color: #ffffff;
 }
 
@@ -85,14 +122,14 @@ a {
 
 .panel-light ::selection,
 .panel-light *::selection {
-  background: #27272a;
+  background: color-mix(in srgb, var(--pt-red) 35%, #27272a);
   color: #ffffff;
 }
 
 input::selection,
 textarea::selection,
 select::selection {
-  background: #52525b;
+  background: color-mix(in srgb, var(--pt-green) 55%, #111);
   color: #ffffff;
 }
 
@@ -111,7 +148,7 @@ select option {
   font-weight: 500;
   letter-spacing: 0.35px;
   text-transform: uppercase;
-  color: var(--fg-slate);
+  color: var(--pt-green-bright);
 }
 
 .micro {
@@ -132,33 +169,61 @@ select option {
   font-size: 14px;
   font-weight: 600;
   letter-spacing: -0.16px;
-  transition: opacity 0.2s ease, background-color 0.2s ease, color 0.2s ease;
+  transition: opacity 0.2s ease, background-color 0.2s ease, color 0.2s ease, border-color 0.2s ease,
+    box-shadow 0.2s ease;
 }
 
 .btn:hover {
-  opacity: 0.88;
+  opacity: 0.92;
 }
 
 .btn-solid {
-  background: #ffffff;
-  color: #0c0c0c;
+  background: var(--pt-red);
+  color: #ffffff;
+  box-shadow: 0 0 0 1px color-mix(in srgb, var(--pt-red) 40%, transparent);
+}
+
+.btn-solid:hover {
+  background: var(--pt-red-bright);
+  opacity: 1;
+  box-shadow: 0 8px 28px color-mix(in srgb, var(--pt-red) 35%, transparent);
 }
 
 .btn-ghost {
-  background: transparent;
+  background: color-mix(in srgb, var(--pt-green) 12%, transparent);
   color: #ffffff;
-  border: 1px solid #27272a;
+  border: 1px solid color-mix(in srgb, var(--pt-green-bright) 45%, #27272a);
 }
 
 .btn-ghost:hover {
-  border-color: #c9ccd1;
+  background: color-mix(in srgb, var(--pt-green) 22%, transparent);
+  border-color: var(--pt-green-bright);
   opacity: 1;
 }
 
+.pt-flag-rail {
+  height: 5px;
+  background: linear-gradient(90deg, var(--pt-green) 50%, var(--pt-red) 50%);
+}
+
+.brand-mark {
+  background: linear-gradient(90deg, var(--pt-green-bright) 0%, #fff 45%, var(--pt-red) 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
 .surface {
-  background: #1a1a1a;
-  border: 1px solid #27272a;
+  background: var(--bg-surface);
+  border: 1px solid var(--border-dark);
   border-radius: 8px;
+}
+
+a:focus-visible,
+button:focus-visible,
+.btn:focus-visible {
+  outline: 2px solid var(--pt-green-bright);
+  outline-offset: 2px;
 }
 
 .img-frame {
@@ -223,4 +288,10 @@ select option {
 
 .animate-float-soft {
   animation: float-soft 5s ease-in-out infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .animate-vod-marquee {
+    animation: none !important;
+  }
 }
