@@ -16,7 +16,7 @@ export default function PortugueseSports({ sportsLogos, channelLogos }: Portugue
   const showcase = [...sportChannels, ...featuredSports].slice(0, 7);
 
   return (
-    <section className="section-shell py-20 md:py-28">
+    <section id="desporto" className="section-shell scroll-mt-24 py-20 md:py-28">
       <Reveal>
         <p className="label">Desporto Português</p>
         <h2 className="mt-4 max-w-2xl text-[36px] tracking-[-0.9px] text-white md:text-[44px]">

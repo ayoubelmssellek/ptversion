@@ -118,7 +118,7 @@ export default function ChannelsPage() {
       </section>
 
       {/* 7. Filmes, séries e VOD */}
-      <section className="section-shell pb-8 md:pb-10" aria-labelledby="vod-heading">
+      <section id="vod" className="section-shell scroll-mt-24 pb-8 md:pb-10" aria-labelledby="vod-heading">
         <p className="label">Em direto e sob pedido</p>
         <h2 id="vod-heading" className="mt-4 max-w-2xl text-[32px] tracking-[-0.8px] text-white md:text-[40px]">
           Filmes, séries e VOD
