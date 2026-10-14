@@ -17,18 +17,14 @@ export default function Header() {
     <header className="sticky top-0 z-50 border-b border-line/80 bg-deep/95 backdrop-blur-md">
       <TrialBanner />
       <div className="section-shell flex h-16 items-center justify-between gap-4 md:h-20">
-        <Link
-          href="/"
-          className="relative inline-flex h-10 w-[190px] shrink-0 sm:w-[210px] md:h-11 md:w-[240px]"
-          aria-label="PortugalIPTV — início"
-        >
+        <Link href="/" className="inline-flex shrink-0" aria-label="PortugalIPTV — início">
           <Image
             src={brandLogo}
             alt="Portugal IPTV — logo IPTV Portugal"
             title="Portugal IPTV"
-            fill
-            className="object-contain object-left object-[left_center] scale-[1.15] origin-left"
-            sizes="240px"
+            height={44}
+            width={109}
+            className="h-10 w-auto md:h-11"
             priority
           />
         </Link>

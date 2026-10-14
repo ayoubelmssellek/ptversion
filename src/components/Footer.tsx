@@ -23,14 +23,14 @@ export default function Footer() {
       <div className="pt-flag-rail" aria-hidden="true" />
       <div className="section-shell grid gap-12 py-16 md:grid-cols-4 md:gap-8">
         <div className="md:col-span-1">
-          <Link href="/" className="relative inline-flex h-11 w-[240px]" aria-label="PortugalIPTV — início">
+          <Link href="/" className="inline-flex shrink-0" aria-label="PortugalIPTV — início">
             <Image
               src={brandLogo}
               alt="Portugal IPTV — logo IPTV Portugal"
               title="Portugal IPTV"
-              fill
-              className="object-contain object-left scale-[1.1] origin-left"
-              sizes="240px"
+              height={44}
+              width={109}
+              className="h-11 w-auto"
             />
           </Link>
           <p className="mt-4 max-w-xs text-[13px] leading-[1.4] tracking-[-0.16px] text-slate">
