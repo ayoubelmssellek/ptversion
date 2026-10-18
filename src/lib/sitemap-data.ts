@@ -45,6 +45,7 @@ const STATIC_INDEXABLE: Omit<SitemapEntry, "lastModified">[] = [
   { path: "/atualizar-lista-m3u", changeFrequency: "monthly", priority: 0.7 },
   // Trust / retention
   { path: "/sobre-nos", changeFrequency: "monthly", priority: 0.75 },
+  { path: "/avaliacoes", changeFrequency: "weekly", priority: 0.75 },
   { path: "/renovar", changeFrequency: "monthly", priority: 0.7 },
   // Support clusters
   { path: "/guias-instalacao", changeFrequency: "weekly", priority: 0.85 },

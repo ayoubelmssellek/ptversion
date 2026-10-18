@@ -14,6 +14,14 @@ export type OrderPayload = {
   country?: string;
 };
 
+export type ReviewSubmissionPayload = {
+  name: string;
+  email: string;
+  location: string;
+  rating: number;
+  comment: string;
+};
+
 function buildOrderWhatsAppUrl(order: OrderPayload) {
   const connectionLabel =
     order.connections === 1 ? "1 ligação" : `${order.connections} ligações`;
@@ -121,6 +129,21 @@ function adminHtml(order: OrderPayload) {
   </div>`;
 }
 
+function reviewAdminHtml(review: ReviewSubmissionPayload) {
+  return `
+  <div style="font-family:Arial,sans-serif;line-height:1.5;color:#111;max-width:560px">
+    <h1 style="font-size:22px;margin:0 0 12px">Nova avaliação no site</h1>
+    <table style="width:100%;border-collapse:collapse;margin:16px 0">
+      <tr><td style="padding:6px 0">Nome</td><td style="padding:6px 0;text-align:right">${escapeHtml(review.name)}</td></tr>
+      <tr><td style="padding:6px 0">Email</td><td style="padding:6px 0;text-align:right">${escapeHtml(review.email)}</td></tr>
+      <tr><td style="padding:6px 0">Localidade</td><td style="padding:6px 0;text-align:right">${escapeHtml(review.location || "—")}</td></tr>
+      <tr><td style="padding:6px 0">Classificação</td><td style="padding:6px 0;text-align:right"><strong>${review.rating}/5</strong></td></tr>
+    </table>
+    <p style="white-space:pre-wrap;border-top:1px solid #eee;padding-top:12px">${escapeHtml(review.comment)}</p>
+    <p style="color:#555;font-size:13px">Reveja e, se aprovar, adicione a src/data/client-reviews.json</p>
+  </div>`;
+}
+
 function escapeHtml(value: string) {
   return value
     .replaceAll("&", "&amp;")
@@ -177,6 +200,36 @@ export async function sendOrderEmails(order: OrderPayload) {
       `Plan: ${order.productName}`,
       `Connections: ${order.connections}`,
       `Total: ${money(order.price)}`,
+    ].join("\n"),
+  });
+
+  return { sent: true as const };
+}
+
+/** Notifies your inbox when a visitor submits a review on /avaliacoes. */
+export async function sendReviewSubmissionEmail(review: ReviewSubmissionPayload) {
+  if (!isMailConfigured()) {
+    return { sent: false as const, reason: "SMTP not configured" };
+  }
+
+  const transporter = createMailTransport();
+  const from = requiredEnv("SMTP_FROM");
+  const notifyTo = requiredEnv("ORDER_NOTIFY_EMAIL");
+
+  await transporter.sendMail({
+    from,
+    to: notifyTo,
+    replyTo: review.email,
+    subject: `[Avaliação] ${review.rating}/5 — ${review.name}`,
+    html: reviewAdminHtml(review),
+    text: [
+      `Nova avaliação no site`,
+      `Nome: ${review.name}`,
+      `Email: ${review.email}`,
+      `Localidade: ${review.location || "—"}`,
+      `Classificação: ${review.rating}/5`,
+      ``,
+      review.comment,
     ].join("\n"),
   });
 

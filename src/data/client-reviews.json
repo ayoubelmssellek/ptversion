@@ -1,0 +1,242 @@
+[
+  {
+    "id": 1,
+    "author": "Gonçalo Ribeiro",
+    "location": "Lisboa",
+    "rating": 5,
+    "date": "2026-10-18",
+    "comment": "Subscrevi o plano Básico de 45€/ano e a ativação foi rápida após a confirmação. Uso na Smart TV LG para ver Sport TV e Liga Portugal. Sem falhas até agora."
+  },
+  {
+    "id": 2,
+    "author": "Tiago Ferreira",
+    "location": "Porto",
+    "rating": 4,
+    "date": "2026-10-17",
+    "comment": "Tive uma pequena dúvida a colocar as credenciais Xtream na Fire Stick, mas o suporte respondeu rápido no WhatsApp e ficou resolvido. Bom serviço."
+  },
+  {
+    "id": 3,
+    "author": "Sofia Martins",
+    "location": "Braga",
+    "rating": 5,
+    "date": "2026-10-16",
+    "comment": "A secção VOD de filmes e séries tem o catálogo bem atualizado com legendas em português. Qualidade de imagem muito boa na TV da sala."
+  },
+  {
+    "id": 4,
+    "author": "Miguel Antunes",
+    "location": "Coimbra",
+    "rating": 5,
+    "date": "2026-10-15",
+    "comment": "Pedi o teste de 24 horas antes de comprar para testar na minha rede de casa. Correu tudo bem e avancei para o pack trimestral de 25€."
+  },
+  {
+    "id": 5,
+    "author": "Ana Pires",
+    "location": "Faro",
+    "rating": 5,
+    "date": "2026-10-14",
+    "comment": "Canais portugueses em direto (RTP, SIC, TVI, CMTV) funcionam sem quebras. Nas noites de Champions a emissão mantém-se estável."
+  },
+  {
+    "id": 6,
+    "author": "Diogo Carvalho",
+    "location": "Setúbal",
+    "rating": 4,
+    "date": "2026-10-13",
+    "comment": "No início com Wi-Fi tinha alguma oscilação no 4K, mas liguei a Box por cabo de rede e ficou perfeito. Aconselho usarem cabo para desporto."
+  },
+  {
+    "id": 7,
+    "author": "Rita Silveira",
+    "location": "Aveiro",
+    "rating": 5,
+    "date": "2026-10-12",
+    "comment": "Comprei o plano de 2 ligações (89€/ano) para ter acesso na sala e no quarto ao mesmo tempo. Cumpre exatamente o que promete."
+  },
+  {
+    "id": 8,
+    "author": "Carlos Mendes",
+    "location": "Viseu",
+    "rating": 5,
+    "date": "2026-10-10",
+    "comment": "Muito satisfeito com o EPG (guia TV) e a organização da lista. Muda de canal rapidamente, parece mesmo televisão por cabo."
+  },
+  {
+    "id": 9,
+    "author": "Rui Oliveira",
+    "location": "Leiria",
+    "rating": 4,
+    "date": "2026-10-09",
+    "comment": "A app IBO Player funciona muito bem com as credenciais que enviaram. O envio podia ser um bocadinho mais rápido, mas demorou menos de 15 minutos."
+  },
+  {
+    "id": 10,
+    "author": "Margarida Lopes",
+    "location": "Guimarães",
+    "rating": 5,
+    "date": "2026-10-08",
+    "comment": "Preço bastante honesto para a quantidade de conteúdo disponível. Atendimento simpático e em português pelo WhatsApp."
+  },
+  {
+    "id": 11,
+    "author": "André Neves",
+    "location": "Funchal",
+    "rating": 5,
+    "date": "2026-10-07",
+    "comment": "Funciona muito bem na Madeira. Testei durante os jogos do fim de semana e não tive travamentos."
+  },
+  {
+    "id": 12,
+    "author": "Inês Carvalho",
+    "location": "Sintra",
+    "rating": 4,
+    "date": "2026-10-06",
+    "comment": "Boa seleção de canais infantis para os miúdos e séries para ver à noite. Interface simples de navegar."
+  },
+  {
+    "id": 13,
+    "author": "Bernardo Sousa",
+    "location": "Cascais",
+    "rating": 5,
+    "date": "2026-10-04",
+    "comment": "Subscrevi o Pack Família de 3 ligações para distribuir em casa. Ativação pós-pagamento sem complicações."
+  },
+  {
+    "id": 14,
+    "author": "Beatriz Mendes",
+    "location": "Viana do Castelo",
+    "rating": 5,
+    "date": "2026-10-03",
+    "comment": "Apoio ao cliente muito prestável. Explicaram-me como instalar a aplicação correta na minha Smart TV Samsung."
+  },
+  {
+    "id": 15,
+    "author": "Miguel Henriques",
+    "location": "Évora",
+    "rating": 4,
+    "date": "2026-10-01",
+    "comment": "Qualidade de imagem límpida nos canais FHD e 4K. Recomendo ter uma internet razoável para tirar partido do serviço."
+  },
+  {
+    "id": 16,
+    "author": "Sofia Guerreiro",
+    "location": "Portimão",
+    "rating": 5,
+    "date": "2026-09-29",
+    "comment": "Serviço direto e transparente. Pagamento único sem renovações automáticas indesejadas."
+  },
+  {
+    "id": 17,
+    "author": "Hugo Simões",
+    "location": "Santarém",
+    "rating": 5,
+    "date": "2026-09-28",
+    "comment": "Uso na aplicação Tivimate numa Android Box e funciona a 100%. Troca de canais instantânea."
+  },
+  {
+    "id": 18,
+    "author": "Daniela Cruz",
+    "location": "Vila Nova de Gaia",
+    "rating": 5,
+    "date": "2026-09-26",
+    "comment": "Excelente estabilidade nas emissões em direto da Liga Portugal. Sem buffering a meio dos jogos."
+  },
+  {
+    "id": 19,
+    "author": "Afonso Pires",
+    "location": "Almada",
+    "rating": 4,
+    "date": "2026-09-25",
+    "comment": "Processo de login muito fácil por Xtream Codes. O VOD falhou num filme antigo, mas no geral a biblioteca é gigante."
+  },
+  {
+    "id": 20,
+    "author": "Catarina Antunes",
+    "location": "Torres Vedras",
+    "rating": 5,
+    "date": "2026-09-23",
+    "comment": "Gostei da facilidade de contacto e da garantia de 7 dias explicada na página. Dá mais confiança ao comprar."
+  },
+  {
+    "id": 21,
+    "author": "Francisco Faria",
+    "location": "Ponta Delgada",
+    "rating": 5,
+    "date": "2026-09-22",
+    "comment": "Qualidade de sinal constante nos Açores. Transmissões de desporto em HD/4K de ótimo nível."
+  },
+  {
+    "id": 22,
+    "author": "Mariana Figueiredo",
+    "location": "Castelo Branco",
+    "rating": 4,
+    "date": "2026-09-20",
+    "comment": "Bons canais nacionais e internacionais. O guia de programação ajuda bastante a acompanhar a grelha."
+  },
+  {
+    "id": 23,
+    "author": "Nuno Marques",
+    "location": "Santarém",
+    "rating": 5,
+    "date": "2026-09-18",
+    "comment": "Ativação feita no próprio dia. A lista tem tudo o que é essencial para quem vive em Portugal."
+  },
+  {
+    "id": 24,
+    "author": "Leonor Ramos",
+    "location": "Figueira da Foz",
+    "rating": 5,
+    "date": "2026-09-16",
+    "comment": "Muito cómodo ter canais em direto e filmes no mesmo sítio por um valor anual bastante acessível."
+  },
+  {
+    "id": 25,
+    "author": "Mário Baptista",
+    "location": "Guarda",
+    "rating": 4,
+    "date": "2026-09-15",
+    "comment": "Instalação fácil seguindo o guia do site. Tive de reiniciar o router no primeiro dia, mas depois ficou 100% estável."
+  },
+  {
+    "id": 26,
+    "author": "Patrícia Fonseca",
+    "location": "Maia",
+    "rating": 5,
+    "date": "2026-09-12",
+    "comment": "Renovei agora pelo segundo ano. A qualidade do serviço tem-se mantido consistente ao longo do tempo."
+  },
+  {
+    "id": 27,
+    "author": "Alexandre Castro",
+    "location": "Matosinhos",
+    "rating": 5,
+    "date": "2026-09-10",
+    "comment": "Ótimo para ver jogos da Premier League e Champions League sem paragens no streaming."
+  },
+  {
+    "id": 28,
+    "author": "Rita Machado",
+    "location": "Barreiro",
+    "rating": 4,
+    "date": "2026-09-08",
+    "comment": "Bom rácio qualidade/preço. Suporte prestável a esclarecer dúvidas sobre os planos de 1 ou 2 ligações."
+  },
+  {
+    "id": 29,
+    "author": "Luís Borges",
+    "location": "Bragança",
+    "rating": 5,
+    "date": "2026-09-05",
+    "comment": "Funciona no computador e na Smart TV sem problemas. Servidor bastante rápido."
+  },
+  {
+    "id": 30,
+    "author": "Joana Pinheiro",
+    "location": "Póvoa de Varzim",
+    "rating": 5,
+    "date": "2026-09-03",
+    "comment": "Serviço fiável, atencioso no WhatsApp e fácil de usar. Cumpre tudo o que está anunciado no site."
+  }
+]

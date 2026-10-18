@@ -5,6 +5,7 @@ import JsonLd from "@/components/JsonLd";
 import Pricing from "@/components/Pricing";
 import RelatedContent from "@/components/RelatedContent";
 import ChannelsShowcase from "@/components/home/ChannelsShowcase";
+import ClientReviews from "@/components/home/ClientReviews";
 import HomeHeadAuthority from "@/components/home/HomeHeadAuthority";
 import {
   homeDeviceExpectations,
@@ -156,6 +157,8 @@ export default function HomePage() {
       <section className="section-shell py-16 md:py-24">
         <Pricing />
       </section>
+
+      <ClientReviews />
 
       <section className="section-shell pb-12 md:pb-16" aria-labelledby="home-packs-heading">
         <p className="label">Packs em destaque</p>

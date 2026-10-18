@@ -45,6 +45,7 @@ Copy these into GSC URL Inspection. Priority order: money → hubs → tools →
 | built  | https://www.portugaliptvpro.shop/verificador-conta-iptv | Verificador conta |
 | built  | https://www.portugaliptvpro.shop/atualizar-lista-m3u | Atualizar lista M3U |
 | built  | https://www.portugaliptvpro.shop/sobre-nos | Sobre nós |
+| built  | https://www.portugaliptvpro.shop/avaliacoes | Avaliações + formulário |
 | built  | https://www.portugaliptvpro.shop/renovar | Renovar |
 
 ### Priority B — installation guides

@@ -73,3 +73,5 @@ next-env.d.ts
 *.local
 .DS_Store
 Thumbs.db
+/myclientreview.json
+/portugaliptvpro.shop-Coverage-*/

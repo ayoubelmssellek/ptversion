@@ -41,6 +41,7 @@ const STATIC = [
   "/verificador-conta-iptv",
   "/atualizar-lista-m3u",
   "/sobre-nos",
+  "/avaliacoes",
   "/renovar",
   "/guias-instalacao",
   "/blog",

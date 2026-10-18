@@ -72,6 +72,11 @@ export default function Footer() {
               </Link>
             </li>
             <li>
+              <Link href="/avaliacoes" className="hover:text-white">
+                Avaliações
+              </Link>
+            </li>
+            <li>
               <Link href="/sobre-nos" className="hover:text-white">
                 Sobre nós
               </Link>
