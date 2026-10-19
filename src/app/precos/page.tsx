@@ -13,6 +13,7 @@ import {
   precosIncludedFeatures,
   precosPlanFeatures,
 } from "@/data/precos-content";
+import { formatRatingLabel, getReviewStats } from "@/data/reviews";
 import { getFamilyPlanPrice } from "@/lib/plan-pricing";
 import { buildMetadata, faqJsonLd, productOffersJsonLd, serviceJsonLd } from "@/lib/seo";
 
@@ -34,6 +35,7 @@ export default function PrecosPage() {
     ...plans.two,
     { id: "3conn", label: "1 Ano · 3 ligações", price: getFamilyPlanPrice() },
   ];
+  const reviewStats = getReviewStats();
 
   return (
     <>
@@ -66,6 +68,15 @@ export default function PrecosPage() {
         </div>
         <p className="mt-6 text-[13px] text-muted">
           Teste 24 horas sob pedido · garantia 7 dias · uptime 99,9% (compromisso de disponibilidade)
+          {reviewStats.reviewCount > 0 ? (
+            <>
+              {" "}
+              ·{" "}
+              <Link href="/avaliacoes" className="text-slate hover:text-white">
+                {formatRatingLabel(reviewStats)}
+              </Link>
+            </>
+          ) : null}
         </p>
       </section>
 

@@ -11,6 +11,7 @@ import {
   type PackSlug,
 } from "@/data/packs";
 import { site } from "@/data/content";
+import { formatRatingLabel, getReviewStats } from "@/data/reviews";
 import { faqJsonLd, packProductJsonLd } from "@/lib/seo";
 import { getWhatsAppIntl } from "@/lib/whatsapp";
 
@@ -41,6 +42,7 @@ export default function PackLanding({ slug }: { slug: PackSlug }) {
     }).`,
   )}`;
   const siblings = siblingPacks(slug);
+  const reviewStats = getReviewStats();
 
   const crumbs = [
     { name: "Início", path: "/" },
@@ -83,6 +85,15 @@ export default function PackLanding({ slug }: { slug: PackSlug }) {
         <p className="mt-2 text-[14px] text-slate">
           ≈ €{pack.monthlyApprox()}/mês · {pack.connections} ligaç
           {pack.connections > 1 ? "ões" : "ão"} · pagamento único
+          {reviewStats.reviewCount > 0 ? (
+            <>
+              {" "}
+              ·{" "}
+              <Link href="/avaliacoes" className="text-slate hover:text-white">
+                {formatRatingLabel(reviewStats)}
+              </Link>
+            </>
+          ) : null}
         </p>
 
         <p className="mt-6 max-w-2xl text-[16px] leading-[1.55] text-slate">{pack.intro}</p>

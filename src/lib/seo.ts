@@ -130,14 +130,17 @@ export function websiteJsonLd() {
   };
 }
 
-/** Aggregate offer prices derived from live plan env/defaults — never hardcode fake floors. */
+/**
+ * Aggregate offer prices derived from live plan env/defaults — never hardcode fake floors.
+ * Do NOT nest review / aggregateRating here: Google Review snippets do not support Service
+ * (only Product, SoftwareApplication, etc.) — that triggered GSC "Invalid object type".
+ */
 export function serviceJsonLd() {
   const { one, two } = getPlans();
   const allPrices = [...one, ...two, { price: getFamilyPlanPrice() }].map((p) => p.price);
   const lowPrice = Math.min(...allPrices);
   const highPrice = Math.max(...allPrices);
   const offerCount = one.length + two.length + 1;
-  const reviewFields = productReviewsJsonLd();
 
   return {
     "@context": "https://schema.org",
@@ -152,7 +155,6 @@ export function serviceJsonLd() {
     description:
       "Serviço IPTV em Portugal com canais em direto, desporto, VOD e qualidade até 4K. Teste grátis de 24 horas sob pedido. Planos mensais e anuais com ativação após confirmação do pagamento.",
     url: `${siteConfig.url}/precos`,
-    ...reviewFields,
     offers: {
       "@type": "AggregateOffer",
       priceCurrency: "EUR",
@@ -227,12 +229,15 @@ function merchantReturnPolicyJsonLd() {
   };
 }
 
-/** Matches the testimonials published on the homepage — count = real list length. */
-function productReviewsJsonLd() {
+/**
+ * Nest only under Product (Google-supported Review snippet types — not Service).
+ * Use includeIndividualReviews only on pages that show the review text (e.g. /avaliacoes).
+ */
+function productReviewsJsonLd(options?: { includeIndividualReviews?: boolean }) {
   const stats = getReviewStats();
   if (stats.reviewCount === 0) return {};
 
-  return {
+  const fields: Record<string, unknown> = {
     aggregateRating: {
       "@type": "AggregateRating",
       ratingValue: String(stats.ratingValue),
@@ -240,7 +245,10 @@ function productReviewsJsonLd() {
       bestRating: String(stats.bestRating),
       worstRating: String(stats.worstRating),
     },
-    review: reviews.map((item) => ({
+  };
+
+  if (options?.includeIndividualReviews) {
+    fields.review = reviews.map((item) => ({
       "@type": "Review",
       author: {
         "@type": "Person",
@@ -254,7 +262,29 @@ function productReviewsJsonLd() {
         bestRating: "5",
         worstRating: "1",
       },
-    })),
+    }));
+  }
+
+  return fields;
+}
+
+/** Full Product + reviews for /avaliacoes (reviews are visible on that page). */
+export function reviewsProductJsonLd() {
+  const image = absoluteOgImage();
+  return {
+    "@context": "https://schema.org",
+    "@type": "Product",
+    "@id": `${siteConfig.url}/avaliacoes#product`,
+    name: "PortugalIPTV — serviço IPTV Portugal",
+    description:
+      "Avaliações de clientes do serviço IPTV Portugal PortugalIPTV: canais, desporto, VOD e suporte.",
+    image: [image],
+    brand: {
+      "@type": "Brand",
+      name: siteConfig.name,
+    },
+    url: `${siteConfig.url}/avaliacoes`,
+    ...productReviewsJsonLd({ includeIndividualReviews: true }),
   };
 }
 

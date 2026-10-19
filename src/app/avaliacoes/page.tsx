@@ -1,10 +1,11 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import Breadcrumbs from "@/components/Breadcrumbs";
+import JsonLd from "@/components/JsonLd";
 import ReviewForm from "@/components/reviews/ReviewForm";
 import ReviewStars from "@/components/reviews/ReviewStars";
 import { formatRatingLabel, getReviewStats, reviews } from "@/data/reviews";
-import { buildMetadata } from "@/lib/seo";
+import { buildMetadata, reviewsProductJsonLd } from "@/lib/seo";
 
 export const metadata: Metadata = buildMetadata({
   title: "Avaliações IPTV Portugal — clientes PortugalIPTV",
@@ -23,6 +24,7 @@ export default function AvaliacoesPage() {
 
   return (
     <>
+      <JsonLd data={reviewsProductJsonLd()} />
       <section className="section-shell pb-10 pt-24 md:pb-12 md:pt-28">
         <Breadcrumbs items={breadcrumbItems} />
         <p className="animate-rise mt-6 label text-white/70">Opiniões de clientes</p>
