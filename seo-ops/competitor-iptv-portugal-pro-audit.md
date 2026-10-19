@@ -1,6 +1,6 @@
 # Competitor link & keyword audit — iptv-portugal.pro
 
-Pages crawled: **28**
+Pages crawled: *28*
 
 ## How their pages power each other (link graph)
 
