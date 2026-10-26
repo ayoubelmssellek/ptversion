@@ -37,7 +37,7 @@ export default function PackLanding({ slug }: { slug: PackSlug }) {
   const compare = pack.getCompare();
   const checkout = checkoutHrefForPack(pack);
   const wa = `https://wa.me/${getWhatsAppIntl()}?text=${encodeURIComponent(
-    `Olá — quero o ${pack.name} (€${price}, ${pack.connections} ${
+    `Olá PortugalIPTV — quero o ${pack.name} IPTV Portugal (€${price}, ${pack.connections} ${
       pack.connections > 1 ? "ligações" : "ligação"
     }).`,
   )}`;

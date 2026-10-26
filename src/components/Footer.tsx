@@ -2,7 +2,7 @@ import Image from "next/image";
 import Link from "next/link";
 import { site } from "@/data/content";
 import { packList } from "@/data/packs";
-import { getWhatsAppIntl } from "@/lib/whatsapp";
+import { buildContactWhatsAppUrl } from "@/lib/whatsapp";
 import brandLogo from "@/assets/brand/portugal-iptv-logo-navbar.jpeg";
 
 function footerPackLabel(pack: (typeof packList)[number]): string {
@@ -16,7 +16,7 @@ function footerPackLabel(pack: (typeof packList)[number]): string {
 
 export default function Footer() {
   const year = new Date().getFullYear();
-  const wa = `https://wa.me/${getWhatsAppIntl()}`;
+  const wa = buildContactWhatsAppUrl();
 
   return (
     <footer className="mt-auto border-t border-line bg-deep">

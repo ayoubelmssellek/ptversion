@@ -1,10 +1,10 @@
 import Link from "next/link";
-import { getWhatsAppIntl } from "@/lib/whatsapp";
+import { buildContactWhatsAppUrl } from "@/lib/whatsapp";
 
 export default function WhatsAppFloat() {
   return (
     <Link
-      href={`https://wa.me/${getWhatsAppIntl()}`}
+      href={buildContactWhatsAppUrl()}
       target="_blank"
       rel="noopener noreferrer"
       aria-label="Contactar por WhatsApp"
