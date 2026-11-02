@@ -430,7 +430,7 @@ export default function OQueEIptvPage() {
           ))}
         </ul>
         <p>
-          Packs em destaque a €25, €45, €89 e €104 conforme duração e ligações — grelha completa em{" "}
+          Packs em destaque a €25, €45, €79 e €104 conforme duração e ligações — grelha completa em{" "}
           <Link href="/precos" className="text-white underline-offset-4 hover:underline">
             Preços
           </Link>

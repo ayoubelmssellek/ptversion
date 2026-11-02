@@ -55,7 +55,7 @@ export default function PrecosPage() {
           Comprar IPTV Portugal
         </h1>
         <p className="animate-rise-delay-2 mt-5 max-w-2xl text-[16px] leading-[1.5] text-slate md:text-[18px]">
-          Compare planos por duração e número de ligações (1, 2 ou 3). Packs em destaque a €25, €45, €89 e €104 —
+          Compare planos por duração e número de ligações (1, 2 ou 3). Packs em destaque a €25, €45, €79 e €104 —
           pagamento único, ativação após confirmação do pagamento e suporte 24/7 em português.
         </p>
         <div className="animate-rise-delay-2 mt-8 flex flex-wrap gap-3">
@@ -270,7 +270,7 @@ export default function PrecosPage() {
             Packs em destaque
           </h2>
           <p className="mt-3 max-w-2xl text-[15px] leading-[1.55] text-slate">
-            Quatro planos com página própria — €25, €45, €89 e €104 conforme duração e ligações. A grelha acima continua
+            Quatro planos com página própria — €25, €45, €79 e €104 conforme duração e ligações. A grelha acima continua
             a ser a matriz completa (outras durações incluídas).
           </p>
           <ul className="mt-8 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
@@ -366,7 +366,7 @@ export default function PrecosPage() {
             Pronto para escolher o plano?
           </h2>
           <p className="mx-auto mt-4 max-w-xl text-[15px] leading-[1.55] text-slate">
-            Compare os preços (€25, €45, €89 ou €104 nos packs em destaque), peça o teste de 24 horas se quiser validar a
+            Compare os preços (€25, €45, €79 ou €104 nos packs em destaque), peça o teste de 24 horas se quiser validar a
             rede, e conte com a garantia de 7 dias após a compra.
           </p>
           <div className="mt-8 flex flex-wrap items-center justify-center gap-3">

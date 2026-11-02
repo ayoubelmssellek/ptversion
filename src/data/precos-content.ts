@@ -73,7 +73,7 @@ export const precosConnectionCompare = [
 export const precosFaqs = [
   {
     q: "Quanto custam os planos PortugalIPTV?",
-    a: "Os packs em destaque estão a €25, €45, €89 e €104, conforme duração e número de ligações (1, 2 ou 3). A grelha nesta página mostra todos os preços atualizados — pagamento único.",
+    a: "Os packs em destaque estão a €25, €45, €79 e €104, conforme duração e número de ligações (1, 2 ou 3). A grelha nesta página mostra todos os preços atualizados — pagamento único.",
   },
   {
     q: "Como comprar e ativar o serviço?",

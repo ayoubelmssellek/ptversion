@@ -74,7 +74,7 @@ const legalidade = [
 const planos = [
   {
     q: "Quanto custam os planos?",
-    a: "Os packs em destaque estão a €25, €45, €89 e €104, conforme duração e número de ligações (1, 2 ou 3). Compare na página de Preços — pagamento único, sem renovação automática surpresa.",
+    a: "Os packs em destaque estão a €25, €45, €79 e €104, conforme duração e número de ligações (1, 2 ou 3). Compare na página de Preços — pagamento único, sem renovação automática surpresa.",
   },
   {
     q: "Como escolho o número de ligações?",

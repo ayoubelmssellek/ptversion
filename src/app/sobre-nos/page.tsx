@@ -131,7 +131,7 @@ export default function SobreNosPage() {
           </Link>
           ,{" "}
           <Link href="/pack-premium" className="text-white underline-offset-4 hover:underline">
-            Premium €89
+            Premium €79
           </Link>{" "}
           e{" "}
           <Link href="/pack-familia" className="text-white underline-offset-4 hover:underline">
@@ -362,7 +362,7 @@ export default function SobreNosPage() {
           </li>
           <li>
             <strong className="text-white">Preços e ligações visíveis</strong> — packs a partir de €25 (trimestral),
-            €45 (básico), €89 (premium) e €104 (família), com 1, 2 ou 3 ligações conforme o plano.
+            €45 (básico), €79 (premium) e €104 (família), com 1, 2 ou 3 ligações conforme o plano.
           </li>
           <li>
             <strong className="text-white">Suporte 24/7</strong> — email e WhatsApp para instalação, renovação e
