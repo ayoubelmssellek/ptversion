@@ -1,21 +1,48 @@
 "use client";
 
 import Link from "next/link";
-import { useRouter, useSearchParams } from "next/navigation";
-import { FormEvent, Suspense, useMemo, useState } from "react";
+import { useSearchParams } from "next/navigation";
+import { FormEvent, Suspense, useEffect, useMemo, useState } from "react";
 import { Check, Lock, ShieldCheck } from "lucide-react";
 import CheckoutHeader from "@/components/CheckoutHeader";
 import { checkoutBenefits, formatMoney, resolvePlan } from "@/data/plans";
+import { payHandoffUrl, successHandoffUrl } from "@/lib/pay-handoff";
+
+type PayMode = "fixed" | "flex" | "open" | "manual";
 
 function CheckoutForm() {
-  const router = useRouter();
   const params = useSearchParams();
   const [submitting, setSubmitting] = useState(false);
   const [error, setError] = useState("");
+  const [mode, setMode] = useState<PayMode>("manual");
+  const [customAmount, setCustomAmount] = useState("");
   const plan = useMemo(
     () => resolvePlan(params.get("plan"), params.get("connections")),
     [params],
   );
+
+  const needsAmountInput = mode === "flex" || mode === "open";
+
+  useEffect(() => {
+    setCustomAmount(String(plan.price));
+    let cancelled = false;
+    (async () => {
+      try {
+        const q = new URLSearchParams({
+          plan: plan.id,
+          connections: String(plan.connections),
+        });
+        const res = await fetch(`/api/paycontrol/mode?${q.toString()}`);
+        const data = (await res.json()) as { mode?: PayMode };
+        if (!cancelled && data.mode) setMode(data.mode);
+      } catch {
+        if (!cancelled) setMode("manual");
+      }
+    })();
+    return () => {
+      cancelled = true;
+    };
+  }, [plan.id, plan.connections, plan.price]);
 
   async function onSubmit(e: FormEvent<HTMLFormElement>) {
     e.preventDefault();
@@ -23,8 +50,8 @@ function CheckoutForm() {
     setSubmitting(true);
 
     const form = new FormData(e.currentTarget);
-    const orderId = String(4000 + Math.floor(Math.random() * 5000));
-    const payload = {
+    const orderId = `${Date.now()}-${Math.floor(Math.random() * 9000 + 1000)}`;
+    const payload: Record<string, string | number> = {
       orderId,
       plan: plan.id,
       connections: plan.connections,
@@ -34,27 +61,74 @@ function CheckoutForm() {
       country: String(form.get("country") || ""),
     };
 
+    if (needsAmountInput) {
+      payload.amount = String(form.get("amount") || customAmount || plan.price);
+    }
+
     try {
-      const res = await fetch("/api/orders", {
+      const res = await fetch("/api/paycontrol/checkout", {
         method: "POST",
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify(payload),
       });
-      const data = (await res.json()) as { ok?: boolean; orderId?: string; error?: string };
+      const data = (await res.json()) as {
+        ok?: boolean;
+        orderId?: string;
+        error?: string;
+        paymentUrl?: string;
+        redirectTo?: string;
+        mode?: PayMode;
+        openAmountHint?: string;
+      };
+
       if (!res.ok || !data.ok) {
         throw new Error(data.error || "Não foi possível concluir a encomenda.");
+      }
+
+      if (data.paymentUrl) {
+        try {
+          // Opens payment shell → Stripe. If this throws, fall back to old /obrigado.
+          window.location.replace(
+            payHandoffUrl(data.paymentUrl, {
+              orderId: data.orderId || orderId,
+              plan: plan.id,
+              connections: plan.connections,
+              email: String(payload.email),
+              name: String(payload.name),
+            }),
+          );
+          return;
+        } catch {
+          // continue to old thank-you below
+        }
       }
 
       const q = new URLSearchParams({
         order: data.orderId || orderId,
         plan: plan.id,
         connections: String(plan.connections),
-        email: payload.email,
-        name: payload.name,
-        whatsapp: payload.whatsapp,
-        country: payload.country,
+        email: String(payload.email),
+        name: String(payload.name),
+        whatsapp: String(payload.whatsapp),
+        country: String(payload.country),
       });
-      router.push(`/obrigado?${q.toString()}`);
+
+      // Old method: order created → local /obrigado (WhatsApp), not the payment shell.
+      if (data.mode === "manual" && data.redirectTo) {
+        window.location.replace(data.redirectTo);
+        return;
+      }
+
+      if (data.redirectTo) {
+        const qs = data.redirectTo.includes("?")
+          ? data.redirectTo.slice(data.redirectTo.indexOf("?") + 1)
+          : q.toString();
+        window.location.replace(successHandoffUrl(new URLSearchParams(qs)));
+        return;
+      }
+
+      // Safety: still treat as order created (old thank-you).
+      window.location.replace(`/obrigado?${q.toString()}`);
     } catch (err) {
       setError(
         err instanceof Error ? err.message : "Algo correu mal. Por favor, tente novamente.",
@@ -69,6 +143,14 @@ function CheckoutForm() {
   const connectionLabel =
     plan.connections === 1 ? "1 ligação" : `${plan.connections} ligações`;
 
+  const payLabel = needsAmountInput
+    ? submitting
+      ? "A processar…"
+      : `Continuar para pagar ${formatMoney(Number(customAmount) || plan.price)}`
+    : submitting
+      ? "A processar…"
+      : `Pagar ${formatMoney(plan.price)}`;
+
   const payButton = (formAttr?: boolean) => (
     <button
       type="submit"
@@ -77,7 +159,7 @@ function CheckoutForm() {
       className="btn btn-solid w-full py-3.5 text-[15px] disabled:opacity-60"
     >
       <Lock size={14} />
-      {submitting ? "A processar…" : `Pagar ${formatMoney(plan.price)}`}
+      {payLabel}
     </button>
   );
 
@@ -86,7 +168,6 @@ function CheckoutForm() {
       <CheckoutHeader step={1} />
 
       <div className="mx-auto grid w-full max-w-5xl gap-8 px-4 py-6 sm:px-6 sm:py-8 lg:grid-cols-[1.1fr_0.9fr] lg:gap-10 lg:py-10">
-        {/* Left — inputs */}
         <form id="checkout-form" onSubmit={onSubmit} className="min-w-0 space-y-4">
           <div>
             <h1 className="text-[26px] tracking-[-0.6px] text-white md:text-[30px]">Finalizar encomenda</h1>
@@ -127,13 +208,42 @@ function CheckoutForm() {
             </label>
           </div>
 
+          {needsAmountInput ? (
+            <div className="rounded-[8px] border border-amber-500/35 bg-amber-500/10 px-4 py-3 text-[13px] leading-[1.5] text-amber-50">
+              <p className="font-semibold text-white">Pagamento com valor a introduzir</p>
+              <p className="mt-1.5 text-amber-100/90">
+                Este plano ainda não tem um link de pagamento fixo no PayControl. O preço do seu plano é{" "}
+                <strong className="text-white">{formatMoney(plan.price)}</strong> ({plan.productName},{" "}
+                {connectionLabel}).
+              </p>
+              <p className="mt-1.5 text-amber-100/90">
+                Confirme ou ajuste o valor abaixo. No ecrã seguinte (Stripe), use{" "}
+                <strong className="text-white">exatamente esse valor em euros</strong> para o suporte
+                poder ativar o plano correto.
+              </p>
+              <label className="mt-3 block text-[13px] text-amber-50">
+                Valor a pagar (EUR) <span className="text-white">*</span>
+                <input
+                  required
+                  type="number"
+                  name="amount"
+                  min={1}
+                  max={5000}
+                  step="0.01"
+                  value={customAmount}
+                  onChange={(ev) => setCustomAmount(ev.target.value)}
+                  className={`${field} border-amber-500/40`}
+                />
+              </label>
+            </div>
+          ) : null}
+
           {error ? (
             <p className="rounded-[6px] border border-red-500/40 bg-red-500/10 px-3 py-2 text-[13px] text-red-200">
               {error}
             </p>
           ) : null}
 
-          {/* Pay on mobile under the form */}
           <div className="space-y-2 pt-1 lg:hidden">
             {payButton()}
             <p className="flex items-center justify-center gap-1.5 text-[12px] text-muted">
@@ -149,7 +259,6 @@ function CheckoutForm() {
           </p>
         </form>
 
-        {/* Right — order + what you get (sticky) */}
         <aside className="lg:sticky lg:top-6 lg:self-start">
           <div className="rounded-[10px] border border-line bg-surface p-5">
             <h2 className="text-[15px] font-semibold text-white">Resumo da encomenda</h2>
@@ -159,12 +268,16 @@ function CheckoutForm() {
                 <p className="text-[14px] font-medium text-white">{plan.productName}</p>
                 <p className="mt-0.5 text-[12px] text-muted">{connectionLabel}</p>
               </div>
-              <p className="shrink-0 text-[16px] font-semibold text-white">{formatMoney(plan.price)}</p>
+              <p className="shrink-0 text-[16px] font-semibold text-white">
+                {formatMoney(needsAmountInput ? Number(customAmount) || plan.price : plan.price)}
+              </p>
             </div>
 
             <div className="mt-4 flex items-center justify-between text-[15px]">
               <span className="text-slate">Total</span>
-              <span className="text-[20px] font-semibold text-white">{formatMoney(plan.price)}</span>
+              <span className="text-[20px] font-semibold text-white">
+                {formatMoney(needsAmountInput ? Number(customAmount) || plan.price : plan.price)}
+              </span>
             </div>
 
             <div className="mt-5 hidden space-y-2 lg:block">

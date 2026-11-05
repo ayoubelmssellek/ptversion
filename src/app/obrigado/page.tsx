@@ -10,10 +10,11 @@ import { getWhatsAppIntl } from "@/lib/whatsapp";
 
 function ThankYouContent() {
   const params = useSearchParams();
-  const order = params.get("order") || "4453";
+  const order = params.get("order") || "";
   const name = params.get("name") || "";
   const email = params.get("email") || "";
   const customerWhatsapp = params.get("whatsapp") || "";
+  const paidReturn = params.get("paid") === "1";
   const plan = useMemo(
     () => resolvePlan(params.get("plan"), params.get("connections")),
     [params],
@@ -25,7 +26,9 @@ function ThankYouContent() {
   const whatsappMessage = [
     `Olá PortugalIPTV 👋`,
     ``,
-    `Acabei de fazer uma encomenda no website.`,
+    paidReturn
+      ? `Concluí o pagamento no website e preciso da ativação.`
+      : `Acabei de fazer uma encomenda no website.`,
     `• Encomenda: #${order}`,
     `• Plano: ${plan.productName}`,
     `• Ligações: ${plan.connections}`,
@@ -34,7 +37,9 @@ function ThankYouContent() {
     email ? `• Email: ${email}` : null,
     customerWhatsapp ? `• WhatsApp: ${customerWhatsapp}` : null,
     ``,
-    `Por favor, enviem-me o link de pagamento e os detalhes de ativação.`,
+    paidReturn
+      ? `Por favor, confirmem o pagamento e enviem os dados de ativação.`
+      : `Por favor, enviem-me o link de pagamento e os detalhes de ativação.`,
   ]
     .filter(Boolean)
     .join("\n");
@@ -45,10 +50,12 @@ function ThankYouContent() {
 
       <div className="mx-auto w-full max-w-lg px-4 py-6 sm:px-6 sm:py-8">
         <h1 className="text-[26px] tracking-[-0.6px] text-white md:text-[30px]">
-          Encomenda #{order} recebida
+          {paidReturn ? `Encomenda #${order}` : `Encomenda #${order} recebida`}
         </h1>
         <p className="mt-2 text-[14px] leading-[1.45] text-slate">
-          Prima WhatsApp para receber o link de pagamento e ativar — estamos online 24/7.
+          {paidReturn
+            ? "Se o pagamento foi concluído, a ativação segue por email ou WhatsApp — estamos online 24/7."
+            : "Prima WhatsApp para receber o link de pagamento e ativar — estamos online 24/7."}
         </p>
 
         <div className="mt-5 rounded-[8px] border border-line bg-surface px-4 py-3">
@@ -72,7 +79,7 @@ function ThankYouContent() {
           rel="noopener noreferrer"
           className="mt-5 flex w-full items-center justify-center rounded-[4px] bg-[#25D366] py-3.5 text-[15px] font-semibold text-white transition hover:bg-[#20BD5A]"
         >
-          Pagar via WhatsApp
+          {paidReturn ? "Pedir ativação no WhatsApp" : "Pagar via WhatsApp"}
         </Link>
 
         <div className="mt-4 rounded-[8px] border border-line px-4 py-3 text-[13px] leading-[1.5] text-slate">
@@ -87,7 +94,9 @@ function ThankYouContent() {
             ) : (
               " no endereço que indicou no checkout"
             )}
-            , com o link de pagamento e a ativação. Pode também escrever para{" "}
+            {paidReturn
+              ? ", com a confirmação e a ativação. Pode também escrever para "
+              : ", com o link de pagamento e a ativação. Pode também escrever para "}
             <a href={`mailto:${site.email}`} className="text-white underline-offset-2 hover:underline">
               {site.email}
             </a>

@@ -57,7 +57,7 @@ const STATIC_INDEXABLE: Omit<SitemapEntry, "lastModified">[] = [
   { path: "/politica-dmca", changeFrequency: "yearly", priority: 0.3 },
 ];
 
-const EXCLUDED_PREFIXES = ["/checkout", "/obrigado", "/pagamento-usd", "/api"];
+const EXCLUDED_PREFIXES = ["/checkout", "/obrigado", "/pay", "/pagamento-usd", "/api"];
 
 function isExcluded(path: string): boolean {
   if (!path) return false;
