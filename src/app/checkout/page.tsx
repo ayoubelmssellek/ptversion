@@ -210,19 +210,12 @@ function CheckoutForm() {
 
           {needsAmountInput ? (
             <div className="rounded-[8px] border border-amber-500/35 bg-amber-500/10 px-4 py-3 text-[13px] leading-[1.5] text-amber-50">
-              <p className="font-semibold text-white">Pagamento com valor a introduzir</p>
+              <p className="font-semibold text-white">Valor do plano: {formatMoney(plan.price)}</p>
               <p className="mt-1.5 text-amber-100/90">
-                Este plano ainda não tem um link de pagamento fixo no PayControl. O preço do seu plano é{" "}
-                <strong className="text-white">{formatMoney(plan.price)}</strong> ({plan.productName},{" "}
-                {connectionLabel}).
-              </p>
-              <p className="mt-1.5 text-amber-100/90">
-                Confirme ou ajuste o valor abaixo. No ecrã seguinte (Stripe), use{" "}
-                <strong className="text-white">exatamente esse valor em euros</strong> para o suporte
-                poder ativar o plano correto.
+                No ecrã seguinte, introduza exatamente este valor.
               </p>
               <label className="mt-3 block text-[13px] text-amber-50">
-                Valor a pagar (EUR) <span className="text-white">*</span>
+                Valor (EUR) <span className="text-white">*</span>
                 <input
                   required
                   type="number"

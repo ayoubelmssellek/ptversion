@@ -246,7 +246,7 @@ export async function POST(request: Request) {
         amount,
         expectedAmount: plan.price,
         paymentUrl: openUrl,
-        openAmountHint: `No ecrã de pagamento, introduza exatamente ${amount.toFixed(2)} EUR (plano ${plan.productName}).`,
+        openAmountHint: `No ecrã seguinte, introduza exatamente ${amount.toFixed(2)} EUR.`,
       });
     }
 
