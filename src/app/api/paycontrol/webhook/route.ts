@@ -1,5 +1,6 @@
 import { NextResponse } from "next/server";
 import { createMailTransport, isMailConfigured } from "@/lib/mail";
+import { isMetaCapiConfigured, sendMetaCapiEvent } from "@/lib/meta-capi";
 import type { PaycontrolWebhookEvent } from "@/lib/paycontrol";
 import { verifyPaycontrolSignature } from "@/lib/paycontrol";
 
@@ -65,6 +66,27 @@ async function handleEvent(event: PaycontrolWebhookEvent) {
     return;
   }
 
+  const euros = checkout.amount / 100;
+  const orderRef = checkout.order_id || checkout.id;
+  const buyerEmail = checkout.payment?.email || checkout.email || "";
+
+  // True purchase — server → Meta CAPI (no browser pixel).
+  // event_source_url is forced to a neutral (non-IPTV) domain inside sendMetaCapiEvent.
+  if (isMetaCapiConfigured()) {
+    try {
+      await sendMetaCapiEvent({
+        eventName: "Purchase",
+        email: buyerEmail || undefined,
+        orderValue: euros,
+        currency: (checkout.currency || "EUR").toUpperCase(),
+        orderId: String(orderRef),
+        eventId: `purchase_${orderRef}`,
+      });
+    } catch (err) {
+      console.error("[paycontrol/webhook] meta-capi", err);
+    }
+  }
+
   const to = notifyEmail();
   if (!to || !isMailConfigured()) return;
 
@@ -72,9 +94,7 @@ async function handleEvent(event: PaycontrolWebhookEvent) {
   const from = process.env.SMTP_FROM?.trim();
   if (!from) return;
 
-  const euros = (checkout.amount / 100).toFixed(2);
-  const orderRef = checkout.order_id || checkout.id;
-  const subject = `[Paid] #${orderRef} — ${euros} ${checkout.currency}`;
+  const subject = `[Paid] #${orderRef} — ${euros.toFixed(2)} ${checkout.currency}`;
   const text = [
     `Payment confirmed (Stripe / PayControl). Activate the account.`,
     ``,
@@ -82,8 +102,8 @@ async function handleEvent(event: PaycontrolWebhookEvent) {
     `Checkout: ${checkout.id}`,
     `Order: ${orderRef}`,
     `Status: ${checkout.status}`,
-    `Amount: ${euros} ${checkout.currency}`,
-    `Email: ${checkout.payment?.email || checkout.email || "—"}`,
+    `Amount: ${euros.toFixed(2)} ${checkout.currency}`,
+    `Email: ${buyerEmail || "—"}`,
     `Name: ${checkout.payment?.name || checkout.name || "—"}`,
     `Link: ${checkout.link_name || checkout.link_id || "—"}`,
     `Paid at: ${checkout.paid_at || event.at}`,
