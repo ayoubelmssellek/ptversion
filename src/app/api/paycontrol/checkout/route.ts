@@ -1,6 +1,7 @@
 import { NextResponse } from "next/server";
 import { resolvePlan } from "@/data/plans";
 import { isMailConfigured, sendOrderEmails } from "@/lib/mail";
+import { isMetaCapiConfigured, sendMetaCapiEvent } from "@/lib/meta-capi";
 import { shellSuccessReturnUrl } from "@/lib/pay-handoff";
 import {
   createPaycontrolCheckout,
@@ -11,6 +12,27 @@ import {
   resolvePlanPayMode,
   toPaycontrolBuyerId,
 } from "@/lib/paycontrol";
+
+/** Stripe opened / checkout started — not paid yet. Helps Meta learn abandoners vs buyers. */
+async function trackInitiateCheckout(input: {
+  orderId: string;
+  email: string;
+  value: number;
+}) {
+  if (!isMetaCapiConfigured()) return;
+  try {
+    await sendMetaCapiEvent({
+      eventName: "InitiateCheckout",
+      email: input.email,
+      orderValue: input.value,
+      currency: "EUR",
+      orderId: input.orderId,
+      eventId: `initiate_checkout_${input.orderId}`,
+    });
+  } catch (err) {
+    console.error("[paycontrol/checkout] meta InitiateCheckout", err);
+  }
+}
 
 type Body = {
   orderId?: string;
@@ -153,7 +175,8 @@ export async function POST(request: Request) {
           );
         }
 
-        // Stripe path — no order email until webhook checkout.paid
+        // Stripe path — tell Meta checkout started (not paid). No order email yet.
+        await trackInitiateCheckout({ orderId, email, value: plan.price });
         return NextResponse.json({
           ok: true,
           orderId,
@@ -197,6 +220,7 @@ export async function POST(request: Request) {
           );
         }
 
+        await trackInitiateCheckout({ orderId, email, value: amount });
         return NextResponse.json({
           ok: true,
           orderId,
@@ -213,6 +237,7 @@ export async function POST(request: Request) {
 
     const openUrl = getOpenShareUrl();
     if (openUrl) {
+      await trackInitiateCheckout({ orderId, email, value: amount });
       return NextResponse.json({
         ok: true,
         orderId,
