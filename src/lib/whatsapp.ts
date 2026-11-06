@@ -11,14 +11,14 @@ export function buildWhatsAppUrl(message: string): string {
   return `https://wa.me/${getWhatsAppIntl()}?text=${encodeURIComponent(message)}`;
 }
 
-/** Prefill for the floating button and footer chat link. */
+/** Prefill for the floating button and footer chat link — general info (always on). */
 export function buildContactWhatsAppUrl(): string {
   return buildWhatsAppUrl(
     [
       "Olá PortugalIPTV 👋",
       "",
       "Quero informações sobre IPTV Portugal.",
-      "Pode ser o teste de 24 horas, um plano ou ajuda com a instalação.",
+      "Pode ser um plano, pagamento ou ajuda com a instalação.",
     ].join("\n"),
   );
 }

@@ -15,6 +15,8 @@ export type MetaCapiEventInput = {
   fbc?: string;
   clientIpAddress?: string;
   clientUserAgent?: string;
+  /** Events Manager → Test events code (e.g. TEST27915). Only for testing. */
+  testEventCode?: string;
 };
 
 export type MetaCapiSendResult =
@@ -93,6 +95,9 @@ export async function sendMetaCapiEvent(input: MetaCapiEventInput): Promise<Meta
 
   const eventSourceUrl = metaSafeEventSourceUrl(input.eventSourceUrl);
 
+  const testEventCode =
+    input.testEventCode?.trim() || process.env.META_TEST_EVENT_CODE?.trim() || "";
+
   const payload = {
     data: [
       {
@@ -105,6 +110,7 @@ export async function sendMetaCapiEvent(input: MetaCapiEventInput): Promise<Meta
         ...(Object.keys(customData).length ? { custom_data: customData } : {}),
       },
     ],
+    ...(testEventCode ? { test_event_code: testEventCode } : {}),
   };
 
   const url = `https://graph.facebook.com/v19.0/${encodeURIComponent(pixelId)}/events?access_token=${encodeURIComponent(accessToken)}`;

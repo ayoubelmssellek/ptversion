@@ -1,6 +1,7 @@
 import Link from "next/link";
 import { Clapperboard, Trophy, Zap } from "lucide-react";
 import Reveal from "@/components/channels/Reveal";
+import TrialCopy from "@/components/TrialCopy";
 
 const pillars = [
   {
@@ -56,8 +57,10 @@ export default function BuyOnlineStatement() {
               Um serviço claro para várias casas
             </h2>
             <p className="mt-6 max-w-xl text-[16px] leading-[1.5] text-slate md:text-[17px]">
-              Desporto em direto, canais PT e VOD no mesmo plano. Compare preços em Preços, peça o teste de 24 horas ao
-              suporte se quiser validar a rede, e ative quando estiver pronto.
+              <TrialCopy fallback="Desporto em direto, canais PT e VOD no mesmo plano. Compare preços em Preços e ative quando estiver pronto — com suporte em português.">
+                Desporto em direto, canais PT e VOD no mesmo plano. Compare preços em Preços, peça o teste de 24 horas ao
+                suporte se quiser validar a rede, e ative quando estiver pronto.
+              </TrialCopy>
             </p>
             <div className="mt-8 flex flex-wrap gap-3">
               <Link href="/precos" className="btn btn-solid" aria-label="Ver planos">
@@ -76,7 +79,11 @@ export default function BuyOnlineStatement() {
                 {trustPoints.map((point) => (
                   <li key={point} className="flex items-center gap-3 text-[14px] text-slate">
                     <span className="h-1.5 w-1.5 shrink-0 rounded-full bg-white" aria-hidden="true" />
-                    {point}
+                    {point === "Teste 24 horas sob pedido" ? (
+                      <TrialCopy fallback="Pagamento seguro">{point}</TrialCopy>
+                    ) : (
+                      point
+                    )}
                   </li>
                 ))}
               </ul>

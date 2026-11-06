@@ -1,6 +1,9 @@
+import { SHOW_24H_TRIAL } from "@/lib/features";
 import { buildTestWhatsAppUrl } from "@/lib/whatsapp";
 
 export default function TrialBanner() {
+  if (!SHOW_24H_TRIAL) return null;
+
   return (
     <div className="border-b border-line bg-pt-green/20 text-center">
       <div className="pt-flag-rail" aria-hidden="true" />

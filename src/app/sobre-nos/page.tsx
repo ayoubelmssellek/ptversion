@@ -4,8 +4,11 @@ import Breadcrumbs from "@/components/Breadcrumbs";
 import JsonLd from "@/components/JsonLd";
 import RelatedContent from "@/components/RelatedContent";
 import { site } from "@/data/content";
+import TrialCopy from "@/components/TrialCopy";
+import TrialPromo from "@/components/TrialPromo";
+import { SHOW_24H_TRIAL } from "@/lib/features";
 import { aboutPageJsonLd, buildMetadata } from "@/lib/seo";
-import { getWhatsAppIntl } from "@/lib/whatsapp";
+import { buildContactWhatsAppUrl, getWhatsAppIntl } from "@/lib/whatsapp";
 
 const pageDescription =
   "Sobre a PortugalIPTV: quem somos, o que oferecemos e como apoiamos clientes em Portugal — suporte 24/7, catálogo amplo, teste de 24 horas e garantia de 7 dias.";
@@ -446,15 +449,29 @@ export default function SobreNosPage() {
       <section className="mt-16 border border-line bg-surface p-8 md:p-10">
         <h2 className="text-[24px] text-white">Pronto para dar o próximo passo?</h2>
         <p className="mt-3 max-w-2xl text-[15px] text-slate">
-          Compare os planos ou peça o teste de 24 horas ao suporte para validar a sua rede e o dispositivo principal.
+          <TrialCopy fallback="Compare os planos e fale com o suporte se precisar de ajuda com o dispositivo ou a instalação.">
+            Compare os planos ou peça o teste de 24 horas ao suporte para validar a sua rede e o dispositivo principal.
+          </TrialCopy>
         </p>
         <div className="mt-6 flex flex-wrap gap-3">
           <Link href="/precos" className="btn btn-solid">
             Ver planos
           </Link>
-          <a href={wa} target="_blank" rel="noopener noreferrer" className="btn btn-ghost">
-            Pedir teste de 24 horas
-          </a>
+          <TrialPromo>
+            <a href={wa} target="_blank" rel="noopener noreferrer" className="btn btn-ghost">
+              Pedir teste de 24 horas
+            </a>
+          </TrialPromo>
+          {!SHOW_24H_TRIAL ? (
+            <a
+              href={buildContactWhatsAppUrl()}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="btn btn-ghost"
+            >
+              Falar no WhatsApp
+            </a>
+          ) : null}
           <Link href="/canais" className="btn btn-ghost">
             Ver canais
           </Link>

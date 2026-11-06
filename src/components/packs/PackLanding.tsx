@@ -12,8 +12,10 @@ import {
 } from "@/data/packs";
 import { site } from "@/data/content";
 import { formatRatingLabel, getReviewStats } from "@/data/reviews";
+import TrialPromo from "@/components/TrialPromo";
 import { faqJsonLd, packProductJsonLd } from "@/lib/seo";
-import { getWhatsAppIntl } from "@/lib/whatsapp";
+import { SHOW_24H_TRIAL } from "@/lib/features";
+import { buildContactWhatsAppUrl, getWhatsAppIntl } from "@/lib/whatsapp";
 
 /** Visible copy may wrap “Política de Reembolso”; schema keeps the plain strings. */
 function withRefundPolicyLink(text: string) {
@@ -102,9 +104,21 @@ export default function PackLanding({ slug }: { slug: PackSlug }) {
           <Link href={checkout} className="btn btn-solid" aria-label={`Encomendar ${pack.name}`}>
             Encomendar este plano
           </Link>
-          <a href={wa} target="_blank" rel="noopener noreferrer" className="btn btn-ghost">
-            Pedir teste 24h (WhatsApp)
-          </a>
+          <TrialPromo>
+            <a href={wa} target="_blank" rel="noopener noreferrer" className="btn btn-ghost">
+              Pedir teste 24h (WhatsApp)
+            </a>
+          </TrialPromo>
+          {!SHOW_24H_TRIAL ? (
+            <a
+              href={buildContactWhatsAppUrl()}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="btn btn-ghost"
+            >
+              WhatsApp (info)
+            </a>
+          ) : null}
           <Link href="/precos" className="btn btn-ghost">
             Ver todos os preços
           </Link>

@@ -2,6 +2,7 @@ import Image from "next/image";
 import Link from "next/link";
 import { site } from "@/data/content";
 import { packList } from "@/data/packs";
+import TrialCopy from "@/components/TrialCopy";
 import { buildContactWhatsAppUrl } from "@/lib/whatsapp";
 import brandLogo from "@/assets/brand/portugal-iptv-logo-navbar.jpeg";
 
@@ -200,7 +201,11 @@ export default function Footer() {
           <p>
             © {year} {site.name}
           </p>
-          <p>Ativação após pagamento · garantia 7 dias · teste 24 horas sob pedido</p>
+          <p>
+            <TrialCopy fallback="Ativação após pagamento · garantia 7 dias · suporte em português">
+              Ativação após pagamento · garantia 7 dias · teste 24 horas sob pedido
+            </TrialCopy>
+          </p>
         </div>
       </div>
     </footer>

@@ -14,6 +14,10 @@ import {
   precosPlanFeatures,
 } from "@/data/precos-content";
 import { formatRatingLabel, getReviewStats } from "@/data/reviews";
+import SeoTrialText from "@/components/SeoTrialText";
+import TrialCopy from "@/components/TrialCopy";
+import TrialPromo from "@/components/TrialPromo";
+import { SHOW_24H_TRIAL } from "@/lib/features";
 import { getFamilyPlanPrice } from "@/lib/plan-pricing";
 import { buildMetadata, faqJsonLd, productOffersJsonLd, serviceJsonLd } from "@/lib/seo";
 
@@ -37,8 +41,44 @@ export default function PrecosPage() {
   ];
   const reviewStats = getReviewStats();
 
+  const planFeaturesVisible = SHOW_24H_TRIAL
+    ? precosPlanFeatures
+    : precosPlanFeatures.map((f) =>
+        f.includes("Teste 24") ? "Ativação após confirmação do pagamento" : f,
+      );
+
+  const includedVisible = SHOW_24H_TRIAL
+    ? precosIncludedFeatures
+    : precosIncludedFeatures.map((item) =>
+        item.title.includes("Teste 24")
+          ? {
+              title: "Garantia 7 dias",
+              body: "Após a compra, a garantia aplica-se conforme a Política de Reembolso.",
+            }
+          : item,
+      );
+
+  const faqsVisible = SHOW_24H_TRIAL
+    ? precosFaqs
+    : precosFaqs.map((faq) => {
+        if (faq.q.includes("testar antes")) {
+          return {
+            q: "Existe garantia após a compra?",
+            a: "Após a compra, a garantia de 7 dias aplica-se nos termos da Política de Reembolso.",
+          };
+        }
+        if (faq.a.includes("teste de 24")) {
+          return {
+            ...faq,
+            a: "Veja quantos ecrãs precisa em simultâneo, se quer desporto e canais PT no dia-a-dia, e se a sua rede aguenta HD/4K. Compare os planos nesta página.",
+          };
+        }
+        return faq;
+      });
+
   return (
     <>
+      <SeoTrialText />
       <JsonLd
         data={[
           serviceJsonLd(),
@@ -67,7 +107,9 @@ export default function PrecosPage() {
           </Link>
         </div>
         <p className="mt-6 text-[13px] text-muted">
-          Teste 24 horas sob pedido · garantia 7 dias · uptime 99,9% (compromisso de disponibilidade)
+          <TrialCopy fallback="Garantia 7 dias · uptime 99,9% (compromisso de disponibilidade) · suporte em português">
+            Teste 24 horas sob pedido · garantia 7 dias · uptime 99,9% (compromisso de disponibilidade)
+          </TrialCopy>
           {reviewStats.reviewCount > 0 ? (
             <>
               {" "}
@@ -83,7 +125,7 @@ export default function PrecosPage() {
       <div className="section-shell py-16 md:py-24">
         {/* 2. Pricing matrix */}
         <div id="planos">
-          <Pricing features={precosPlanFeatures} />
+          <Pricing features={planFeaturesVisible} />
         </div>
 
         {/* 3. Como ler os preços */}
@@ -141,7 +183,7 @@ export default function PrecosPage() {
             funcionalidades.
           </p>
           <ul className="mt-8 grid gap-8 sm:grid-cols-2">
-            {precosIncludedFeatures.map((item) => (
+            {includedVisible.map((item) => (
               <li key={item.title}>
                 <h3 className="text-[17px] text-white">{item.title}</h3>
                 <p className="mt-2 text-[14px] leading-[1.5] text-slate">{item.body}</p>
@@ -149,9 +191,11 @@ export default function PrecosPage() {
             ))}
           </ul>
           <div className="mt-8 flex flex-wrap gap-4 text-[14px]">
-            <Link href="/blog/teste-iptv-portugal" className="text-slate hover:text-white">
-              Como funciona o teste IPTV →
-            </Link>
+            <TrialCopy fallback={null}>
+              <Link href="/blog/teste-iptv-portugal" className="text-slate hover:text-white">
+                Como funciona o teste IPTV →
+              </Link>
+            </TrialCopy>
             <Link href="/renovar" className="text-slate hover:text-white">
               Renovar assinatura →
             </Link>
@@ -223,44 +267,67 @@ export default function PrecosPage() {
             .
           </p>
           <p>
-            Duas streams 4K em simultâneo pedem plano de 2 ou mais ligações e margem de internet. Se a casa só tem um
-            ecrã principal, comece com 1 ligação e valide a imagem — pode pedir o teste de 24 horas ao suporte antes de
-            decidir.
+            <TrialCopy fallback="Duas streams 4K em simultâneo pedem plano de 2 ou mais ligações e margem de internet. Se a casa só tem um ecrã principal, comece com 1 ligação e valide a imagem na sua rede.">
+              Duas streams 4K em simultâneo pedem plano de 2 ou mais ligações e margem de internet. Se a casa só tem um
+              ecrã principal, comece com 1 ligação e valide a imagem — pode pedir o teste de 24 horas ao suporte antes de
+              decidir.
+            </TrialCopy>
           </p>
         </section>
 
-        {/* 8. Trial + guarantee */}
+        {/* 8. Trial + guarantee — users see garantia; trial stays in HTML for Google */}
         <section className="mt-16 border border-line bg-deep px-6 py-10 md:px-10" aria-labelledby="garantia-heading">
-          <p className="label">Antes e depois da compra</p>
+          <p className="label">
+            <TrialCopy fallback="Depois da compra">Antes e depois da compra</TrialCopy>
+          </p>
           <h2 id="garantia-heading" className="mt-4 text-[24px] text-white md:text-[32px] md:tracking-[-0.6px]">
-            Teste de 24 horas e garantia de 7 dias
+            <TrialCopy fallback="Garantia de 7 dias">Teste de 24 horas e garantia de 7 dias</TrialCopy>
           </h2>
-          <div className="mt-6 grid gap-8 md:grid-cols-2">
-            <div>
-              <h3 className="text-[18px] text-white">Teste de 24 horas</h3>
-              <p className="mt-3 text-[14px] leading-[1.5] text-slate">
-                Peça ao suporte um teste de 24 horas antes de pagar — para validar o dispositivo, a app e a sua rede em
-                casa. É uma janela controlada para decidir com informação, não um período ilimitado «grátis».
-              </p>
-            </div>
-            <div>
-              <h3 className="text-[18px] text-white">Garantia de 7 dias</h3>
-              <p className="mt-3 text-[14px] leading-[1.5] text-slate">
-                Depois da compra, a garantia de 7 dias aplica-se conforme a nossa{" "}
-                <Link href="/politica-de-reembolso" className="text-white underline-offset-4 hover:underline">
-                  Política de Reembolso
-                </Link>
-                . Assim reduz o risco se algo não correr como esperado nos primeiros dias.
-              </p>
-            </div>
+          <div className={`mt-6 grid gap-8 ${SHOW_24H_TRIAL ? "md:grid-cols-2" : ""}`}>
+            <TrialCopy
+              fallback={
+                <div>
+                  <h3 className="text-[18px] text-white">Garantia de 7 dias</h3>
+                  <p className="mt-3 text-[14px] leading-[1.5] text-slate">
+                    Depois da compra, a garantia de 7 dias aplica-se conforme a nossa{" "}
+                    <Link href="/politica-de-reembolso" className="text-white underline-offset-4 hover:underline">
+                      Política de Reembolso
+                    </Link>
+                    . Assim reduz o risco se algo não correr como esperado nos primeiros dias.
+                  </p>
+                </div>
+              }
+            >
+              <>
+                <div>
+                  <h3 className="text-[18px] text-white">Teste de 24 horas</h3>
+                  <p className="mt-3 text-[14px] leading-[1.5] text-slate">
+                    Peça ao suporte um teste de 24 horas antes de pagar — para validar o dispositivo, a app e a sua rede em
+                    casa. É uma janela controlada para decidir com informação, não um período ilimitado «grátis».
+                  </p>
+                </div>
+                <div>
+                  <h3 className="text-[18px] text-white">Garantia de 7 dias</h3>
+                  <p className="mt-3 text-[14px] leading-[1.5] text-slate">
+                    Depois da compra, a garantia de 7 dias aplica-se conforme a nossa{" "}
+                    <Link href="/politica-de-reembolso" className="text-white underline-offset-4 hover:underline">
+                      Política de Reembolso
+                    </Link>
+                    . Assim reduz o risco se algo não correr como esperado nos primeiros dias.
+                  </p>
+                </div>
+              </>
+            </TrialCopy>
           </div>
           <div className="mt-8 flex flex-wrap gap-3">
             <a href="#planos" className="btn btn-solid">
               Ver planos
             </a>
-            <Link href="/blog/teste-iptv-portugal" className="btn btn-ghost">
-              Como funciona o teste
-            </Link>
+            <TrialPromo>
+              <Link href="/blog/teste-iptv-portugal" className="btn btn-ghost">
+                Como funciona o teste
+              </Link>
+            </TrialPromo>
           </div>
         </section>
 
@@ -303,7 +370,7 @@ export default function PrecosPage() {
           <h2 id="faq-precos-heading" className="mb-8 text-[24px] text-white md:text-[28px]">
             FAQ — comprar, preço e assinatura
           </h2>
-          <FAQ items={precosFaqs} />
+          <FAQ items={faqsVisible} />
           <p className="mt-8 text-[14px] text-slate">
             Mais respostas no{" "}
             <Link href="/perguntas-frequentes" className="text-white underline-offset-4 hover:underline">
@@ -331,6 +398,7 @@ export default function PrecosPage() {
               href: "/blog/teste-iptv-portugal",
               label: "Teste IPTV Portugal",
               description: "24 horas e garantia de 7 dias explicados.",
+              trialOnly: true,
             },
             {
               href: "/canais",
@@ -366,8 +434,10 @@ export default function PrecosPage() {
             Pronto para escolher o plano?
           </h2>
           <p className="mx-auto mt-4 max-w-xl text-[15px] leading-[1.55] text-slate">
-            Compare os preços (€25, €45, €79 ou €104 nos packs em destaque), peça o teste de 24 horas se quiser validar a
-            rede, e conte com a garantia de 7 dias após a compra.
+            <TrialCopy fallback="Compare os preços (€25, €45, €79 ou €104 nos packs em destaque) e conte com a garantia de 7 dias após a compra.">
+              Compare os preços (€25, €45, €79 ou €104 nos packs em destaque), peça o teste de 24 horas se quiser validar a
+              rede, e conte com a garantia de 7 dias após a compra.
+            </TrialCopy>
           </p>
           <div className="mt-8 flex flex-wrap items-center justify-center gap-3">
             <a href="#planos" className="btn btn-solid" aria-label="Ver planos e preços">

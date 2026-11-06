@@ -14,6 +14,10 @@ import {
 import { posts } from "@/data/blog";
 import { packList } from "@/data/packs";
 import { channelLogos, entertainmentBrands, paymentMethods, posterImages } from "@/data/media";
+import SeoTrialText from "@/components/SeoTrialText";
+import TrialCopy from "@/components/TrialCopy";
+import TrialPromo from "@/components/TrialPromo";
+import { SHOW_24H_TRIAL } from "@/lib/features";
 import { buildMetadata, faqJsonLd, siteConfig } from "@/lib/seo";
 import heroImage from "@/assets/images/iptv-portugal-familia-smart-tv-sala.jpeg";
 
@@ -34,9 +38,23 @@ const featuredPosts = (
     .filter((p): p is (typeof posts)[number] => Boolean(p))
 );
 
+/** Visible FAQ during ads — no “24 horas”; full answers stay in JSON-LD for Google. */
+const homeFaqsVisible = SHOW_24H_TRIAL
+  ? homeFaqs
+  : homeFaqs.map((faq) =>
+      faq.q.includes("teste ou garantia")
+        ? {
+            ...faq,
+            q: "Existe garantia após a compra?",
+            a: "Após a compra aplica-se a garantia de 7 dias nos termos da Política de Reembolso.",
+          }
+        : faq,
+    );
+
 export default function HomePage() {
   return (
     <>
+      <SeoTrialText />
       <JsonLd data={faqJsonLd(homeFaqs)} />
 
       {/* 1) Hero — full-bleed photo, text left (matches placement reference) */}
@@ -78,20 +96,24 @@ export default function HomePage() {
               português.
             </p>
             <p className="animate-rise-y-delay-2 mt-4 max-w-md text-[14px] leading-[1.45] text-slate md:text-[15px]">
-              Veja o preço IPTV Portugal, escolha 1 a 3 ligações e peça o teste IPTV Portugal de 24 horas antes de
-              comprar.
+              <TrialCopy fallback="Veja o preço IPTV Portugal, escolha 1 a 3 ligações e ative o plano com suporte em português.">
+                Veja o preço IPTV Portugal, escolha 1 a 3 ligações e peça o teste IPTV Portugal de 24 horas antes de
+                comprar.
+              </TrialCopy>
             </p>
             <div className="animate-rise-y-delay-2 mt-6 flex flex-wrap gap-3">
               <Link href="/precos" className="btn btn-solid" aria-label="Ver preços IPTV Portugal">
                 Ver preços IPTV Portugal
               </Link>
-              <Link
-                href="/blog/teste-iptv-portugal"
-                className="btn btn-ghost"
-                aria-label="Como funciona o teste IPTV Portugal"
-              >
-                Teste IPTV Portugal 24h
-              </Link>
+              <TrialPromo>
+                <Link
+                  href="/blog/teste-iptv-portugal"
+                  className="btn btn-ghost"
+                  aria-label="Como funciona o teste IPTV Portugal"
+                >
+                  Teste IPTV Portugal 24h
+                </Link>
+              </TrialPromo>
             </div>
             <p className="mt-4 text-[12px] text-muted md:text-[13px]">
               Garantia 7 dias · ativação após pagamento · instalação guiada
@@ -142,11 +164,26 @@ export default function HomePage() {
               {
                 title: "Teste 24h · garantia 7 dias",
                 body: "Valide antes de pagar; após compra aplica-se a Política de Reembolso.",
+                fallbackTitle: "Garantia 7 dias",
+                fallbackBody: "Após a compra aplica-se a Política de Reembolso nos termos publicados.",
               },
             ].map((item) => (
               <li key={item.title} className="border-t border-line pt-5">
-                <h3 className="text-[18px] text-white md:text-[20px]">{item.title}</h3>
-                <p className="mt-2 text-[14px] leading-[1.5] text-slate">{item.body}</p>
+                {"fallbackTitle" in item && item.fallbackTitle ? (
+                  <>
+                    <h3 className="text-[18px] text-white md:text-[20px]">
+                      <TrialCopy fallback={item.fallbackTitle}>{item.title}</TrialCopy>
+                    </h3>
+                    <p className="mt-2 text-[14px] leading-[1.5] text-slate">
+                      <TrialCopy fallback={item.fallbackBody}>{item.body}</TrialCopy>
+                    </p>
+                  </>
+                ) : (
+                  <>
+                    <h3 className="text-[18px] text-white md:text-[20px]">{item.title}</h3>
+                    <p className="mt-2 text-[14px] leading-[1.5] text-slate">{item.body}</p>
+                  </>
+                )}
               </li>
             ))}
           </ul>
@@ -331,37 +368,56 @@ export default function HomePage() {
         </div>
       </section>
 
-      {/* 6) Teste + garantia */}
+      {/* 6) Teste + garantia — users see garantia; trial column stays in HTML for Google */}
       <section className="section-shell pb-16 md:pb-20" aria-labelledby="garantia-heading">
         <div className="border border-line bg-surface px-6 py-10 md:px-10 md:py-12">
-          <p className="label">Antes e depois da compra</p>
+          <p className="label">
+            <TrialCopy fallback="Depois da compra">Antes e depois da compra</TrialCopy>
+          </p>
           <h2
             id="garantia-heading"
             className="mt-4 max-w-2xl text-[28px] tracking-[-0.6px] text-white md:text-[36px]"
           >
-            Teste de 24 horas e garantia de 7 dias
+            <TrialCopy fallback="Garantia de 7 dias">Teste de 24 horas e garantia de 7 dias</TrialCopy>
           </h2>
-          <div className="mt-6 grid gap-8 md:grid-cols-2">
-            <div>
-              <h3 className="text-[18px] text-white">Teste de 24 horas</h3>
-              <p className="mt-3 text-[14px] leading-[1.5] text-slate">
-                Peça ao suporte um teste antes de pagar — valide dispositivo e rede.{" "}
-                <Link href="/blog/teste-iptv-portugal" className="text-white underline-offset-4 hover:underline">
-                  Como pedir o teste
-                </Link>
-                .
-              </p>
-            </div>
-            <div>
-              <h3 className="text-[18px] text-white">Garantia de 7 dias</h3>
-              <p className="mt-3 text-[14px] leading-[1.5] text-slate">
-                Após a compra, nos termos da{" "}
-                <Link href="/politica-de-reembolso" className="text-white underline-offset-4 hover:underline">
-                  Política de Reembolso
-                </Link>
-                .
-              </p>
-            </div>
+          <div className={`mt-6 grid gap-8 ${SHOW_24H_TRIAL ? "md:grid-cols-2" : ""}`}>
+            <TrialCopy
+              fallback={
+                <div>
+                  <h3 className="text-[18px] text-white">Garantia de 7 dias</h3>
+                  <p className="mt-3 text-[14px] leading-[1.5] text-slate">
+                    Após a compra, nos termos da{" "}
+                    <Link href="/politica-de-reembolso" className="text-white underline-offset-4 hover:underline">
+                      Política de Reembolso
+                    </Link>
+                    .
+                  </p>
+                </div>
+              }
+            >
+              <>
+                <div>
+                  <h3 className="text-[18px] text-white">Teste de 24 horas</h3>
+                  <p className="mt-3 text-[14px] leading-[1.5] text-slate">
+                    Peça ao suporte um teste antes de pagar — valide dispositivo e rede.{" "}
+                    <Link href="/blog/teste-iptv-portugal" className="text-white underline-offset-4 hover:underline">
+                      Como pedir o teste
+                    </Link>
+                    .
+                  </p>
+                </div>
+                <div>
+                  <h3 className="text-[18px] text-white">Garantia de 7 dias</h3>
+                  <p className="mt-3 text-[14px] leading-[1.5] text-slate">
+                    Após a compra, nos termos da{" "}
+                    <Link href="/politica-de-reembolso" className="text-white underline-offset-4 hover:underline">
+                      Política de Reembolso
+                    </Link>
+                    .
+                  </p>
+                </div>
+              </>
+            </TrialCopy>
           </div>
           <div className="mt-10 flex flex-wrap gap-3">
             <Link href="/precos" className="btn btn-solid" aria-label="Ver planos">
@@ -381,7 +437,7 @@ export default function HomePage() {
       <section id="faq" className="section-shell py-16 md:py-20">
         <p className="label mb-4">Suporte</p>
         <h2 className="mb-8 text-[32px] tracking-[-0.8px] text-white md:text-[40px]">Perguntas frequentes</h2>
-        <FAQ items={homeFaqs} />
+        <FAQ items={homeFaqsVisible} />
         <p className="mt-8 text-[14px] text-slate">
           Mais respostas no{" "}
           <Link href="/perguntas-frequentes" className="text-white hover:underline">
@@ -438,24 +494,35 @@ export default function HomePage() {
           </Link>
         </div>
         <div className="grid gap-4 md:grid-cols-2 xl:grid-cols-4">
-          {featuredPosts.map((post) => (
-            <Link key={post.slug} href={`/blog/${post.slug}`} className="group">
-              <div className="img-frame relative aspect-[16/10]">
-                <Image
-                  src={post.cover}
-                  alt={post.coverAlt}
-                  title={post.title}
-                  fill
-                  className="object-cover transition duration-500 group-hover:scale-[1.02]"
-                  sizes="25vw"
-                />
+          {featuredPosts.map((post) => {
+            const card = (
+              <Link href={`/blog/${post.slug}`} className="group">
+                <div className="img-frame relative aspect-[16/10]">
+                  <Image
+                    src={post.cover}
+                    alt={post.coverAlt}
+                    title={post.title}
+                    fill
+                    className="object-cover transition duration-500 group-hover:scale-[1.02]"
+                    sizes="25vw"
+                  />
+                </div>
+                <h3 className="mt-4 text-[18px] leading-[1.15] text-white group-hover:text-slate md:text-[20px]">
+                  {post.title}
+                </h3>
+                <p className="mt-2 line-clamp-2 text-[13px] text-mid">{post.excerpt}</p>
+              </Link>
+            );
+            return (
+              <div key={post.slug}>
+                {post.slug === "teste-iptv-portugal" ? (
+                  <TrialCopy fallback={null}>{card}</TrialCopy>
+                ) : (
+                  card
+                )}
               </div>
-              <h3 className="mt-4 text-[18px] leading-[1.15] text-white group-hover:text-slate md:text-[20px]">
-                {post.title}
-              </h3>
-              <p className="mt-2 line-clamp-2 text-[13px] text-mid">{post.excerpt}</p>
-            </Link>
-          ))}
+            );
+          })}
         </div>
         <RelatedContent
           title="Páginas importantes"
@@ -506,7 +573,9 @@ export default function HomePage() {
         <div className="mt-16 border border-line bg-deep px-6 py-10 text-center md:px-10">
           <h2 className="text-[28px] tracking-[-0.6px] text-white md:text-[36px]">Pronto para começar?</h2>
           <p className="mx-auto mt-4 max-w-xl text-[15px] leading-[1.55] text-slate">
-            Compare os planos, peça o teste de 24 horas se quiser validar a rede, e conte com a garantia de 7 dias.
+            <TrialCopy fallback="Compare os planos e conte com a garantia de 7 dias após a compra.">
+              Compare os planos, peça o teste de 24 horas se quiser validar a rede, e conte com a garantia de 7 dias.
+            </TrialCopy>
           </p>
           <div className="mt-8 flex flex-wrap items-center justify-center gap-3">
             <Link href="/precos" className="btn btn-solid" aria-label="Ver planos">

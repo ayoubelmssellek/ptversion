@@ -4,6 +4,7 @@ import Breadcrumbs from "@/components/Breadcrumbs";
 import FAQ from "@/components/FAQ";
 import JsonLd from "@/components/JsonLd";
 import RelatedContent from "@/components/RelatedContent";
+import TrialPromo from "@/components/TrialPromo";
 import { site } from "@/data/content";
 import { channelFaqs } from "@/data/channels-page";
 import { buildMetadata, faqJsonLd } from "@/lib/seo";
@@ -281,9 +282,11 @@ export default function FaqPage() {
       </p>
 
       <div className="mt-8 flex flex-wrap gap-3">
-        <Link href="/blog/teste-iptv-portugal" className="btn btn-solid">
-          Pedir / entender o teste 24h
-        </Link>
+        <TrialPromo>
+          <Link href="/blog/teste-iptv-portugal" className="btn btn-solid">
+            Pedir / entender o teste 24h
+          </Link>
+        </TrialPromo>
         <Link href="/precos" className="btn btn-ghost">
           Ver planos e preços
         </Link>

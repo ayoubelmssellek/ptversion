@@ -6,8 +6,10 @@ import Breadcrumbs from "@/components/Breadcrumbs";
 import JsonLd from "@/components/JsonLd";
 import RelatedContent from "@/components/RelatedContent";
 import { getPost, postCoverSrc, posts } from "@/data/blog";
+import TrialPromo from "@/components/TrialPromo";
+import { SHOW_24H_TRIAL } from "@/lib/features";
 import { articleJsonLd, buildMetadata, faqJsonLd, siteConfig } from "@/lib/seo";
-import { buildTestWhatsAppUrl } from "@/lib/whatsapp";
+import { buildContactWhatsAppUrl, buildTestWhatsAppUrl } from "@/lib/whatsapp";
 
 export function generateStaticParams() {
   return posts.map((p) => ({ slug: p.slug }));
@@ -237,15 +239,28 @@ export default async function BlogPostPage({ params }: { params: Promise<{ slug:
             quando estiver pronto, abra o WhatsApp com a mensagem já preenchida.
           </p>
           <div className="mt-5 flex flex-wrap gap-3">
-            <a
-              href={buildTestWhatsAppUrl()}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="btn btn-solid"
-              aria-label="Pedir teste de 24 horas no WhatsApp"
-            >
-              Pedir teste no WhatsApp
-            </a>
+            <TrialPromo>
+              <a
+                href={buildTestWhatsAppUrl()}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="btn btn-solid"
+                aria-label="Pedir teste de 24 horas no WhatsApp"
+              >
+                Pedir teste no WhatsApp
+              </a>
+            </TrialPromo>
+            {!SHOW_24H_TRIAL ? (
+              <a
+                href={buildContactWhatsAppUrl()}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="btn btn-solid"
+                aria-label="Falar no WhatsApp"
+              >
+                Falar no WhatsApp
+              </a>
+            ) : null}
             <Link href="/precos" className="btn btn-ghost">
               Ver planos
             </Link>
@@ -286,21 +301,34 @@ export default async function BlogPostPage({ params }: { params: Promise<{ slug:
         <Link href="/guias-instalacao" className="btn btn-ghost">
           Guias de instalação
         </Link>
-        {slug === "teste-iptv-portugal" ? (
+        <TrialPromo>
+          {slug === "teste-iptv-portugal" ? (
+            <a
+              href={buildTestWhatsAppUrl()}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="btn btn-ghost"
+              aria-label="Pedir teste de 24 horas no WhatsApp"
+            >
+              Pedir teste no WhatsApp
+            </a>
+          ) : (
+            <Link href="/blog/teste-iptv-portugal" className="btn btn-ghost">
+              Pedir teste 24h
+            </Link>
+          )}
+        </TrialPromo>
+        {!SHOW_24H_TRIAL ? (
           <a
-            href={buildTestWhatsAppUrl()}
+            href={buildContactWhatsAppUrl()}
             target="_blank"
             rel="noopener noreferrer"
             className="btn btn-ghost"
-            aria-label="Pedir teste de 24 horas no WhatsApp"
+            aria-label="Falar no WhatsApp"
           >
-            Pedir teste no WhatsApp
+            Falar no WhatsApp
           </a>
-        ) : (
-          <Link href="/blog/teste-iptv-portugal" className="btn btn-ghost">
-            Pedir teste 24h
-          </Link>
-        )}
+        ) : null}
       </div>
       <RelatedContent title="Leitura e páginas relacionadas" links={related} />
     </article>

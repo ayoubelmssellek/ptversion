@@ -55,6 +55,7 @@ export async function POST(request: Request) {
     fbc: body.fbc,
     clientIpAddress: body.clientIpAddress || clientIp(request),
     clientUserAgent: body.clientUserAgent || request.headers.get("user-agent") || undefined,
+    testEventCode: body.testEventCode,
   });
 
   if (!result.ok) {

@@ -1,5 +1,6 @@
 import Link from "next/link";
 import Reveal from "@/components/channels/Reveal";
+import TrialCopy from "@/components/TrialCopy";
 
 const trustBadges = ["Teste 24 horas sob pedido", "Garantia 7 dias", "Suporte 24/7", "Pagamento seguro"];
 
@@ -22,9 +23,11 @@ export default function ChannelsFinalCta() {
               Pronto para ver canais PT no seu ecrã?
             </h2>
             <p className="mx-auto mt-5 max-w-xl text-[16px] text-slate">
-              Escolha um plano PortugalIPTV, configure um player no dispositivo que já tem e comece a ver televisão
-              portuguesa, desporto e VOD. Pode pedir o teste de 24 horas ao suporte; após a compra, conta com a garantia
-              de 7 dias.
+              <TrialCopy fallback="Escolha um plano PortugalIPTV, configure um player no dispositivo que já tem e comece a ver televisão portuguesa, desporto e VOD. Após a compra, conta com a garantia de 7 dias.">
+                Escolha um plano PortugalIPTV, configure um player no dispositivo que já tem e comece a ver televisão
+                portuguesa, desporto e VOD. Pode pedir o teste de 24 horas ao suporte; após a compra, conta com a garantia
+                de 7 dias.
+              </TrialCopy>
             </p>
             <div className="mt-8 flex flex-wrap justify-center gap-3">
               <Link href="/precos" className="btn btn-solid" aria-label="Ver planos IPTV Portugal">
@@ -37,7 +40,11 @@ export default function ChannelsFinalCta() {
             <ul className="mt-10 flex flex-wrap items-center justify-center gap-x-6 gap-y-2">
               {trustBadges.map((badge) => (
                 <li key={badge} className="text-[12px] uppercase tracking-[0.35px] text-muted">
-                  {badge}
+                  {badge === "Teste 24 horas sob pedido" ? (
+                    <TrialCopy fallback="Ativação após pagamento">{badge}</TrialCopy>
+                  ) : (
+                    badge
+                  )}
                 </li>
               ))}
             </ul>

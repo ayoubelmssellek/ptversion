@@ -3,6 +3,7 @@ import Link from "next/link";
 import type { SeoImage } from "@/data/media";
 import { heroStats } from "@/data/channels-page";
 import Reveal from "@/components/channels/Reveal";
+import TrialCopy from "@/components/TrialCopy";
 
 type ChannelsHeroProps = {
   floatingLogos: SeoImage[];
@@ -42,7 +43,9 @@ export default function ChannelsHero({ floatingLogos }: ChannelsHeroProps) {
               </Link>
             </div>
             <p className="mt-6 text-[13px] text-muted">
-              Teste de 24 horas sob pedido · garantia 7 dias · suporte 24/7
+              <TrialCopy fallback="Garantia 7 dias · suporte 24/7 · ativação após pagamento">
+                Teste de 24 horas sob pedido · garantia 7 dias · suporte 24/7
+              </TrialCopy>
             </p>
 
             <div className="mt-12 grid grid-cols-2 gap-3 sm:grid-cols-4">
