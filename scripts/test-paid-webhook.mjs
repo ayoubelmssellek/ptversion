@@ -79,7 +79,27 @@ const bodyObj = {
 };
 
 const rawBody = JSON.stringify(bodyObj);
-const t = String(Math.floor(Date.now() / 1000));
+
+// Sign with server time — local Windows clock can be minutes/hours off and fail the 5‑min window.
+let serverUnix = Math.floor(Date.now() / 1000);
+try {
+  const probe = await fetch(base + "/", { method: "HEAD", redirect: "follow" });
+  const dateHdr = probe.headers.get("date");
+  if (dateHdr) {
+    const ms = Date.parse(dateHdr);
+    if (Number.isFinite(ms)) serverUnix = Math.floor(ms / 1000);
+  }
+} catch {
+  /* keep local time */
+}
+const localUnix = Math.floor(Date.now() / 1000);
+const skewSec = localUnix - serverUnix;
+console.log("server unix t", serverUnix, "local skew sec", skewSec);
+if (Math.abs(skewSec) > 60) {
+  console.log("WARNING: PC clock is off by", Math.round(Math.abs(skewSec) / 60), "min — using server time to sign.");
+}
+
+const t = String(serverUnix);
 const v1 = crypto.createHmac("sha256", secret).update(`${t}.${rawBody}`).digest("hex");
 const signature = `t=${t},v1=${v1}`;
 
@@ -100,9 +120,22 @@ console.log("status", res.status);
 console.log("body", text);
 
 if (res.ok) {
-  console.log("\nWebhook accepted. Check ORDER_NOTIFY_EMAIL for subject:");
-  console.log(`[Paid] #${orderId} — 25.00 EUR`);
-  console.log("Also check Vercel Logs for: paid mail sent | skipped | FAILED");
+  console.log("\nWebhook accepted.");
+  try {
+    const j = JSON.parse(text);
+    console.log("mail result:", JSON.stringify(j.mail, null, 2));
+    if (j.mail?.status === "sent" && j.mail?.adminSent) {
+      console.log("Admin mail should be in ORDER_NOTIFY_EMAIL (check spam):");
+      console.log(`[Paid] #${orderId} — 25.00 EUR`);
+      console.log("notifyTo:", j.mail.notifyTo);
+    } else if (j.mail?.status === "failed") {
+      console.error("SMTP failed:", j.mail.error);
+    } else if (j.mail?.status === "skipped") {
+      console.error("SMTP not configured on Vercel:", j.mail.reason);
+    }
+  } catch {
+    console.log("Check ORDER_NOTIFY_EMAIL + Vercel logs.");
+  }
 } else {
   console.error("\nFailed.");
   try {

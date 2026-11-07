@@ -217,10 +217,25 @@ export type PaidNotifyPayload = {
   eventLabel?: string;
 };
 
-/** After checkout.paid — email buyer + your ORDER_NOTIFY inbox (this site's SMTP). */
+function isFakeBuyerEmail(email: string) {
+  const e = email.trim().toLowerCase();
+  return (
+    !e.includes("@") ||
+    e.endsWith("@example.com") ||
+    e.endsWith("@example.org") ||
+    e.endsWith("@test.com")
+  );
+}
+
+/** After checkout.paid — email your inbox first, then buyer (this site's SMTP). */
 export async function sendPaidNotifyEmails(paid: PaidNotifyPayload) {
   if (!isMailConfigured()) {
-    return { sent: false as const, reason: "SMTP not configured" };
+    return {
+      sent: false as const,
+      adminSent: false,
+      buyerSent: false,
+      reason: "SMTP not configured",
+    };
   }
 
   const transporter = createMailTransport();
@@ -229,29 +244,13 @@ export async function sendPaidNotifyEmails(paid: PaidNotifyPayload) {
   const brand = from.replace(/^"?([^"<]+).*$/, "$1").trim() || "Support";
   const amount = `${paid.euros.toFixed(2)} ${paid.currency}`;
   const name = paid.buyerName || "customer";
+  const buyer = paid.buyerEmail.trim();
 
-  if (paid.buyerEmail.includes("@")) {
-    await transporter.sendMail({
-      from,
-      to: paid.buyerEmail,
-      subject: `${brand} — payment received #${paid.orderId}`,
-      text: [
-        `Hi ${name},`,
-        ``,
-        `We received your payment for order #${paid.orderId} (${amount}).`,
-        `We will activate your account and contact you shortly.`,
-        ``,
-        `If you need help, reply to this email.`,
-        ``,
-        brand,
-      ].join("\n"),
-    });
-  }
-
+  // Admin first — never blocked by a bad/fake buyer address.
   await transporter.sendMail({
     from,
     to: notifyTo,
-    replyTo: paid.buyerEmail.includes("@") ? paid.buyerEmail : undefined,
+    replyTo: buyer.includes("@") && !isFakeBuyerEmail(buyer) ? buyer : undefined,
     subject: `[Paid] #${paid.orderId} — ${amount}`,
     text: [
       `Payment confirmed (Stripe / PayControl). Activate the account.`,
@@ -259,7 +258,7 @@ export async function sendPaidNotifyEmails(paid: PaidNotifyPayload) {
       paid.eventLabel ? `Event: ${paid.eventLabel}` : null,
       `Order: ${paid.orderId}`,
       `Amount: ${amount}`,
-      `Email: ${paid.buyerEmail || "—"}`,
+      `Email: ${buyer || "—"}`,
       `Name: ${paid.buyerName || "—"}`,
       paid.linkLabel ? `Link: ${paid.linkLabel}` : null,
       paid.paidAt ? `Paid at: ${paid.paidAt}` : null,
@@ -268,7 +267,33 @@ export async function sendPaidNotifyEmails(paid: PaidNotifyPayload) {
       .join("\n"),
   });
 
-  return { sent: true as const };
+  let buyerSent = false;
+  let buyerError: string | undefined;
+  if (buyer && !isFakeBuyerEmail(buyer)) {
+    try {
+      await transporter.sendMail({
+        from,
+        to: buyer,
+        subject: `${brand} — payment received #${paid.orderId}`,
+        text: [
+          `Hi ${name},`,
+          ``,
+          `We received your payment for order #${paid.orderId} (${amount}).`,
+          `We will activate your account and contact you shortly.`,
+          ``,
+          `If you need help, reply to this email.`,
+          ``,
+          brand,
+        ].join("\n"),
+      });
+      buyerSent = true;
+    } catch (err) {
+      buyerError = err instanceof Error ? err.message : String(err);
+      console.error("[mail] paid buyer mail failed", buyerError);
+    }
+  }
+
+  return { sent: true as const, adminSent: true, buyerSent, buyerError };
 }
 
 /** Notifies your inbox when a visitor submits a review on /avaliacoes. */

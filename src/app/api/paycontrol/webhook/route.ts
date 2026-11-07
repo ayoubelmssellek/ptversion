@@ -90,17 +90,20 @@ export async function POST(request: Request) {
       console.error("[paycontrol/webhook] no forward URL for market", targetMarket, orderRef);
     }
 
-    await handleEvent(event);
+    const mail = await handleEvent(event);
+    return NextResponse.json({ ok: true, market: getSiteMarket(), mail });
   } catch (err) {
     console.error("[paycontrol/webhook] handler", event?.id, event?.type, err);
+    return NextResponse.json({
+      ok: true,
+      mail: { status: "handler_error", error: err instanceof Error ? err.message : String(err) },
+    });
   }
-
-  return NextResponse.json({ ok: true });
 }
 
 async function handleEvent(event: PaycontrolWebhookEvent) {
   const checkout = event.checkout;
-  if (!checkout) return;
+  if (!checkout) return { status: "ignored" as const, reason: "no_checkout" };
 
   console.info("[paycontrol/webhook]", {
     eventId: event.id,
@@ -113,7 +116,7 @@ async function handleEvent(event: PaycontrolWebhookEvent) {
   });
 
   if (event.type !== "checkout.paid" && checkout.status !== "paid") {
-    return;
+    return { status: "ignored" as const, reason: "not_paid" };
   }
 
   const euros = checkout.amount / 100;
@@ -141,7 +144,7 @@ async function handleEvent(event: PaycontrolWebhookEvent) {
       orderRef,
       mailConfigured: false,
     });
-    return;
+    return { status: "skipped" as const, reason: "smtp_not_configured", orderRef };
   }
 
   try {
@@ -157,11 +160,22 @@ async function handleEvent(event: PaycontrolWebhookEvent) {
     });
     console.info("[paycontrol/webhook] paid mail sent", {
       orderRef,
-      sent: result.sent,
-      toBuyer: Boolean(buyerEmail),
+      adminSent: result.adminSent,
+      buyerSent: result.buyerSent,
       toNotify: process.env.ORDER_NOTIFY_EMAIL,
+      buyerError: result.buyerError,
     });
+    return {
+      status: "sent" as const,
+      orderRef,
+      adminSent: result.adminSent,
+      buyerSent: result.buyerSent,
+      notifyTo: process.env.ORDER_NOTIFY_EMAIL,
+      buyerError: result.buyerError,
+    };
   } catch (err) {
+    const error = err instanceof Error ? err.message : String(err);
     console.error("[paycontrol/webhook] paid mail FAILED", { orderRef, err });
+    return { status: "failed" as const, orderRef, error };
   }
 }
