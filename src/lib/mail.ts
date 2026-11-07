@@ -206,6 +206,71 @@ export async function sendOrderEmails(order: OrderPayload) {
   return { sent: true as const };
 }
 
+export type PaidNotifyPayload = {
+  orderId: string;
+  euros: number;
+  currency: string;
+  buyerEmail: string;
+  buyerName: string;
+  linkLabel?: string;
+  paidAt?: string;
+  eventLabel?: string;
+};
+
+/** After checkout.paid — email buyer + your ORDER_NOTIFY inbox (this site's SMTP). */
+export async function sendPaidNotifyEmails(paid: PaidNotifyPayload) {
+  if (!isMailConfigured()) {
+    return { sent: false as const, reason: "SMTP not configured" };
+  }
+
+  const transporter = createMailTransport();
+  const from = requiredEnv("SMTP_FROM");
+  const notifyTo = requiredEnv("ORDER_NOTIFY_EMAIL");
+  const brand = from.replace(/^"?([^"<]+).*$/, "$1").trim() || "Support";
+  const amount = `${paid.euros.toFixed(2)} ${paid.currency}`;
+  const name = paid.buyerName || "customer";
+
+  if (paid.buyerEmail.includes("@")) {
+    await transporter.sendMail({
+      from,
+      to: paid.buyerEmail,
+      subject: `${brand} — payment received #${paid.orderId}`,
+      text: [
+        `Hi ${name},`,
+        ``,
+        `We received your payment for order #${paid.orderId} (${amount}).`,
+        `We will activate your account and contact you shortly.`,
+        ``,
+        `If you need help, reply to this email.`,
+        ``,
+        brand,
+      ].join("\n"),
+    });
+  }
+
+  await transporter.sendMail({
+    from,
+    to: notifyTo,
+    replyTo: paid.buyerEmail.includes("@") ? paid.buyerEmail : undefined,
+    subject: `[Paid] #${paid.orderId} — ${amount}`,
+    text: [
+      `Payment confirmed (Stripe / PayControl). Activate the account.`,
+      ``,
+      paid.eventLabel ? `Event: ${paid.eventLabel}` : null,
+      `Order: ${paid.orderId}`,
+      `Amount: ${amount}`,
+      `Email: ${paid.buyerEmail || "—"}`,
+      `Name: ${paid.buyerName || "—"}`,
+      paid.linkLabel ? `Link: ${paid.linkLabel}` : null,
+      paid.paidAt ? `Paid at: ${paid.paidAt}` : null,
+    ]
+      .filter(Boolean)
+      .join("\n"),
+  });
+
+  return { sent: true as const };
+}
+
 /** Notifies your inbox when a visitor submits a review on /avaliacoes. */
 export async function sendReviewSubmissionEmail(review: ReviewSubmissionPayload) {
   if (!isMailConfigured()) {

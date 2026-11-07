@@ -3,6 +3,7 @@ import { resolvePlan } from "@/data/plans";
 import { isMailConfigured, sendOrderEmails } from "@/lib/mail";
 import { isMetaCapiConfigured, sendMetaCapiEvent } from "@/lib/meta-capi";
 import { shellSuccessReturnUrl } from "@/lib/pay-handoff";
+import { ensureOrderId } from "@/lib/market";
 import {
   createPaycontrolCheckout,
   getDedicatedLinkId,
@@ -101,7 +102,9 @@ export async function POST(request: Request) {
     }
 
     const plan = resolvePlan(body.plan, body.connections == null ? null : String(body.connections));
-    const orderId = String(body.orderId || `${Date.now()}-${Math.floor(Math.random() * 9000 + 1000)}`);
+    const orderId = ensureOrderId(
+      String(body.orderId || `${Date.now()}-${Math.floor(Math.random() * 9000 + 1000)}`),
+    );
     const mode = resolvePlanPayMode(plan.id);
 
     const order = {
