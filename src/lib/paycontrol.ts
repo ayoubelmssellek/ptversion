@@ -199,34 +199,60 @@ export async function getPaycontrolCheckout(id: number) {
   return paycontrolFetch<PaycontrolCheckout>(`/checkouts/${id}`);
 }
 
+/** Strip quotes / BOM / whitespace that break Vercel-pasted secrets. */
+export function normalizeWebhookSecret(raw: string | undefined | null): string {
+  let s = String(raw || "").trim().replace(/^\uFEFF/, "");
+  if (
+    (s.startsWith('"') && s.endsWith('"')) ||
+    (s.startsWith("'") && s.endsWith("'"))
+  ) {
+    s = s.slice(1, -1).trim();
+  }
+  return s;
+}
+
+export type PaycontrolSignatureResult =
+  | { ok: true }
+  | { ok: false; reason: "missing" | "bad_header" | "expired" | "mismatch" };
+
 /** Verify X-Paycontrol-Signature: t=…,v1=… over `${t}.${rawBody}`. */
-export function verifyPaycontrolSignature(
+export function verifyPaycontrolSignatureDetailed(
   rawBody: string,
   header: string | null,
   secret: string,
-): boolean {
-  if (!header || !secret) return false;
+): PaycontrolSignatureResult {
+  const key = normalizeWebhookSecret(secret);
+  if (!header || !key) return { ok: false, reason: "missing" };
 
   const parts = Object.fromEntries(
     header.split(",").map((p) => {
       const i = p.indexOf("=");
-      return i === -1 ? [p, ""] : [p.slice(0, i), p.slice(i + 1)];
+      return i === -1 ? [p.trim(), ""] : [p.slice(0, i).trim(), p.slice(i + 1).trim()];
     }),
   ) as { t?: string; v1?: string };
 
   const t = parts.t;
   const v1 = parts.v1;
-  if (!t || !v1) return false;
+  if (!t || !v1) return { ok: false, reason: "bad_header" };
 
   const age = Math.abs(Date.now() / 1000 - Number(t));
-  if (!Number.isFinite(age) || age > 300) return false;
+  if (!Number.isFinite(age) || age > 300) return { ok: false, reason: "expired" };
 
-  const expected = crypto.createHmac("sha256", secret).update(`${t}.${rawBody}`).digest("hex");
+  const expected = crypto.createHmac("sha256", key).update(`${t}.${rawBody}`).digest("hex");
 
-  if (v1.length !== expected.length) return false;
+  if (v1.length !== expected.length) return { ok: false, reason: "mismatch" };
   try {
-    return crypto.timingSafeEqual(Buffer.from(v1, "utf8"), Buffer.from(expected, "utf8"));
+    const match = crypto.timingSafeEqual(Buffer.from(v1, "utf8"), Buffer.from(expected, "utf8"));
+    return match ? { ok: true } : { ok: false, reason: "mismatch" };
   } catch {
-    return false;
+    return { ok: false, reason: "mismatch" };
   }
+}
+
+export function verifyPaycontrolSignature(
+  rawBody: string,
+  header: string | null,
+  secret: string,
+): boolean {
+  return verifyPaycontrolSignatureDetailed(rawBody, header, secret).ok;
 }

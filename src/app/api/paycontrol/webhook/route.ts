@@ -1,36 +1,53 @@
 import { NextResponse } from "next/server";
-import { createMailTransport, isMailConfigured } from "@/lib/mail";
+import { isMailConfigured, sendPaidNotifyEmails } from "@/lib/mail";
+import { getSiteMarket, marketFromOrderId, webhookForwardUrl } from "@/lib/market";
 import { isMetaCapiConfigured, sendMetaCapiEvent } from "@/lib/meta-capi";
 import type { PaycontrolWebhookEvent } from "@/lib/paycontrol";
-import { verifyPaycontrolSignature } from "@/lib/paycontrol";
-
-function notifyEmail(): string {
-  return process.env.ORDER_NOTIFY_EMAIL?.trim() || "";
-}
+import {
+  normalizeWebhookSecret,
+  verifyPaycontrolSignatureDetailed,
+} from "@/lib/paycontrol";
+import crypto from "crypto";
 
 function webhookSecret(): string {
-  return process.env.PAYCONTROL_WEBHOOK_SECRET?.trim() || "";
+  return normalizeWebhookSecret(process.env.PAYCONTROL_WEBHOOK_SECRET);
 }
 
 /**
- * PayControl → your system.
- * Set in PayControl Notifications:
+ * PayControl → PT hub (only URL in PayControl Notifications).
+ * Orders prefixed ES-/FR-/NL- are forwarded to that site so each uses its own SMTP.
  *   https://www.portugaliptvpro.shop/api/paycontrol/webhook
- * On first save, copy the secret into PAYCONTROL_WEBHOOK_SECRET.
  */
 export async function POST(request: Request) {
   const rawBody = await request.text();
   const signature =
     request.headers.get("x-paycontrol-signature") || request.headers.get("X-Paycontrol-Signature");
   const secret = webhookSecret();
+  const alreadyForwarded = request.headers.get("x-paycontrol-forwarded") === "1";
 
   if (!secret) {
     console.error("[paycontrol/webhook] PAYCONTROL_WEBHOOK_SECRET missing");
     return NextResponse.json({ ok: false, error: "misconfigured" }, { status: 503 });
   }
 
-  if (!verifyPaycontrolSignature(rawBody, signature, secret)) {
-    return NextResponse.json({ ok: false, error: "invalid_signature" }, { status: 401 });
+  const verified = verifyPaycontrolSignatureDetailed(rawBody, signature, secret);
+  if (!verified.ok) {
+    const secretFp = crypto.createHash("sha256").update(secret).digest("hex").slice(0, 8);
+    console.error("[paycontrol/webhook] signature failed", {
+      reason: verified.reason,
+      secretLen: secret.length,
+      secretFp,
+    });
+    return NextResponse.json(
+      {
+        ok: false,
+        error: verified.reason === "expired" ? "signature_expired" : "invalid_signature",
+        reason: verified.reason,
+        secretLen: secret.length,
+        secretFp,
+      },
+      { status: 401 },
+    );
   }
 
   let event: PaycontrolWebhookEvent;
@@ -41,6 +58,38 @@ export async function POST(request: Request) {
   }
 
   try {
+    const orderRef = String(event.checkout?.order_id || event.checkout?.id || "");
+    const targetMarket = marketFromOrderId(orderRef);
+    const localMarket = getSiteMarket();
+
+    if (!alreadyForwarded && targetMarket !== localMarket) {
+      const forwardTo = webhookForwardUrl(targetMarket);
+      if (forwardTo) {
+        console.info("[paycontrol/webhook] forwarding", {
+          orderRef,
+          from: localMarket,
+          to: targetMarket,
+          forwardTo,
+        });
+        const fwd = await fetch(forwardTo, {
+          method: "POST",
+          headers: {
+            "Content-Type": "application/json",
+            "X-Paycontrol-Signature": signature || "",
+            "X-Paycontrol-Forwarded": "1",
+          },
+          body: rawBody,
+        });
+        const fwdText = await fwd.text();
+        console.info("[paycontrol/webhook] forward result", {
+          status: fwd.status,
+          body: fwdText.slice(0, 200),
+        });
+        return NextResponse.json({ ok: true, forwarded: targetMarket });
+      }
+      console.error("[paycontrol/webhook] no forward URL for market", targetMarket, orderRef);
+    }
+
     await handleEvent(event);
   } catch (err) {
     console.error("[paycontrol/webhook] handler", event?.id, event?.type, err);
@@ -60,6 +109,7 @@ async function handleEvent(event: PaycontrolWebhookEvent) {
     orderId: checkout.order_id,
     status: checkout.status,
     amount: checkout.amount,
+    market: getSiteMarket(),
   });
 
   if (event.type !== "checkout.paid" && checkout.status !== "paid") {
@@ -67,11 +117,10 @@ async function handleEvent(event: PaycontrolWebhookEvent) {
   }
 
   const euros = checkout.amount / 100;
-  const orderRef = checkout.order_id || checkout.id;
+  const orderRef = String(checkout.order_id || checkout.id);
   const buyerEmail = checkout.payment?.email || checkout.email || "";
+  const buyerName = checkout.payment?.name || checkout.name || "";
 
-  // True purchase — server → Meta CAPI (no browser pixel).
-  // event_source_url is forced to a neutral (non-IPTV) domain inside sendMetaCapiEvent.
   if (isMetaCapiConfigured()) {
     try {
       await sendMetaCapiEvent({
@@ -79,7 +128,7 @@ async function handleEvent(event: PaycontrolWebhookEvent) {
         email: buyerEmail || undefined,
         orderValue: euros,
         currency: (checkout.currency || "EUR").toUpperCase(),
-        orderId: String(orderRef),
+        orderId: orderRef,
         eventId: `purchase_${orderRef}`,
       });
     } catch (err) {
@@ -87,38 +136,32 @@ async function handleEvent(event: PaycontrolWebhookEvent) {
     }
   }
 
-  const to = notifyEmail();
-  const from = process.env.SMTP_FROM?.trim() || "";
-  if (!to || !from || !isMailConfigured()) {
+  if (!isMailConfigured()) {
     console.error("[paycontrol/webhook] paid but mail skipped", {
       orderRef,
-      hasNotifyTo: Boolean(to),
-      hasFrom: Boolean(from),
-      mailConfigured: isMailConfigured(),
+      mailConfigured: false,
     });
     return;
   }
 
-  const subject = `[Paid] #${orderRef} — ${euros.toFixed(2)} ${checkout.currency}`;
-  const text = [
-    `Payment confirmed (Stripe / PayControl). Activate the account.`,
-    ``,
-    `Event: ${event.type} (#${event.id})`,
-    `Checkout: ${checkout.id}`,
-    `Order: ${orderRef}`,
-    `Status: ${checkout.status}`,
-    `Amount: ${euros.toFixed(2)} ${checkout.currency}`,
-    `Email: ${buyerEmail || "—"}`,
-    `Name: ${checkout.payment?.name || checkout.name || "—"}`,
-    `Link: ${checkout.link_name || checkout.link_id || "—"}`,
-    `Paid at: ${checkout.paid_at || event.at}`,
-  ].join("\n");
-
   try {
-    const transporter = createMailTransport();
-    await transporter.sendMail({ from, to, subject, text });
-    console.info("[paycontrol/webhook] paid mail sent", { orderRef, to, subject });
+    const result = await sendPaidNotifyEmails({
+      orderId: orderRef,
+      euros,
+      currency: checkout.currency || "EUR",
+      buyerEmail,
+      buyerName,
+      linkLabel: String(checkout.link_name || checkout.link_id || ""),
+      paidAt: checkout.paid_at || event.at,
+      eventLabel: `${event.type} (#${event.id})`,
+    });
+    console.info("[paycontrol/webhook] paid mail sent", {
+      orderRef,
+      sent: result.sent,
+      toBuyer: Boolean(buyerEmail),
+      toNotify: process.env.ORDER_NOTIFY_EMAIL,
+    });
   } catch (err) {
-    console.error("[paycontrol/webhook] paid mail FAILED", { orderRef, to, err });
+    console.error("[paycontrol/webhook] paid mail FAILED", { orderRef, err });
   }
 }
