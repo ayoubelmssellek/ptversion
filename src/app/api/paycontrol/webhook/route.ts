@@ -88,11 +88,16 @@ async function handleEvent(event: PaycontrolWebhookEvent) {
   }
 
   const to = notifyEmail();
-  if (!to || !isMailConfigured()) return;
-
-  const transporter = createMailTransport();
-  const from = process.env.SMTP_FROM?.trim();
-  if (!from) return;
+  const from = process.env.SMTP_FROM?.trim() || "";
+  if (!to || !from || !isMailConfigured()) {
+    console.error("[paycontrol/webhook] paid but mail skipped", {
+      orderRef,
+      hasNotifyTo: Boolean(to),
+      hasFrom: Boolean(from),
+      mailConfigured: isMailConfigured(),
+    });
+    return;
+  }
 
   const subject = `[Paid] #${orderRef} — ${euros.toFixed(2)} ${checkout.currency}`;
   const text = [
@@ -109,5 +114,11 @@ async function handleEvent(event: PaycontrolWebhookEvent) {
     `Paid at: ${checkout.paid_at || event.at}`,
   ].join("\n");
 
-  await transporter.sendMail({ from, to, subject, text });
+  try {
+    const transporter = createMailTransport();
+    await transporter.sendMail({ from, to, subject, text });
+    console.info("[paycontrol/webhook] paid mail sent", { orderRef, to, subject });
+  } catch (err) {
+    console.error("[paycontrol/webhook] paid mail FAILED", { orderRef, to, err });
+  }
 }
