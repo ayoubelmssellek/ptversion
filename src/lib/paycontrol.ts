@@ -2,11 +2,11 @@ import crypto from "crypto";
 
 /**
  * PayControl API (server only — never import from client components).
- * Docs: https://crm.paygateway.me/api/v1 — Bearer key, JSON.
+ * Docs: https://crm.paygatewayeu.com/api/v1 — Bearer key, JSON.
  */
 
 export const PAYCONTROL_API_BASE =
-  process.env.PAYCONTROL_API_BASE?.trim() || "https://crm.paygateway.me/api/v1";
+  process.env.PAYCONTROL_API_BASE?.trim() || "https://crm.paygatewayeu.com/api/v1";
 
 export type PaycontrolCheckout = {
   id: number;
