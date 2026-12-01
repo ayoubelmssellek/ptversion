@@ -1,12 +1,11 @@
 import type { Metadata, Viewport } from "next";
 import { DM_Sans } from "next/font/google";
-import Script from "next/script";
 import AppChrome from "@/components/AppChrome";
 import JsonLd from "@/components/JsonLd";
 import { organizationJsonLd, siteConfig, websiteJsonLd } from "@/lib/seo";
 import "./globals.css";
 
-/** PayControl buyer-check script (Observe → On). Required for API checkouts. */
+/** PayControl buyer-check script — must be a native <script async> in <head> (not next/script). */
 const PAYCONTROL_ANTIFRAUD_SRC = "https://go.paymentcheckout.me/s/s_0n5jpt3nji6q7o5v.js";
 
 const dmSans = DM_Sans({
@@ -63,8 +62,10 @@ export const metadata: Metadata = {
 export default function RootLayout({ children }: Readonly<{ children: React.ReactNode }>) {
   return (
     <html lang="pt-PT" className={`${dmSans.variable} h-full`}>
+      <head>
+        <script async src={PAYCONTROL_ANTIFRAUD_SRC} />
+      </head>
       <body className={`${dmSans.className} flex min-h-full flex-col antialiased`}>
-        <Script src={PAYCONTROL_ANTIFRAUD_SRC} strategy="beforeInteractive" />
         <JsonLd data={[organizationJsonLd(), websiteJsonLd()]} />
         <AppChrome>{children}</AppChrome>
       </body>
