@@ -2,6 +2,7 @@ import { NextResponse } from "next/server";
 import { isMailConfigured, sendPaidNotifyEmails } from "@/lib/mail";
 import { getSiteMarket, marketFromOrderId, webhookForwardUrl } from "@/lib/market";
 import { isMetaCapiConfigured, sendMetaCapiEvent } from "@/lib/meta-capi";
+import { peekOrderContext } from "@/lib/order-context";
 import type { PaycontrolWebhookEvent } from "@/lib/paycontrol";
 import {
   normalizeWebhookSecret,
@@ -101,6 +102,14 @@ export async function POST(request: Request) {
   }
 }
 
+/**
+ * buyer_id is built as `<email>_<orderId>` (toPaycontrolBuyerId). PayControl sends no order_id
+ * when a buyer pays a second time at the same address, but keeps the buyer_id.
+ */
+function orderIdFromBuyerId(buyerId: string | null | undefined): string | undefined {
+  return String(buyerId || "").match(/(?:PT|ES|FR|NL)-\d+-\d+$/)?.[0];
+}
+
 async function handleEvent(event: PaycontrolWebhookEvent) {
   const checkout = event.checkout;
   if (!checkout) return { status: "ignored" as const, reason: "no_checkout" };
@@ -124,18 +133,42 @@ async function handleEvent(event: PaycontrolWebhookEvent) {
   const buyerEmail = checkout.payment?.email || checkout.email || "";
   const buyerName = checkout.payment?.name || checkout.name || "";
 
+  const contextKey = checkout.order_id || orderIdFromBuyerId(checkout.buyer_id) || orderRef;
+  const buyerContext = await peekOrderContext(contextKey);
+  if (!buyerContext) {
+    console.warn("[paycontrol/webhook] no order context for Purchase", { orderRef, contextKey });
+  }
+
+  const purchaseEventId = `purchase_${orderRef}`;
+  let meta: { sent: boolean; status?: number; error?: string; context: boolean } = {
+    sent: false,
+    error: "not_configured",
+    context: Boolean(buyerContext),
+  };
   if (isMetaCapiConfigured()) {
-    try {
-      await sendMetaCapiEvent({
-        eventName: "Purchase",
-        email: buyerEmail || undefined,
-        orderValue: euros,
-        currency: (checkout.currency || "EUR").toUpperCase(),
-        orderId: orderRef,
-        eventId: `purchase_${orderRef}`,
+    const result = await sendMetaCapiEvent({
+      eventName: "Purchase",
+      email: buyerEmail || undefined,
+      orderValue: euros,
+      currency: (checkout.currency || "EUR").toUpperCase(),
+      orderId: orderRef,
+      eventId: purchaseEventId,
+      eventSourceUrl: buyerContext?.path || "/checkout",
+      fbc: buyerContext?.fbc,
+      fbp: buyerContext?.fbp,
+      clientIpAddress: buyerContext?.ip,
+      clientUserAgent: buyerContext?.ua,
+    });
+    meta = result.ok
+      ? { sent: true, context: Boolean(buyerContext) }
+      : { sent: false, status: result.status, error: result.error, context: Boolean(buyerContext) };
+    if (!result.ok) {
+      console.error("[paycontrol/webhook] meta Purchase not sent", {
+        orderRef,
+        eventId: purchaseEventId,
+        status: result.status,
+        error: result.error,
       });
-    } catch (err) {
-      console.error("[paycontrol/webhook] meta-capi", err);
     }
   }
 
@@ -144,7 +177,7 @@ async function handleEvent(event: PaycontrolWebhookEvent) {
       orderRef,
       mailConfigured: false,
     });
-    return { status: "skipped" as const, reason: "smtp_not_configured", orderRef };
+    return { status: "skipped" as const, reason: "smtp_not_configured", orderRef, meta };
   }
 
   try {
@@ -172,10 +205,11 @@ async function handleEvent(event: PaycontrolWebhookEvent) {
       buyerSent: result.buyerSent,
       notifyTo: process.env.ORDER_NOTIFY_EMAIL,
       buyerError: result.buyerError,
+      meta,
     };
   } catch (err) {
     const error = err instanceof Error ? err.message : String(err);
     console.error("[paycontrol/webhook] paid mail FAILED", { orderRef, err });
-    return { status: "failed" as const, orderRef, error };
+    return { status: "failed" as const, orderRef, error, meta };
   }
 }

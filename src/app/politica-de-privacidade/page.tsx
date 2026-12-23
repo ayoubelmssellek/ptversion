@@ -10,6 +10,8 @@ export const metadata = buildMetadata({
   path: "/politica-de-privacidade",
 });
 
+const META_PIXEL_ID = (process.env.NEXT_PUBLIC_META_PIXEL_ID || "4381704792142546").replace(/\D/g, "");
+
 const sections = [
   {
     title: "1. Responsável pelo Tratamento de Dados",
@@ -26,6 +28,7 @@ const sections = [
       "Endereço de email",
       "Número de telefone (quando aplicável)",
       "Dados de pagamento (processados por terceiros)",
+      "Endereço IP, agente do navegador e identificadores de cookies da Meta nas páginas de preços, packs e checkout (ver secção 7)",
     ],
     footer:
       "Apenas recolhemos os dados estritamente necessários para prestar os nossos serviços e melhorar a experiência do utilizador.",
@@ -38,6 +41,7 @@ const sections = [
       "Enviar dados de acesso ao serviço.",
       "Fornecer suporte ao cliente.",
       "Melhorar o desempenho e funcionalidade do website.",
+      "Medir a eficácia dos nossos anúncios na Meta (Facebook e Instagram).",
       "Cumprir obrigações legais e fiscais.",
       "Prevenir fraudes e uso indevido do serviço.",
     ],
@@ -64,21 +68,24 @@ const sections = [
     list: [
       "Fornecedores de alojamento e infraestrutura técnica",
       "Processadores de pagamentos",
+      "Meta Platforms Ireland Ltd., para medição de anúncios (ver secção 7)",
       "Serviços de email ou suporte",
       "Entidades legais quando exigido por lei.",
     ],
     footer: "Não vendemos, alugamos nem comercializamos dados pessoais a terceiros.",
   },
   {
-    title: "7. Cookies e Tecnologias Similares",
-    body:
-      "Face ao inventário atual da aplicação (código do frontend), não utilizamos cookies de análise (analytics) nem pixels de marketing de terceiros. O tratamento limita-se ao necessário para operar o website:",
+    title: "7. Cookies, Pixel da Meta e Tecnologias Similares",
+    body: `Nas páginas de preços, de packs e de checkout utilizamos o Pixel da Meta (Meta Platforms Ireland Ltd., ID do pixel ${META_PIXEL_ID}) e a API de Conversões da Meta. A finalidade é medir a eficácia dos nossos anúncios no Facebook e Instagram: visitas a essas páginas, início de checkout e compras concluídas. As restantes páginas do website não carregam o pixel.`,
     list: [
-      "Cookies ou armazenamento técnico essencial, quando o alojamento ou o fluxo de checkout os definir (sessão, segurança, funcionamento).",
-      "Preferências técnicas estritamente necessárias ao serviço, quando aplicável.",
+      "Dados enviados à Meta: páginas visitadas (apenas as indicadas acima), endereço IP, agente do navegador, identificadores dos cookies _fbp e _fbc, valor e referência da encomenda e o email em formato cifrado (hash SHA-256).",
+      "Cookies da Meta: _fbp (identificador do navegador) e _fbc (identificador do clique no anúncio), com duração de 90 dias.",
+      "Para associar o pagamento confirmado à visita, guardamos o IP, o agente do navegador e os identificadores _fbp/_fbc da encomenda no nosso servidor durante 24 horas, sendo depois eliminados automaticamente.",
+      "Após o envio, a Meta conserva estes dados de acordo com a sua própria Política de Privacidade (facebook.com/privacy/policy).",
+      "Cookies ou armazenamento técnico essencial, quando o alojamento ou o fluxo de checkout os definir (sessão, segurança, funcionamento), incluindo o registo de que viu o aviso de cookies.",
     ],
     footer:
-      "Não existe uma página dedicada de cookies porque, no inventário atual, não há cookies não essenciais de análise ou marketing a catalogar. Se introduzirmos cookies de terceiros para estatísticas ou publicidade, atualizaremos esta secção e, se necessário, publicaremos uma política de cookies dedicada. Pode gerir ou bloquear cookies nas definições do seu navegador.",
+      "Pode bloquear ou apagar os cookies nas definições do seu navegador e gerir os anúncios que vê nas definições de anúncios da Meta. Não utilizamos outras ferramentas de análise ou publicidade de terceiros.",
   },
   {
     title: "8. Conservação de Dados",

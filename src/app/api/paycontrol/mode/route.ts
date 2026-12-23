@@ -14,6 +14,6 @@ export async function GET(request: Request) {
     connections: plan.connections,
     expectedAmount: plan.price,
     mode,
-    needsAmountInput: mode === "flex" || mode === "open",
+    needsAmountInput: mode === "open",
   });
 }

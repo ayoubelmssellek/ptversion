@@ -1,9 +1,11 @@
 import { NextResponse } from "next/server";
 import { resolvePlan } from "@/data/plans";
 import { isMailConfigured, sendOrderEmails } from "@/lib/mail";
-import { isMetaCapiConfigured, sendMetaCapiEvent } from "@/lib/meta-capi";
+import { isMetaCapiConfigured, metaEventSourcePath, sendMetaCapiEvent } from "@/lib/meta-capi";
+import { saveOrderContext, type OrderContext } from "@/lib/order-context";
 import { shellSuccessReturnUrl } from "@/lib/pay-handoff";
 import { ensureOrderId } from "@/lib/market";
+import { clientIpFromRequest, userAgentFromRequest } from "@/lib/request-client";
 import {
   createPaycontrolCheckout,
   getDedicatedLinkId,
@@ -19,20 +21,53 @@ async function trackInitiateCheckout(input: {
   orderId: string;
   email: string;
   value: number;
+  eventId: string;
+  context: OrderContext;
 }) {
   if (!isMetaCapiConfigured()) return;
-  try {
-    await sendMetaCapiEvent({
-      eventName: "InitiateCheckout",
-      email: input.email,
-      orderValue: input.value,
-      currency: "EUR",
+  const result = await sendMetaCapiEvent({
+    eventName: "InitiateCheckout",
+    email: input.email,
+    orderValue: input.value,
+    currency: "EUR",
+    orderId: input.orderId,
+    eventId: input.eventId,
+    eventSourceUrl: input.context.path,
+    fbc: input.context.fbc,
+    fbp: input.context.fbp,
+    clientIpAddress: input.context.ip,
+    clientUserAgent: input.context.ua,
+  });
+  if (!result.ok) {
+    console.error("[paycontrol/checkout] meta InitiateCheckout not sent", {
       orderId: input.orderId,
-      eventId: `initiate_checkout_${input.orderId}`,
+      eventId: input.eventId,
+      status: result.status,
+      error: result.error,
     });
-  } catch (err) {
-    console.error("[paycontrol/checkout] meta InitiateCheckout", err);
   }
+}
+
+/**
+ * Pixel `_fbc` / `_fbp` cookies start with "fb."; Meta may append extra dot segments,
+ * so only the prefix, length and printable ASCII are enforced.
+ */
+function cleanMetaCookie(name: "fbc" | "fbp", raw: unknown, orderId: string): string | undefined {
+  const value = String(raw ?? "").trim();
+  if (!value) return undefined;
+  if (value.startsWith("fb.") && value.length <= 200 && /^[\x21-\x7E]+$/.test(value)) return value;
+  console.warn("[paycontrol/checkout] meta cookie rejected", {
+    orderId,
+    cookie: name,
+    length: value.length,
+    prefix: value.slice(0, 12),
+  });
+  return undefined;
+}
+
+function initiateEventId(raw: unknown, orderId: string): string {
+  const value = String(raw || "").trim();
+  return /^initiate_checkout_[A-Za-z0-9_-]{1,100}$/.test(value) ? value : `initiate_checkout_${orderId}`;
 }
 
 type Body = {
@@ -43,8 +78,14 @@ type Body = {
   name?: string;
   whatsapp?: string;
   country?: string;
-  /** Buyer-entered amount (EUR) for flex/open plans without a fixed link. */
+  /** Buyer-entered amount (EUR) for open-amount plans; flex plans are always charged plan.price. */
   amount?: string | number;
+  /** Same event_id the browser pixel used for InitiateCheckout (dedupe). */
+  eventId?: string;
+  fbc?: string;
+  fbp?: string;
+  /** window.location.pathname of the page that submitted the checkout. */
+  sourcePath?: string;
 };
 
 function parseAmount(raw: unknown, fallback: number): number {
@@ -106,6 +147,14 @@ export async function POST(request: Request) {
       String(body.orderId || `${Date.now()}-${Math.floor(Math.random() * 9000 + 1000)}`),
     );
     const mode = resolvePlanPayMode(plan.id);
+    const eventId = initiateEventId(body.eventId, orderId);
+    const buyerContext: OrderContext = {
+      ip: clientIpFromRequest(request),
+      ua: userAgentFromRequest(request),
+      fbc: cleanMetaCookie("fbc", body.fbc, orderId),
+      fbp: cleanMetaCookie("fbp", body.fbp, orderId),
+      path: metaEventSourcePath(body.sourcePath),
+    };
 
     const order = {
       orderId,
@@ -156,6 +205,11 @@ export async function POST(request: Request) {
       return await manual();
     }
 
+    // The paid webhook has no browser — store ip/ua/fbc/fbp for its Purchase event.
+    // Never throws and is capped at 800ms; the result is deliberately ignored so a Redis
+    // outage cannot change the payment flow.
+    await saveOrderContext(orderId, buyerContext);
+
     // Fixed product link for this plan.
     const dedicatedId = getDedicatedLinkId(plan.id);
     if (dedicatedId) {
@@ -179,7 +233,7 @@ export async function POST(request: Request) {
         }
 
         // Stripe path — tell Meta checkout started (not paid). No order email yet.
-        await trackInitiateCheckout({ orderId, email, value: plan.price });
+        await trackInitiateCheckout({ orderId, email, value: plan.price, eventId, context: buyerContext });
         return NextResponse.json({
           ok: true,
           orderId,
@@ -193,54 +247,58 @@ export async function POST(request: Request) {
       }
     }
 
-    // No dedicated link: buyer confirms/enters amount, then flex API link or open share URL.
-    const amount = parseAmount(body.amount, plan.price);
-    if (amount < 1 || amount > 5000) {
-      return NextResponse.json(
-        { ok: false, error: "Indique um valor válido em euros (entre 1 e 5000)." },
-        { status: 400 },
-      );
-    }
+    // No dedicated link. Flex = a priced PayControl link charged plan.price per request, so the
+    // checkout carries our order_id back in the webhook. The open share URL cannot (PayControl
+    // answers 409 open_link to API checkouts on open links, and share URLs take no order id),
+    // so it is only the last resort.
+    const openUrl = getOpenShareUrl();
 
     const flexId = getFlexLinkId();
     if (flexId) {
+      let flexFailure: string;
       try {
         const created = await createPaycontrolCheckout({
           linkId: flexId,
           buyerId: toPaycontrolBuyerId(email, orderId),
           orderId,
-          amountEuros: amount,
+          amountEuros: plan.price,
           email,
           name,
           returnUrl,
         });
 
-        if (!created.ok || !created.data.url) {
-          return await manual(
-            created.ok === false
-              ? created.body.reason || "flex checkout failed"
-              : "flex checkout missing url",
-          );
+        if (created.ok && created.data.url) {
+          await trackInitiateCheckout({ orderId, email, value: plan.price, eventId, context: buyerContext });
+          return NextResponse.json({
+            ok: true,
+            orderId,
+            mailSent: false,
+            mode: "flex",
+            amount: plan.price,
+            checkoutId: created.data.id,
+            paymentUrl: created.data.url,
+          });
         }
-
-        await trackInitiateCheckout({ orderId, email, value: amount });
-        return NextResponse.json({
-          ok: true,
-          orderId,
-          mailSent: false,
-          mode: "flex",
-          amount,
-          checkoutId: created.data.id,
-          paymentUrl: created.data.url,
-        });
+        flexFailure =
+          created.ok === false
+            ? `${created.body.error || created.status}: ${created.body.reason || "flex checkout failed"}`
+            : "flex checkout missing url";
       } catch (err) {
-        return await manual(err instanceof Error ? err.message : "flex checkout threw");
+        flexFailure = err instanceof Error ? err.message : "flex checkout threw";
       }
+      if (!openUrl) return await manual(flexFailure);
+      console.error("[paycontrol/checkout] flex failed, using open share URL", { orderId, flexFailure });
     }
 
-    const openUrl = getOpenShareUrl();
     if (openUrl) {
-      await trackInitiateCheckout({ orderId, email, value: amount });
+      const amount = parseAmount(body.amount, plan.price);
+      if (amount < 1 || amount > 5000) {
+        return NextResponse.json(
+          { ok: false, error: "Indique um valor válido em euros (entre 1 e 5000)." },
+          { status: 400 },
+        );
+      }
+      await trackInitiateCheckout({ orderId, email, value: amount, eventId, context: buyerContext });
       return NextResponse.json({
         ok: true,
         orderId,

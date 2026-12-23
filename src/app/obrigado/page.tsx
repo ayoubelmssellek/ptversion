@@ -2,11 +2,10 @@
 
 import Link from "next/link";
 import { useSearchParams } from "next/navigation";
-import { Suspense, useEffect, useMemo, useRef } from "react";
+import { Suspense, useMemo } from "react";
 import CheckoutHeader from "@/components/CheckoutHeader";
 import { site } from "@/data/content";
 import { formatMoney, resolvePlan } from "@/data/plans";
-import { trackMetaPurchase } from "@/lib/track-meta-purchase";
 import { getWhatsAppIntl } from "@/lib/whatsapp";
 
 function ThankYouContent() {
@@ -20,23 +19,6 @@ function ThankYouContent() {
     () => resolvePlan(params.get("plan"), params.get("connections")),
     [params],
   );
-  const tracked = useRef(false);
-
-  // Client trigger → /api/meta-capi (server hashes email + posts to Meta).
-  // Same eventId as the PayControl paid webhook so Meta can dedupe.
-  useEffect(() => {
-    if (!paidReturn || tracked.current || !order) return;
-    tracked.current = true;
-    void trackMetaPurchase({
-      eventName: "Purchase",
-      email: email || undefined,
-      orderValue: plan.price,
-      currency: "EUR",
-      orderId: order,
-      eventId: `purchase_${order}`,
-      // Do not send this IPTV page URL — server uses a neutral domain for Meta.
-    });
-  }, [paidReturn, order, email, plan.price]);
 
   const connectionLabel =
     plan.connections === 1 ? "1 ligação" : `${plan.connections} ligações`;

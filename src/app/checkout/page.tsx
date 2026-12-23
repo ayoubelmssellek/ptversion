@@ -5,7 +5,9 @@ import { useSearchParams } from "next/navigation";
 import { FormEvent, Suspense, useEffect, useMemo, useState } from "react";
 import { Check, Lock, ShieldCheck } from "lucide-react";
 import CheckoutHeader from "@/components/CheckoutHeader";
+import MetaPixel from "@/components/MetaPixel";
 import { checkoutBenefits, formatMoney, resolvePlan } from "@/data/plans";
+import { readMetaCookies, trackPixelEvent } from "@/lib/meta-pixel";
 import { payHandoffUrl, successHandoffUrl } from "@/lib/pay-handoff";
 
 type PayMode = "fixed" | "flex" | "open" | "manual";
@@ -21,7 +23,7 @@ function CheckoutForm() {
     [params],
   );
 
-  const needsAmountInput = mode === "flex" || mode === "open";
+  const needsAmountInput = mode === "open";
 
   useEffect(() => {
     setCustomAmount(String(plan.price));
@@ -50,9 +52,15 @@ function CheckoutForm() {
     setSubmitting(true);
 
     const form = new FormData(e.currentTarget);
-    const orderId = `${Date.now()}-${Math.floor(Math.random() * 9000 + 1000)}`;
+    // Prefixed here (not only by the server's ensureOrderId) so the browser and server
+    // InitiateCheckout event_ids are built from the same order id.
+    const orderId = `PT-${Date.now()}-${Math.floor(Math.random() * 9000 + 1000)}`;
+    const eventId = `initiate_checkout_${orderId}`;
+    const sourcePath = window.location.pathname;
     const payload: Record<string, string | number> = {
       orderId,
+      eventId,
+      sourcePath,
       plan: plan.id,
       connections: plan.connections,
       email: String(form.get("email") || ""),
@@ -64,6 +72,13 @@ function CheckoutForm() {
     if (needsAmountInput) {
       payload.amount = String(form.get("amount") || customAmount || plan.price);
     }
+
+    const { fbc, fbp } = readMetaCookies();
+    if (fbc) payload.fbc = fbc;
+    if (fbp) payload.fbp = fbp;
+
+    const value = needsAmountInput ? Number(payload.amount) || plan.price : plan.price;
+    trackPixelEvent("InitiateCheckout", { value, currency: "EUR", source_path: sourcePath }, eventId);
 
     try {
       const res = await fetch("/api/paycontrol/checkout", {
@@ -165,6 +180,7 @@ function CheckoutForm() {
 
   return (
     <div className="min-h-screen bg-black">
+      <MetaPixel />
       <CheckoutHeader step={1} />
 
       <div className="mx-auto grid w-full max-w-5xl gap-8 px-4 py-6 sm:px-6 sm:py-8 lg:grid-cols-[1.1fr_0.9fr] lg:gap-10 lg:py-10">

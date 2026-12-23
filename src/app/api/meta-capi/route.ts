@@ -1,27 +1,36 @@
 import { NextResponse } from "next/server";
 import { sendMetaCapiEvent, type MetaCapiEventInput } from "@/lib/meta-capi";
+import { clientIpFromRequest, userAgentFromRequest } from "@/lib/request-client";
 
 type Body = MetaCapiEventInput;
 
-function clientIp(request: Request): string | undefined {
-  const forwarded = request.headers.get("x-forwarded-for");
-  if (forwarded) return forwarded.split(",")[0]?.trim() || undefined;
-  return request.headers.get("x-real-ip")?.trim() || undefined;
-}
+/**
+ * This route is public and unauthenticated. Purchase is deliberately excluded:
+ * it is only sent from the signed PayControl webhook.
+ */
+const ALLOWED_EVENT_NAMES = new Set([
+  "PageView",
+  "ViewContent",
+  "AddToCart",
+  "InitiateCheckout",
+  "Lead",
+  "Contact",
+]);
 
 /**
  * POST /api/meta-capi
- * Server-side Meta Conversions API (no browser pixel).
+ * Server-side Meta Conversions API relay for browser-triggered events.
  *
  * Body example:
  * {
- *   "eventName": "Purchase",
+ *   "eventName": "InitiateCheckout",
  *   "email": "buyer@example.com",
  *   "orderValue": 70,
  *   "currency": "EUR",
- *   "orderId": "12345",
- *   "eventSourceUrl": "https://www.portugaliptvpro.shop/obrigado"
+ *   "orderId": "PT-12345",
+ *   "eventSourceUrl": "/pack-basico"
  * }
+ * eventSourceUrl is a pathname (or URL) checked against META_EVENT_SOURCE_PATHS; otherwise /precos.
  */
 export async function POST(request: Request) {
   let body: Body;
@@ -29,6 +38,11 @@ export async function POST(request: Request) {
     body = (await request.json()) as Body;
   } catch {
     return NextResponse.json({ ok: false, error: "Invalid JSON body" }, { status: 400 });
+  }
+
+  const eventName = String(body.eventName || "").trim();
+  if (!ALLOWED_EVENT_NAMES.has(eventName)) {
+    return NextResponse.json({ ok: false, error: "Event name not allowed" }, { status: 400 });
   }
 
   const orderValue =
@@ -43,7 +57,7 @@ export async function POST(request: Request) {
   }
 
   const result = await sendMetaCapiEvent({
-    eventName: body.eventName || "Purchase",
+    eventName,
     email: body.email,
     phone: body.phone,
     orderValue,
@@ -53,13 +67,13 @@ export async function POST(request: Request) {
     eventSourceUrl: body.eventSourceUrl,
     fbp: body.fbp,
     fbc: body.fbc,
-    clientIpAddress: body.clientIpAddress || clientIp(request),
-    clientUserAgent: body.clientUserAgent || request.headers.get("user-agent") || undefined,
+    clientIpAddress: body.clientIpAddress || clientIpFromRequest(request),
+    clientUserAgent: body.clientUserAgent || userAgentFromRequest(request),
     testEventCode: body.testEventCode,
   });
 
   if (!result.ok) {
-    const status = result.error.includes("not configured") ? 503 : result.status && result.status >= 400 ? 502 : 502;
+    const status = result.error.includes("not configured") ? 503 : 502;
     return NextResponse.json(
       { ok: false, error: result.error, meta: result.body ?? null },
       { status },

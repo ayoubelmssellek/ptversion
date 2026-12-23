@@ -2,9 +2,14 @@
  * Builds a WhatsApp chat link with a prefilled order message for the chosen plan.
  * Number is never shown on the website — only used in wa.me links.
  */
+const DEFAULT_WHATSAPP_INTL = "212637573773";
+
+// Literal process.env access so Next inlines it into client bundles (baked in at build).
+const WHATSAPP_INTL = (process.env.NEXT_PUBLIC_WHATSAPP_INTL || "").replace(/\D/g, "");
+
 export function getWhatsAppIntl(): string {
-  // Internal order number only (not displayed on the site)
-  return "212637573773";
+  // Internal order number only (not displayed on the site). wa.me needs 8–15 digits.
+  return /^\d{8,15}$/.test(WHATSAPP_INTL) ? WHATSAPP_INTL : DEFAULT_WHATSAPP_INTL;
 }
 
 export function buildWhatsAppUrl(message: string): string {

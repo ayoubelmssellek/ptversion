@@ -2,6 +2,7 @@ import Link from "next/link";
 import Breadcrumbs from "@/components/Breadcrumbs";
 import FAQ from "@/components/FAQ";
 import JsonLd from "@/components/JsonLd";
+import MetaPixel from "@/components/MetaPixel";
 import RelatedContent from "@/components/RelatedContent";
 import {
   checkoutHrefForPack,
@@ -54,6 +55,7 @@ export default function PackLanding({ slug }: { slug: PackSlug }) {
 
   return (
     <>
+      <MetaPixel />
       <JsonLd
         data={[
           packProductJsonLd({

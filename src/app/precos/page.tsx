@@ -3,6 +3,7 @@ import type { Metadata } from "next";
 import Breadcrumbs from "@/components/Breadcrumbs";
 import FAQ from "@/components/FAQ";
 import JsonLd from "@/components/JsonLd";
+import MetaPixel from "@/components/MetaPixel";
 import Pricing from "@/components/Pricing";
 import RelatedContent from "@/components/RelatedContent";
 import { plans } from "@/data/content";
@@ -78,6 +79,7 @@ export default function PrecosPage() {
 
   return (
     <>
+      <MetaPixel />
       <SeoTrialText />
       <JsonLd
         data={[

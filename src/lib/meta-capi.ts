@@ -8,6 +8,7 @@ export type MetaCapiEventInput = {
   currency?: string;
   orderId?: string;
   eventId?: string;
+  /** Path or URL; only META_EVENT_SOURCE_PATHS are accepted, anything else becomes /precos. */
   eventSourceUrl?: string;
   /** Meta `_fbp` cookie (optional, improves match). */
   fbp?: string;
@@ -32,31 +33,82 @@ function isConfigured(): boolean {
   return Boolean(process.env.META_PIXEL_ID?.trim() && process.env.META_ACCESS_TOKEN?.trim());
 }
 
-/** Never send IPTV brand domains/paths to Meta. */
-function containsIptv(value: string): boolean {
-  return /iptv/i.test(value);
+const DEFAULT_EVENT_SOURCE_ORIGIN = "https://www.portugaliptvpro.shop";
+
+const warnedInvalidOrigin = new Set<string>();
+
+/** Bare https origin, or null. http:// is upgraded; paths, queries, credentials and ports are refused. */
+function toHttpsOrigin(raw: string | undefined): string | null {
+  const value = String(raw || "").trim().replace(/\/+$/, "");
+  if (!value) return null;
+  let url: URL;
+  try {
+    url = new URL(value.replace(/^http:\/\//i, "https://"));
+  } catch {
+    return null;
+  }
+  if (
+    url.protocol !== "https:" ||
+    !url.hostname.includes(".") ||
+    url.port ||
+    url.username ||
+    url.password ||
+    url.pathname !== "/" ||
+    url.search ||
+    url.hash
+  ) {
+    return null;
+  }
+  return url.origin;
 }
 
-/**
- * Neutral URL Meta sees (payment shell — no IPTV in the hostname).
- * Override with META_EVENT_SOURCE_URL if needed.
- */
-export function metaSafeEventSourceUrl(candidate?: string): string {
-  const fromEnv = process.env.META_EVENT_SOURCE_URL?.trim();
-  if (fromEnv && !containsIptv(fromEnv)) return fromEnv;
+/** META_EVENT_SOURCE_ORIGIN, then NEXT_PUBLIC_SITE_URL, then the PT default. */
+function metaEventSourceOrigin(): string {
+  for (const key of ["META_EVENT_SOURCE_ORIGIN", "NEXT_PUBLIC_SITE_URL"] as const) {
+    const raw = process.env[key];
+    if (!raw?.trim()) continue;
+    const origin = toHttpsOrigin(raw);
+    if (origin) return origin;
+    if (!warnedInvalidOrigin.has(key)) {
+      warnedInvalidOrigin.add(key);
+      console.warn(`[meta-capi] ${key} is not a valid https origin — ignored`, { value: raw });
+    }
+  }
+  return DEFAULT_EVENT_SOURCE_ORIGIN;
+}
 
-  if (candidate?.trim() && !containsIptv(candidate)) return candidate.trim();
+/** The only pages that load the pixel — and so the only pages Meta may see as event_source_url. */
+export const META_EVENT_SOURCE_PATHS = [
+  "/precos",
+  "/checkout",
+  "/pack-trimestral",
+  "/pack-basico",
+  "/pack-premium",
+  "/pack-familia",
+] as const;
 
-  const handoff = process.env.NEXT_PUBLIC_PAY_HANDOFF_ORIGIN?.replace(/\/$/, "").trim();
-  if (handoff && !containsIptv(handoff)) return `${handoff}/success`;
+/** Allowlisted pathname, or undefined. Accepts a bare path or a full URL on any origin. */
+export function metaEventSourcePath(candidate?: string | null): string | undefined {
+  const raw = String(candidate || "").trim();
+  if (!raw) return undefined;
+  let path: string;
+  try {
+    path = new URL(raw, DEFAULT_EVENT_SOURCE_ORIGIN).pathname;
+  } catch {
+    return undefined;
+  }
+  path = path.replace(/\/+$/, "");
+  return (META_EVENT_SOURCE_PATHS as readonly string[]).includes(path) ? path : undefined;
+}
 
-  return "https://www.mindandhearthub.shop/success";
+/** event_source_url is always this site's origin plus a money page; anything off the allowlist becomes /precos. */
+export function metaEventSourceUrl(candidate?: string | null): string {
+  return `${metaEventSourceOrigin()}${metaEventSourcePath(candidate) ?? "/precos"}`;
 }
 
 /**
  * Send a Conversions API event to Meta (server → Graph API).
- * No browser pixel — hashes PII before the request leaves your server.
- * Never includes IPTV domains or product names.
+ * Hashes PII before the request leaves the server. Never throws — check `ok` on the result.
  */
 export async function sendMetaCapiEvent(input: MetaCapiEventInput): Promise<MetaCapiSendResult> {
   const pixelId = process.env.META_PIXEL_ID?.trim();
@@ -93,7 +145,7 @@ export async function sendMetaCapiEvent(input: MetaCapiEventInput): Promise<Meta
   }
   if (input.orderId?.trim()) customData.order_id = input.orderId.trim();
 
-  const eventSourceUrl = metaSafeEventSourceUrl(input.eventSourceUrl);
+  const eventSourceUrl = metaEventSourceUrl(input.eventSourceUrl);
 
   const testEventCode =
     input.testEventCode?.trim() || process.env.META_TEST_EVENT_CODE?.trim() || "";
@@ -113,7 +165,7 @@ export async function sendMetaCapiEvent(input: MetaCapiEventInput): Promise<Meta
     ...(testEventCode ? { test_event_code: testEventCode } : {}),
   };
 
-  const url = `https://graph.facebook.com/v19.0/${encodeURIComponent(pixelId)}/events?access_token=${encodeURIComponent(accessToken)}`;
+  const url = `https://graph.facebook.com/v23.0/${encodeURIComponent(pixelId)}/events?access_token=${encodeURIComponent(accessToken)}`;
 
   try {
     const res = await fetch(url, {
@@ -122,19 +174,27 @@ export async function sendMetaCapiEvent(input: MetaCapiEventInput): Promise<Meta
       body: JSON.stringify(payload),
     });
 
-    const body = (await res.json().catch(() => null)) as
-      | {
-          events_received?: number;
-          fbtrace_id?: string;
-          error?: { message?: string; type?: string; code?: number };
-        }
-      | null;
+    const text = await res.text();
+    let body: {
+      events_received?: number;
+      fbtrace_id?: string;
+      error?: { message?: string; type?: string; code?: number };
+    } | null = null;
+    try {
+      body = text ? JSON.parse(text) : null;
+    } catch {
+      body = null;
+    }
 
     if (!res.ok || body?.error) {
-      const message =
-        body?.error?.message || `Meta CAPI HTTP ${res.status}`;
-      console.error("[meta-capi]", message, body);
-      return { ok: false, error: message, status: res.status, body };
+      const message = body?.error?.message || `Meta CAPI HTTP ${res.status}`;
+      console.error("[meta-capi] failed", {
+        eventName,
+        eventId,
+        status: res.status,
+        body: body ?? text.slice(0, 500),
+      });
+      return { ok: false, error: message, status: res.status, body: body ?? text.slice(0, 500) };
     }
 
     return {
@@ -145,7 +205,7 @@ export async function sendMetaCapiEvent(input: MetaCapiEventInput): Promise<Meta
     };
   } catch (err) {
     const message = err instanceof Error ? err.message : "Meta CAPI request failed";
-    console.error("[meta-capi]", message);
+    console.error("[meta-capi] request error", { eventName, eventId, error: message });
     return { ok: false, error: message };
   }
 }
