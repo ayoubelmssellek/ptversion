@@ -50,7 +50,7 @@ export default function ConsentNotice() {
     >
       <div className="mx-auto flex max-w-5xl items-center justify-between gap-3 text-[12px] leading-[1.4] text-slate">
         <p className="min-w-0">
-          Usamos cookies e o pixel da Meta para medir anúncios.{" "}
+          Usamos cookies para melhorar a sua experiência e medir anúncios.{" "}
           <Link href="/politica-de-privacidade" className="text-white underline underline-offset-2">
             Política de Privacidade
           </Link>
